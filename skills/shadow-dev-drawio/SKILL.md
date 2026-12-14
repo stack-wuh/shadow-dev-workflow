@@ -76,11 +76,12 @@ description: 画图入口 — Apple 风格现代图表（drawio 源文件 + PNG�
 - 节点文字易折出孤字时：加宽节点、手动 `<br>` 分行或缩短文案；菱形两侧文本节点不宜太窄。
 
 ## 七、交付位置
-- 所有图型输出均为 `outputs/<diagram-name>/<name>.drawio` 与 `<name>.png`（一次性产物不提交 git）。
+- 所有图型输出均为 `outputs/<diagram-name>/<name>.drawio` 与 `<name>.png`（该图型默认风格）；其它风格变体为 `<name>-<variant>.{drawio,png}`（一次性产物不提交 git）。
 
-## 八、风格变体（同一图型多风格供挑选）
-同一图型默认至少提供 2–3 个风格变体供用户挑选，输出 `outputs/<diagram-name>/<name>-<variant>.{drawio,png}`：
-- `card`（默认）：Apple 卡片流（第三节基础 token）。
+## 八、风格变体与默认风格（同一图型多风格供挑选）
+同一图型提供多风格变体，输出 `outputs/<diagram-name>/<name>-<variant>.{drawio,png}`（默认风格可用 `<name>.{drawio,png}` 命名，其余变体加 `-<variant>` 后缀）。**默认风格按图型区分（用户 2026-12-14 选定）**：
+- 数据字段来源图 `data-field-source` 默认为 `swimlane`；组件分布图 `component-distribution` 默认为 `swimlane`；流程图 `flowchart` 默认为 `card`。
+- `swimlane`：泳道/分层风——用 `swimlane` 做行/列/层分区，节点收紧为紧凑卡片。数据字段来源图按字段分横向泳道（标题写字段名，泳道内 数据源 → 接口/事件 → 状态/转换 → 消费/输出）；组件分布图按层级分横向泳道（L1 页面层 / L2 主聊天区 / L2 弹层·抽屉 / L2 底部·输入 / L3 状态与逻辑）。
+- `card`：Apple 卡片流（第三节基础 token）。
 - `shapes`：语义形状风——按「三·补充 图形库」用圆柱/文档/平行四边形/六边形/云/角色/note 区分节点类型，配色仍用 Apple token。
-- `swimlane`：泳道/分层风——用 `swimlane` 做行/列/层分区，节点收紧为紧凑卡片。
-各图型的形状选型与变体差异见对应 `references/<type>.md`。
+每次出图：先给默认风格（主文件名），再附 `card` / `shapes` 变体供挑选；各图型详细差异见对应 `references/<type>.md`。
