@@ -8,7 +8,7 @@
 skills/
 ├── shadow-dev-propose/     # 需求对齐、方案设计、知识影响预评估
 ├── shadow-dev-design/      # UI 设计大师：高保真视觉提案与布局交互打磨
-├── shadow-dev-drawio/      # Apple 风格图表：drawio 源文件 + PNG + Atom One Light 代码高亮
+├── shadow-dev-drawio/      # 画图入口：Apple 风格图表（流程图/数据字段来源图/组件分布图，按图型扩展 references/）
 ├── shadow-dev-apply/       # 加载 active Knowledge，执行与验证
 ├── shadow-dev-tdd/         # 实现计划执行调度：波次并行 + 审查重叠 + 分级审查（可选，独立 plan 场景）
 ├── shadow-dev-debug/       # Bug 根因调查：复现固定、假设验证、同源扫描（调查态技能）
