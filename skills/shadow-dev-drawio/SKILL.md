@@ -84,7 +84,8 @@ description: 画图入口 — Apple 风格现代图表（drawio 源文件 + PNG�
 ## 八、风格变体与默认风格（同一图型多风格供挑选）
 同一图型提供多风格变体，输出 `outputs/<diagram-name>/<name>-<variant>.{drawio,png}`（默认风格可用 `<name>.{drawio,png}` 命名，其余变体加 `-<variant>` 后缀）。**默认风格按图型区分（用户 2026-12-14 选定）**：
 - 数据字段来源图 `data-field-source` 默认为 `swimlane`；组件分布图 `component-distribution` 默认为 `swimlane`；流程图 `flowchart` 默认为 `card`。
-- 新增图型（state-machine / module-dependency / page-flow / entity-relationship / sequence）尚未定默认风格，需要提供给用户挑选时，统一按「编号 + 三风格」产出：`SM1/2/3`、`MD1/2/3`、`PF1/2/3`、`ER1/2/3`、`SQ1/2/3`，其中 `1=card`、`2=shapes`、`3=swimlane`；用编号交流（用户 2026-12-14 约定）。
+- 状态机图 `state-machine` 默认为 `swimlane`（SM3，用户 2026-12-14 选定）；模块依赖图 `module-dependency` 默认为 `card`（MD1）；页面流程图 `page-flow` 默认为 `card`（PF1）；ER 图 `entity-relationship` 默认为 `card`（ER1）；接口时序图 `sequence` 默认为 `card`（SQ1）。
+- 新增图型（state-machine / module-dependency / page-flow / entity-relationship / sequence）需要提供给用户挑选时，统一按「编号 + 三风格」产出：`SM1/2/3`、`MD1/2/3`、`PF1/2/3`、`ER1/2/3`、`SQ1/2/3`，其中 `1=card`、`2=shapes`、`3=swimlane`；用编号交流（用户 2026-12-14 约定）。除 `state-machine` 默认选中 `SM3` 外，其余 4 类默认 `*1`。
 - `swimlane`：泳道/分层风——用 `swimlane` 做行/列/层分区，节点收紧为紧凑卡片。数据字段来源图按字段分横向泳道（标题写字段名，泳道内 数据源 → 接口/事件 → 状态/转换 → 消费/输出）；组件分布图按层级分横向泳道（L1 页面层 / L2 主聊天区 / L2 弹层·抽屉 / L2 底部·输入 / L3 状态与逻辑）。
 - `card`：Apple 卡片流（第三节基础 token）。
 - `shapes`：语义形状风——按「三·补充 图形库」用圆柱/文档/平行四边形/六边形/云/角色/note 区分节点类型，配色仍用 Apple token。

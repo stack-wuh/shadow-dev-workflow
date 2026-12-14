@@ -4,6 +4,7 @@
 
 ## 编号与风格
 - 编号 `PF`（Page Flow）：`PF1-card`、`PF2-shapes`、`PF3-swimlane`。
+- **默认风格：`card`（PF1，用户 2026-12-14 选定）**；主文件名用 `PF1` 对应布局，另可附 `PF2-shapes` / `PF3-swimlane` 变体。
 
 ## 构图规则
 - 节点类型：页面/视图（卡片或文档）、动作触发（`shape=parallelogram`）、判断（菱形，≤ 8 字）、入口/根（黑卡）、成功结果（绿）、失败提示（红）。

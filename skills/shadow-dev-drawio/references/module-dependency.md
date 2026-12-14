@@ -4,6 +4,7 @@
 
 ## 编号与风格
 - 编号 `MD`（Module Dependency）：`MD1-card`、`MD2-shapes`、`MD3-swimlane`。
+- **默认风格：`card`（MD1，用户 2026-12-14 选定）**；主文件名用 `MD1` 对应布局，另可附 `MD2-shapes` / `MD3-swimlane` 变体。
 
 ## 构图规则
 - 自上而下按层（L1 页面层 → L2 组件层 → L3 状态与流程 → L4 服务与适配 → L5 工具层 → L6 外部依赖），每层一个横向容器或 `swimlane`，容器标题写 `L<n> 层名 · 目录`。

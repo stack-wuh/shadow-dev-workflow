@@ -4,7 +4,7 @@
 
 ## 编号与风格
 - 编号 `SM`（State Machine）：`<name>/SM1-card.drawio|png`（卡片风）、`SM2-shapes`（语义形状风）、`SM3-swimlane`（阶段泳道风）。
-- 先给三种风格供挑选，选定后写回默认风格。
+- **默认风格：`swimlane`（SM3，用户 2026-12-14 选定）**；主文件名用 `SM3` 对应布局，另可附 `SM1-card` / `SM2-shapes` 变体。
 
 ## 构图规则
 - 状态节点：短状态名 + 中文说明（`idle · 空闲`），一行放得下；终态/拒绝/失败用绿/红语义 token（见 SKILL 第三节）。

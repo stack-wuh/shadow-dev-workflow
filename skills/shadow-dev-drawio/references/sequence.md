@@ -4,6 +4,7 @@
 
 ## 编号与风格
 - 编号 `SQ`（Sequence）：`SQ1-card`、`SQ2-shapes`、`SQ3-swimlane`。
+- **默认风格：`card`（SQ1，用户 2026-12-14 选定）**；主文件名用 `SQ1` 对应布局，另可附 `SQ2-shapes` / `SQ3-swimlane` 变体。
 
 ## 构图规则
 - 顶部参与者头（横向一排卡片），列间竖直虚线生命线（`endArrow=none;dashed=1`）。
