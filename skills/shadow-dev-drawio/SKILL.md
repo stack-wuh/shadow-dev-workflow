@@ -41,6 +41,23 @@ description: 画图入口 — Apple 风格现代图表（drawio 源文件 + PNG�
 - 连线：`edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#C7C7CC;strokeWidth=1.5;endArrow=block;endFill=1;` 标签 10px `#86868B` 白底；事件回调/条件分支用 `dashed=1`。
 - 全节点 `fontFamily=Segoe UI`；图例 10px `#86868B` 居中于底部。
 
+## 三·补充 图形库（drawio 原生形状 + Apple token）
+按语义选形，配色沿用第三节 token；所有形状节点保持 `html=1`，标签文字仍按第四节做代码高亮：
+- 卡片 / 组件默认形：`rounded=1;arcSize=18;`（白 `#FFFFFF/#D2D2D7`、灰 `#F5F5F7/#E5E5EA`、绿 `#F0FAF4/#9BE0B3`、红 `#FFF2F1/#FFB4AF`）
+- 存储 / 库 / 缓存 / 状态：`shape=cylinder3;boundedLbl=1;size=12;fillColor=#F5F5F7;strokeColor=#D2D2D7;`
+- 文件 / 配置 / 协议 / 工具：`shape=document;boundedLbl=1;fillColor=#FFFFFF;strokeColor=#D2D2D7;`
+- 输入 / 输出 / 请求载荷 / 入参：`shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;fillColor=#F5F5F7;strokeColor=#D2D2D7;`
+- 处理 / 转换 / 服务 / 共享小组件：`shape=hexagon;perimeter=hexagonPerimeter2;size=0.15;fillColor=#FFFFFF;strokeColor=#D2D2D7;`
+- 判断 / 分支条件：`rhombus;fillColor=#FFFFFF;strokeColor=#007AFF;strokeWidth=1.5;fontStyle=1;fontColor=#007AFF;`
+- 用户 / 角色：`shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#FFFFFF;strokeColor=#D2D2D7;`
+- 外部系统 / 第三方 / 远端流：`shape=cloud;fillColor=#F5F5F7;strokeColor=#D2D2D7;`
+- 备注 / 说明 / 规则：`shape=note;size=14;fillColor=#FFF9E6;strokeColor=#E5C07B;align=left;spacingLeft=10;`
+- 模块 / 包：`shape=cube;size=14;fillColor=#FFFFFF;strokeColor=#D2D2D7;`
+- 泳道 / 分层 / 分列：`swimlane;horizontal=1;startSize=26;fillColor=#F5F5F7;swimlaneFillColor=#FAFAFB;strokeColor=#D2D2D7;dashed=1;`
+- 终点 / 根容器：黑卡 `fillColor=#1D1D1F;strokeColor=#1D1D1F;fontColor=#FFFFFF;fontStyle=1;`（已有）
+
+非矩形形状（圆柱、文档、平行四边形、六边形等）文字多时手动 `<br>` 换行并适当加宽节点；连线需显式端口，避免从形状中心穿出。
+
 ## 四、Atom One Light 代码高亮（所有图型通用）
 - 代码标识符（函数/字段/路径/事件名/组件名）统一等宽 `Consolas` + 语法色；**禁止深色背景 chip**（视觉过重，已否决）。
 - 映射：函数/方法 `#4078F2`；字段/变量 `#E45649`；字符串/事件名/路径 `#50A14F`；运算符/括号 `#A626A4`；类型/文件名 `#C18401`；数字 `#986801`；普通代码 `#383A42`。
@@ -60,3 +77,10 @@ description: 画图入口 — Apple 风格现代图表（drawio 源文件 + PNG�
 
 ## 七、交付位置
 - 所有图型输出均为 `outputs/<diagram-name>/<name>.drawio` 与 `<name>.png`（一次性产物不提交 git）。
+
+## 八、风格变体（同一图型多风格供挑选）
+同一图型默认至少提供 2–3 个风格变体供用户挑选，输出 `outputs/<diagram-name>/<name>-<variant>.{drawio,png}`：
+- `card`（默认）：Apple 卡片流（第三节基础 token）。
+- `shapes`：语义形状风——按「三·补充 图形库」用圆柱/文档/平行四边形/六边形/云/角色/note 区分节点类型，配色仍用 Apple token。
+- `swimlane`：泳道/分层风——用 `swimlane` 做行/列/层分区，节点收紧为紧凑卡片。
+各图型的形状选型与变体差异见对应 `references/<type>.md`。
