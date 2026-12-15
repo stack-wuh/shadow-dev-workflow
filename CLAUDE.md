@@ -39,7 +39,7 @@
 |------|-------|
 | 新需求、提案、方案设计 | `shadow-dev-propose` |
 | 布局/交互设计稿、视觉提案、改版打磨 | `shadow-dev-design`（propose 设计伴侣） |
-| 画图、出图、流程图、数据字段来源图、组件分布图、架构图、时序图、示意图、Apple 风格图、drawio | `shadow-dev-drawio`（画图入口：Apple 浅色风格 + Atom One Light 代码高亮，按图型路由 `references/<type>.md`，已支持流程图/数据字段来源图/组件分布图） |
+| 画图、出图、流程图、状态机、模块依赖、页面流程、ER 图、时序图、字段来源图、组件分布图、ASCII 图、drawio | `shadow-dev-drawio`（通用画图入口：按「图型 + 渲染方式 + 视觉风格」路由 `references/`，支持 drawio/ASCII，风格可扩展） |
 | 开始执行、实现 | `shadow-dev-apply` |
 | 执行实现计划、并行调度、TDD 执行 | `shadow-dev-tdd`（独立 plan 场景，与 apply 并列不互替） |
 | 修 Bug、排查、根因定位 | `shadow-dev-debug`（调查态，与 hotfix 互补） |
