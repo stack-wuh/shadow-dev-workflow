@@ -54,13 +54,15 @@ shadow-dev branch execute --name <name> --confirm
 
 按 brief 复杂度评级执行验证（`norms/verification.md` 三层职责）。验收对象是不变量，证据是观察点；探针分两类且**门槛不同**：guard 探针（指名 `INV-n` 的 `scripts/check-*.mjs`）必须绿；regression 探针（既有套件）在该仓 CI 实测耗时 ≤ 60s 时必须绿。绿是门槛，不是完成证据：
 
-1. **L**：brief「## 领域模型」段的**每条 `INV-n` 一个可追溯观察点**——真实命令 + 真实输出，必须覆盖拒绝路径与状态不变量（指针不动、无半成品残留、旧路径不可回退），并在「## 结果」段按 `| INV-n | 观察点：… |` 逐行落表；本机确实取不到证据时写明证据缺口与**补充**观察点（CI run 链接＋job 名）。CI 绿灯链接不得单独充当观察点。
+1. **L**：brief「## 领域模型」段的**每条 `INV-n` 一个可追溯观察点**——真实命令 + 真实输出，必须覆盖拒绝路径与状态不变量（指针不动、无半成品残留、旧路径不可回退），并在「## 结果」段按 `| INV-n | 观察点：… |` 逐行落表——行内必须含「观察点」或「证据缺口」字样（`scripts/check-brief.mjs` 的对账判定按这两个词匹配，缺词判红）；本机确实取不到证据时写明证据缺口与**补充**观察点（CI run 链接＋job 名）。CI 绿灯链接不得单独充当观察点。
 2. **M**：冒烟命令 + 每条被触及不变量一个观察点 + 走查；不新建测试文件，触及既有探针断言时同步更新（属维护）。
 3. **S**：执行结构、引用、路由和残留扫描（探针可选）。
 
 **取证策略决定实现顺序。** brief 声明 `取证策略: assert-first`（仅 L 级、propose 批准）时，对该策略覆盖的不变量先写失败断言、看到红再写实现，断言留在既有套件并指名 `INV-n`；声明 `observation` 时**不新增测试文件**，长期机检写成 `scripts/` 下的可重复命令（guard 探针）并在 brief 指名它钉哪条。S/M 级新建套件断言文件由 `scripts/check-brief.mjs` 直接判红（INV-4）。既有探针照常跑一遍：绿不加分（门槛而已），红必须归因（真实回归 / 环境噪声如本机 139、禁网、runner 挂死），未归因＝未验证；归因成噪声**不解除门槛**——跑不了就记证据缺口。**夹具必须与真实产物同构**：本仓实测过 YAML 夹具配 JSON 门，9 条断言全绿而门在真实 brief 上静默半读。
 
 **进度报告（非协商，`norms/verification.md`「进度可见性」）：** 开工前报数——探针与命令总数 N（逐项列名）、任务总数 M、不变量总数 I。此后每完成一个单元立即输出一行进度线：检查项 `▶ [verify] n/N <检查项> pass|fail`、不变量 `▶ [inv] i/I INV-n observed|pending`（行键与 `scripts/check-brief.mjs` 输出同构）、任务 `▶ [task] m/M <task-id> done`。单步挂起（进程空转、外部命令超时、同一失败重复）先输出 `⏸ [verify|inv|task] <名称> 卡住：<现象与排查方向>` 再处理——用户靠进度线判断是否卡死，静默长跑视为违规。收口汇总行 `✅ N/N 全绿 · I/I 不变量有观察点`，数目与开工报数一致。
+
+**证据台账（交接契约）：** 「## 结果」段是 apply 交给 review 的唯一交接物，离场前必须落盘。每条观察点行包含：真实命令 + 输出摘要 + 取证 commit（`git rev-parse --short HEAD`）；runtime 观察点另附**入口配方**（入口选择器/路径、操作步骤、环境坑——如后台 tab 节流卡过渡、Teleport 节点在 body 下）。review 直接消费台账：引用已绿证据、按配方抽查，不重新摸索入口（`norms/verification.md`「证据绑定 commit」）。
 
 ### 6. 按 Phase 执行
 
@@ -77,6 +79,6 @@ shadow-dev task set --name <name> --task <task-id> --state done --confirm
 
 每个 task 完成后更新，禁止直接改 brief 的受管状态。`task-id` 的格式固定为 `task-N`（N 为正文任务清单中复选框的 1-based 序号），先用 `shadow-dev task list --name <name>` 确认。
 
-apply 完成后输出离场日志并进入 `shadow-dev-review`。
+**离场门禁（非协商）：** 离场前运行 `node scripts/check-brief.mjs`，确认本 brief 对账闭合（每条 `INV-n` 行含「观察点」或「证据缺口」）；未闭合先补台账，不得离场。门禁通过后输出离场日志并进入 `shadow-dev-review`。
 
-**离场：** 完成时输出：`✅ [离场] shadow-dev-apply · task N/N 完成 · 下一步: shadow-dev-review`
+**离场：** 完成时输出：`✅ [离场] shadow-dev-apply · task N/N 完成 · 对账闭合 · 下一步: shadow-dev-review`

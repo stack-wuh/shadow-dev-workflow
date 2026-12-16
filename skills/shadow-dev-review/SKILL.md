@@ -12,9 +12,16 @@ description: 质量门禁 — 以不变量观察点对账验证实现、领域�
 
 ## 流程
 
-### 1. 自检验证
+### 1. 自检验证（审计优先，只补缺口）
 
-代码变更运行类型检查、lint 以及与本次不变量相关的 guard 探针与真实命令；Knowledge 治理由 `scripts/check-knowledge.mjs` 执行（字段、source、路由、死链、残留措辞禁项），brief 契约由 `scripts/check-brief.mjs` 执行（领域模型段、`INV-n` 编号与去重、对账闭合、取证策略取值、S/M 级新建套件断言）。**三条放行判据缺一即 blocked**：观察点闭合、guard 探针绿、regression 探针绿（在该仓 CI 实测耗时 ≤ 60s 时适用）。绿是门槛不是证据：无 `INV-n × 观察点` 对账不得声称完成，探针红无归因同判未验证。
+先读 brief「## 结果」段的证据台账，再决定跑什么（`norms/verification.md`「证据绑定 commit」）：
+
+- **引用不重跑**：观察点行闭合 且 证据 commit 与当前 HEAD 一致 且 工作区无漂移 → 直接引用台账记录的命令与输出，不重跑已绿的类型检查、lint、guard 探针与套件。
+- **只补缺口**：缺 INV 行、缺命令/输出、证据 commit 漂移、证据缺口待补 → 只跑缺失项；树漂移只重跑受影响项。
+- **runtime 抽查**：runtime 观察点按台账的入口配方抽查，每个高风险 INV 至多一次探针；入口与坑直接取台账，不重新摸索。台账缺失或过期才全量重走。
+- **责任边界**：缺证据 → blocked 退回 apply 补齐，review 不代做簿记、不代为重跑；台账齐全仅行格式不合 → review 就地修正格式，不重跑验证。
+
+Knowledge 治理由 `scripts/check-knowledge.mjs` 执行（字段、source、路由、死链、残留措辞禁项），brief 契约由 `scripts/check-brief.mjs` 执行（领域模型段、`INV-n` 编号与去重、对账闭合、取证策略取值、S/M 级新建套件断言）。**三条放行判据缺一即 blocked**：观察点闭合、guard 探针绿、regression 探针绿（在该仓 CI 实测耗时 ≤ 60s 时适用）——「绿」指台账记录在案的绿或补跑的绿。绿是门槛不是证据：无 `INV-n × 观察点` 对账不得声称完成，探针红无归因同判未验证。
 
 ### 2. 获取变更上下文
 
@@ -34,7 +41,7 @@ shadow-dev review execute --name <name> --conclusion <passed|blocked> --knowledg
 3. **规范遵循：** 实现符合引用的 active Knowledge；不适用项有明确理由。
 4. **正确性：** 边界、类型、错误路径和并发行为正确。
 5. **代码质量：** 无无关修改、重复和明显性能问题。
-6. **验证完整性：** 相关验证真实运行且结果可查。
+6. **验证完整性：** 台账每条观察点可反查（命令 + 输出 + 取证 commit）；抽查至少一条复算一致。
 7. **Knowledge 门禁：**
    - 卡片中的验证方式仍成立。
    - 本次是否产生新的长期有效事实。
@@ -54,6 +61,7 @@ shadow-dev review execute --name <name> --conclusion <passed|blocked> --knowledg
 - L 级 brief 缺「## 领域模型」段、不变量清单为空、条目缺 `INV-n` 编号、未声明 `取证策略`，或对账未闭合——`scripts/check-brief.mjs` 判红即阻塞（`rules/iron-laws.md` §7）。
 - 实际取证与 propose 批准的 `取证策略` 不符（含 S/M 级新建套件断言文件）。
 - 不变量既无观察点也未标注证据缺口，却声称完成。
+- apply 未落证据台账（结果段为空，或观察点行缺命令/输出/取证 commit）——退回 apply 补齐，review 不代为重跑。
 - 引入新的公开名词而未登记（brief 术语增量或上下文地图）。
 
 ## 审查报告
