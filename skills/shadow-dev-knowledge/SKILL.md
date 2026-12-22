@@ -15,7 +15,7 @@ description: 知识库查询 — 根据限界上下文、任务域、关键词�
 从需求中提取：
 
 - 任务域：UI、API、数据库、性能、交互、Bug、Knowledge 治理等。
-- 限界上下文：项目 `shadow-docs/domain.md` 中登记的上下文名称；无地图时按 `norms/domain-model.md` 的判据先给出候选归属（只作查询键，不写入地图）。
+- 限界上下文：项目 `shadow-docs/domain.md` 中登记的上下文名称；无地图时按 `norms/domain-model.md` 的判据先给出候选归属，只作查询键、不写入地图。
 - 关键词：业务词、技术词和故障现象。
 - scope：涉及的目录、包、路由或业务模块。
 

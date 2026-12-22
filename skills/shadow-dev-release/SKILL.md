@@ -6,7 +6,7 @@ description: Knowledge 闭环 + 提交 + PR + 合并后归档 — review 通过�
 
 review 通过后先落实最终知识动作，再用复合命令一次完成提交、推送和 PR；PR merged 后在本阶段末段归档 brief 并重建 INDEX——所有代码问题提交完即收口，不再把归档留成需要单独记得跑的下一步。正式对外发版（打 release tag、创建 GitHub Release）不属本阶段，由 `shadow-dev-publish` 独立承担。
 
-**执行纪律：** AI 只负责推导、决策与审查 CLI 返回的结果。一切仓库与 GitHub 写操作一律经 `shadow-dev` CLI 完成；禁止原始 `git`/`gh` 写命令，禁止脚本旁路。唯一边界：知识卡片与 menu 的编辑是 AI 的内容产出（推导+决策的落地）。
+**执行纪律：** AI 只负责推导、决策与审查 CLI 返回的结果。一切仓库与 GitHub 写操作一律经 `shadow-dev` CLI 完成；禁止原始 `git`/`gh` 写命令，禁止脚本旁路。唯一边界：知识卡片与 menu 的编辑是 AI 的内容产出。
 
 **进场：** 任何操作前，先输出：`▶ [进场] shadow-dev-release · 知识闭环与提交`
 
@@ -18,7 +18,7 @@ review 已把结论写入 brief 的 `knowledge` 字段（action：新增/更新/
 - **新增**：按 `domain + keywords + scope` 查重后，用 `norms/knowledge-cards.md` 的完整格式创建稳定主题卡片，并加入对应 menu 路由。
 - **更新**：原位更新现有卡片，向 source 追加本次 brief；通过代码或可重复验证确认后更新 verified。
 - **废弃**：status 改为 deprecated，指向替代卡片或明确写明无替代；确认无有效引用后才能删除。
-- **brief 无 knowledge 字段**（旧流程遗留）：补做一次完整评估（含查重），再按上述规则处理。
+- **brief 无 knowledge 字段**属旧流程遗留：补做一次完整评估（含查重），再按上述规则处理。
 
 Knowledge 不保存一次性实现过程或验证输出。Knowledge 写入和 menu 更新必须在 `release plan` 之前完成。
 
@@ -50,7 +50,7 @@ shadow-dev sync plan
 shadow-dev sync execute --plan-hash <hash> --confirm
 ```
 
-`sync` 快进的是**当前分支**，所以先 `git switch main`（切工作区不属 §3 禁止的原始写命令）。squash 合并后载体 brief 还没落到 main，这里**不传 `--name`**——v1.7.0 起 brief 不再是 `sync` 的前置条件。基线取 `--base-branch` > `brief.baseBranch` > 当前分支：非 main 基线要显式传 `--base-branch`。`sync plan` 对非 `shadow-docs/` 的脏文件报 `DIRTY_WORKTREE`，此时先清理工作树再继续。
+`sync` 快进的是**当前分支**，所以先 `git switch main`；切工作区不属 §3 禁止的原始写命令。squash 合并后载体 brief 还没落到 main，这里**不传 `--name`**——v1.7.0 起 brief 不再是 `sync` 的前置条件。基线取 `--base-branch` > `brief.baseBranch` > 当前分支：非 main 基线要显式传 `--base-branch`。`sync plan` 对非 `shadow-docs/` 的脏文件报 `DIRTY_WORKTREE`，此时先清理工作树再继续。
 
 HEAD 必须与 review 的 `verifiedCommit` 同源；squash 合并必然带来漂移，这是设计内的门而非缺陷：在 main 上重跑 review 的 plan + execute，不带着漂移归档。
 
