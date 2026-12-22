@@ -4,7 +4,7 @@
   "name": "20261222-chore-remove-dead-archive-workflow",
   "type": "chore",
   "scope": "distribution",
-  "status": "committed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "chore/20261222-chore-remove-dead-archive-workflow",
   "files": [
@@ -30,8 +30,8 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "cbfa7f8d501cd3a145e63f14d073e60d4a8b782a",
-    "planHash": "a5e252dc870e56ed3781805065f1687149c038e8fe0a047bab2e95c2944d11cc",
+    "checkpoint": "pr:97",
+    "planHash": "6222cdb7ca4b78413070c0998413abdc70bbed74da8ab9d756595a59f27eb5ae",
     "updatedAt": null,
     "lastError": null,
     "issuePlan": {
