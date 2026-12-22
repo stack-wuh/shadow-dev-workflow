@@ -4,7 +4,7 @@
   "name": "20261222-chore-remove-dead-archive-workflow",
   "type": "chore",
   "scope": "distribution",
-  "status": "reviewed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "chore/20261222-chore-remove-dead-archive-workflow",
   "files": [
@@ -20,8 +20,8 @@
     "repository": "stack-wuh/shadow-dev-workflow",
     "issue": 96,
     "issueUrl": "https://github.com/stack-wuh/shadow-dev-workflow/issues/96",
-    "pullRequest": null,
-    "pullRequestUrl": null
+    "pullRequest": 97,
+    "pullRequestUrl": "https://github.com/stack-wuh/shadow-dev-workflow/pull/97"
   },
   "review": {
     "conclusion": "passed",
@@ -30,7 +30,7 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "issue:96",
+    "checkpoint": "pr:97",
     "planHash": "e5071297b01365475f0d8fa944e54efb81f3fb4197c72ce46edb4dbc89063b46",
     "updatedAt": null,
     "lastError": null,
