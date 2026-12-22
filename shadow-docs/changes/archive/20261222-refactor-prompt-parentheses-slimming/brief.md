@@ -4,7 +4,7 @@
   "name": "20261222-refactor-prompt-parentheses-slimming",
   "type": "refactor",
   "scope": "skills/, norms/, menu.md, rules/, knowledge/, shadow-docs/domain.md",
-  "status": "published",
+  "status": "archived",
   "baseBranch": "main",
   "branch": "refactor/20261222-refactor-prompt-parentheses-slimming",
   "files": [
@@ -28,13 +28,13 @@
   },
   "review": {
     "conclusion": "passed",
-    "verifiedCommit": "fce2f6a9501ac119037620df2e52a130d661ee9b",
-    "verifiedAt": "2026-12-22T09:48:41.058Z"
+    "verifiedCommit": "62386dfa8b16f8d3db3f8728bbe47e21fb7fc027",
+    "verifiedAt": "2026-12-22T10:07:04.290Z"
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "pr:94",
-    "planHash": "4c014857e1a7bb5c30d8682fe5c74d7f817f3b620b982b390b96b38c49ad15bc",
+    "checkpoint": "merged-pr:94",
+    "planHash": "539e0dde0e88163b080ec1cc16d057ba56d131971d099a622997bba3f3547ca3",
     "updatedAt": null,
     "lastError": null,
     "issuePlan": {
@@ -66,7 +66,7 @@
   "knowledge": {
     "action": "无需变更",
     "target": null,
-    "reason": "规则沉淀在 norms 层（norms/prompt-style.md）并已入 menu 路由，非 knowledge 卡；task 1 宿主加载结论是对既有 knowledge/multi-host-plugin-distribution.md 的实证复用，无新增稳定事实"
+    "reason": "规则沉淀在 norms 层（norms/prompt-style.md）并已入 menu 路由，非 knowledge 卡；宿主加载结论为既有卡实证复用"
   }
 }
 ---
