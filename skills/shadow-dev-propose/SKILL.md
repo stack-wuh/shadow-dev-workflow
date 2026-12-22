@@ -31,7 +31,7 @@ description: 新需求对齐 + 领域建模 + 方案设计 — 从模糊需求�
 
 按 `norms/domain-model.md` 回答四个问题，答案写进 brief 的「## 领域模型」段：
 
-1. 本变更属于哪个**限界上下文**？是否同时踩进第二个上下文（是 → 建议拆 change）。
+1. 本变更属于哪个**限界上下文**？若踩进第二个上下文，建议拆 change 另立。
 2. **统一语言**有无增量？新出现的公开名词（命令键、字段、卡片标题）在该上下文内的唯一含义是什么。
 3. 哪个**聚合**的哪条**不变量**被这次改动威胁？它现在靠什么观察点守住？该不变量是否**可构造输入、可用断言机检**（纯函数语义 / 命令退出码 / 状态文件 / 产物结构 / 拒绝路径）——是且观察点取证更贵，就把 `取证策略` 提案为 `assert-first`，否则 `observation`。
 4. 是否要求别的上下文跟着变？那是**跨上下文依赖**，写进 brief 的前置/后继，不顺手改。
@@ -73,7 +73,7 @@ description: 新需求对齐 + 领域建模 + 方案设计 — 从模糊需求�
 
 ### 5. 收敛为 brief
 
-用户确认方案后，生成正文，再通过 deterministic CLI 创建并批准变更（`--body-file` 指向的临时正文文件是 AI 唯一需要准备的输入，其余一律由 CLI 落盘）：
+用户确认方案后，生成正文，再通过 deterministic CLI 创建并批准变更（AI 只需准备 `--body-file` 正文文件）：
 
 ```bash
 shadow-dev change create --name <name> --type <feature|fix|build|chore|docs|refactor|style|test> --scope <scope> --base-branch <branch> --files <逗号分隔路径> --body-file <正文文件> --confirm
@@ -92,7 +92,7 @@ shadow-dev change approve --name <name> --confirm
 - **评级:** S / M / L（按 norms/verification.md 三要素：契约变更 / 触及面 / 可发现性）
 - **理由:** <对照三要素的具体判断>
 - **期望验证深度:** code-read | unit | runtime | field（`unit`＝可重复机器探针通过，不特指测试框架；完成证据仍是「不变量 × 观察点」，探针绿只算门槛）
-- **取证策略:** assert-first | observation（L 级必填；assert-first 的四条触发判据见 `norms/verification.md`「取证层」）
+- **取证策略:** assert-first | observation——L 级必填；assert-first 的四条触发判据见 `norms/verification.md`「取证层」
 
 ## 领域模型
 
@@ -133,7 +133,7 @@ propose 只做知识影响预评估，不创建或改写 Knowledge。发现代�
 
 ### 6. 展示结果
 
-展示动机、复杂度评级（含理由与期望验证深度）、领域模型（含不变量清单）、决策、任务阶段和知识影响预评估，提示下一步使用 `shadow-dev-apply`。评级随 propose 确认一并由用户批准；知识评估引用卡片更新时须写明 `verified-depth`。评级为 **L** 时同步提示并行选项：与其他变更并行或需要独立工作区时，apply 阶段用 `shadow-dev worktree plan/execute` 创建专属 workspace，避免共享 checkout 的分支腾挪。**注意执行顺序**：worktree 从基线派生新工作树，此时尚未提交的 brief 不在其中（会 `BRIEF_NOT_FOUND`），因此新立项变更要先在共享 checkout 建分支并提交 brief，或本轮走 inline 分支并在 brief「决策」中写明隔离手段（例如中途不执行 `bind execute`）。所需能力由产物 `package.json.requiresCommands` 声明、CLI 在物化前断言；能力缺失时 apply 响亮阻塞，不静默降级。
+展示动机、复杂度评级（含理由与期望验证深度）、领域模型（含不变量清单）、决策、任务阶段和知识影响预评估，提示下一步使用 `shadow-dev-apply`。评级随 propose 确认一并由用户批准；知识评估引用卡片更新时须写明 `verified-depth`。评级为 **L** 时同步提示并行选项：与其他变更并行或需要独立工作区时，apply 阶段用 `shadow-dev worktree plan/execute` 创建专属 workspace，避免共享 checkout 的分支腾挪。**注意执行顺序**：worktree 从基线派生新工作树，此时尚未提交的 brief 不在其中（会 `BRIEF_NOT_FOUND`），因此新立项变更要先在共享 checkout 建分支并提交 brief，或本轮走 inline 分支并在 brief「决策」中写明隔离手段（如中途不执行 `bind execute`）。所需能力由产物 `package.json.requiresCommands` 声明、CLI 在物化前断言；能力缺失时 apply 响亮阻塞，不静默降级。
 
 GitHub Issue 必须先 plan、确认后 execute，禁止原始 `gh` 写命令。plan 把标题、正文、labels 和 planHash 持久化到 brief，execute 只需 `--name --confirm`。仓库自动从 `origin` remote 推导（`github.com[:/]owner/repo`），非 GitHub remote 或多仓库场景用 `change create --repository <owner/repo>` 显式指定。issue labels 从 change type 映射：feature→`feature`、fix→`fix`、build→`build`、chore→`chore`、docs→`docs`、refactor→`refactor`、style→`style`、test→`test`。
 

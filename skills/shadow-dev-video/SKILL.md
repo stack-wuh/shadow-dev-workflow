@@ -7,7 +7,7 @@ description: wuh.site 视频工作室制作流程——AI 导演工作流：从�
 
 为 wuh.site.video 视频工作室制作长片（≥2min）。两段式：前期定稿后再正式制作，避免在错误叙事上烧动效工时。素材仓库：`github/wuh.site.video`（工作室三层结构，见其项目内知识卡）。方法论基座：本技能目录 `ai-director.md`（2026-11-07 五路调研沉淀——开源管线/官方指南/中文实战/生图工程/视听语言；逐镜词汇表、生图模板、翻车诊断查它，本文件不复述）；镜级契约：`shot-spec.md`。
 
-> **渲染只在 GitHub Actions。** 本机（8 核 / 16GB 集显）跑不动 Remotion，本地起渲染会把机器堵死（实测 88 个僵尸 chrome-headless、一条跑了 2h50m 占 82% CPU，导致后续抽帧全部 SIGSEGV）。本机只允许：文本处理、音频处理（ffmpeg/sox/python+numpy）、git、`gh`、读 CI 产物抽帧。
+> **渲染只在 GitHub Actions。** 本机（8 核 / 16GB 集显）跑不动 Remotion，本地起渲染会把机器堵死（实测见 `references/v12-evidence.md`）。本机只允许：文本处理、音频处理（ffmpeg/sox/python+numpy）、git、`gh`、读 CI 产物抽帧。
 
 ## 两段式管线
 
@@ -17,9 +17,9 @@ description: wuh.site 视频工作室制作流程——AI 导演工作流：从�
 3. **资产层**（2026-11-07 新增，与分镜并行）：**先定资产，禁逐镜现摇**——
    - **风格锚点** `style-anchor.md`：全片一次定义——冻结风格块（媒介+镜头+光线+调色，每条生图 prompt 开头原样复用，逐镜只换场景/机位/动作）+ 参考机制三选一（sref code / 风格 LoRA / 风格参考图走 IP-Adapter）；seed 不锁风格不锁角色（ai-director §4.0）
    - **角色定妆**：`character-design.md`（五段设定）之上补**定妆 Hero 图 + 正/侧/背三视图**，建身份锚三选一（PuLID / --oref / 角色 LoRA）；角色卡用「不可变特征」结构级描述（发型长度、领口形状、腰线位置），**禁写「保持一致」**——那不是约束，是许愿
-   - **场景图**：关键场景空镜概念图（prompt 必须写「无人物」），光线来源/方向/色温入风格锚点
+   - **场景图**：关键场景空镜概念图——prompt 必须写「无人物」；光线来源/方向/色温入风格锚点
    - 此后逐镜生图 prompt 只**引用资产**（「@图片1 伸手取伞」），不复述外观
-4. **分镜脚本** `storyboard.md`：分镜师 subagent 产出——把定稿剧本镜头化：逐镜表（镜号/画面/镜头语言/文案/时长/转场/音效点）+ **强 schema 导演列（2026-11-07 增补）**：**景别+运镜**（每镜一种镜头语言；情绪能量越高镜头越紧；运镜×情绪与滥用警告查 ai-director §3）/光线/构图/**尾帧描述**（本镜结束时画面停在哪——下一镜衔接锚）/**资产外键**（character_ids / environment_id，必须在资产层登记）+ 旁白字数硬表（2.5s≤20 字、5s≤40 字、10s≤82 字，防音画漂移）+ 帧数对账表（各幕相加 = 总帧数，30fps）。硬规矩：单镜 ≤10s，长动作强制拆镜；相邻镜组换空间开场；文案照抄剧本不改写，叙事要动回剧本层先改剧本。新列的 `shots.mjs import` 解析与机器校验（外键/字数）由素材仓后继 change 适配落地，此前为分镜师自查项
+4. **分镜脚本** `storyboard.md`：分镜师 subagent 产出——把定稿剧本镜头化：逐镜表（镜号/画面/镜头语言/文案/时长/转场/音效点）+ **强 schema 导演列（2026-11-07 增补）**：**景别+运镜**（每镜一种镜头语言；情绪能量越高镜头越紧；运镜×情绪与滥用警告查 ai-director §3）/光线/构图/**尾帧描述**（本镜结束时画面停在哪——下一镜衔接锚）/**资产外键**（character_ids / environment_id）——必须在资产层登记+ 旁白字数硬表（2.5s≤20 字、5s≤40 字、10s≤82 字，防音画漂移）+ 帧数对账表（各幕相加 = 总帧数，30fps）。硬规矩：单镜 ≤10s，长动作强制拆镜；相邻镜组换空间开场；文案照抄剧本不改写，叙事要动回剧本层先改剧本。新列的 `shots.mjs import` 解析与机器校验（外键/字数）由素材仓后继 change 适配落地，此前为分镜师自查项
 5. **动效规范** `motion-spec.md`：UE 动效大师 subagent 产出——令牌化（曲线/弹性/镜头/粒子/转场/调色）+ 全镜覆盖矩阵（每镜入场/持续/出场/转场必有令牌）+ **每令牌标「实现基元」列**（remotion-capabilities.md §1 决策表）+ **数据动效令牌必备**（凡量必滚：数字滚动/滚轮/冲线落定/图表生长/描画——静态数据展示＝违规；量才滚标识不滚、落定对音点，查 ai-director §7）
 6. **Animatic 分镜板**：真实内容单色简板（**不是空框**）预演节奏，渲染后按「评审循环 · 内联预览页」出预览交用户评审定稿（只看构图/节奏/文案，不看画面质量）
 
@@ -33,9 +33,9 @@ description: wuh.site 视频工作室制作流程——AI 导演工作流：从�
 4. **配乐多轨**：CC-BY 曲目（incompetech 等）多段交叉淡化对拍，独立 `SiteFilmAudio` comp（镜渲染恒无音轨，SFX v1 冻结）；`public/<slug>/` 入库（staticFile 以 public/ 为根）；署名清单随片交付
 5. **配音轨（配音师 subagent）**：走 `shadow-dev-tts` 管线（工具 `D:\works\qwen-tts`，Token Plan 端点与音色白名单实证见素材仓知识卡 `tts-voiceover-pipeline`）——**双声部设计**（讲述者/纸的声音，各只说该说的，不做解释性旁白）、**落点对位表**（人声只踩音乐回落谷/衰减尾/自然静默；高潮段与留白禁区一字不进）、逐句合成 + 按时间轴静音对齐整轨，人声轨与 BGM 各占一路进装配层 mux；配音文案改动必须同步字幕表与 storyboard 机器真源
 6. **CI 渲染出片**（`.github/workflows/render-film.yml`，runner 钉 `ubuntu-24.04`）：`bundle`（预打包 + 校验单元 + 生成镜清单）→ `shots` 矩阵（一镜一 job，fail-fast 关）→ `assemble`（清点缺镜 → 拼接 → 三重终验）。
-   - **派发必须带 `--ref <branch>`**：不带就跑默认分支 main（本次因此在 main 的旧 manifest 上渲出一支 245s / 38 镜的废片）
+   - **派发必须带 `--ref <branch>`**：不带就跑默认分支 main（实测渲出废片，见 `references/v12-evidence.md`）
    - 单镜重跑：Re-run failed jobs；或 `workflow_dispatch` 传 `shots` 子集
-   - 本机取回：`gh run download <run> -n <timestamp>-<slug> -D out/ci`，用 ffmpeg 按时间点抽帧验收（渲在云上、抽帧看结果，这才是「本地看片」的正确姿势）
+   - 本机取回：`gh run download <run> -n <timestamp>-<slug> -D out/ci`，用 ffmpeg 按时间点抽帧验收。
 7. **终混**：无声成片 + 旁白轨（adely 到正片起点）+ BGM 避让床 → `amix` → 限幅 → AAC；脚本 `wuh.site.video/scripts/mux-film.sh`
 
 ## 评审循环（云上出草片 → 本机抽帧看）
@@ -51,10 +51,10 @@ description: wuh.site 视频工作室制作流程——AI 导演工作流：从�
 
 **别把「本地能出图」当验收**：本地抽帧受机器状态影响，同一帧可能渲出半成品；CI 出片才作数。
 
-## 执行纪律（实战坑位，逐条必守；详见素材仓 render-stability-playbook）
+## 执行纪律（实战坑位，逐条必守；详见素材仓 render-stability-playbook 与 `references/v12-evidence.md`）
 
-- **本机不渲（第一铁律）**：所有渲染走 GitHub Actions。万一必须本地跑（用户明确要求），先清场：`lsof -ti :3211 | xargs kill -9`、`pkill -f chrome-headless-shell`、`pkill -f puppeteer_dev_chrome_profile`——僵尸 Chrome 是数小时连败与 SIGSEGV 的头号真凶（本次残留 88 个）
-- **帧号只用局部**：Sequence 挂载后 useCurrentFrame 已是局部帧；镜内动画 `frame - shotStart`，禁止再减幕起点（六幕全军覆没的教训）
+- **本机不渲（第一铁律）**：所有渲染走 GitHub Actions。万一必须本地跑（用户明确要求），先清场：`lsof -ti :3211 | xargs kill -9`、`pkill -f chrome-headless-shell`、`pkill -f puppeteer_dev_chrome_profile`——僵尸 Chrome 是数小时连败与 SIGSEGV 的头号真凶
+- **帧号只用局部**：Sequence 挂载后 useCurrentFrame 已是局部帧；镜内动画 `frame - shotStart`，禁止再减幕起点
 - **镜渲染确定性**：随机只 `random(seed)`，禁 `Date.now`/`Math.random`/渲染期网络请求——同 bundle 同帧同像素是镜级缓存成立的前提
 - **长任务三禁**：禁阻塞等待（>3 分钟一律后台+轮询）；禁无心跳裸跑（`render-status.json` 的 `updatedAt` 是活/卡唯一判据，停更 120s=卡死即杀，同任务 3 轮止损后通知+停）；禁静默硬磨（每单元完成播报一行进度，会话级 45 分钟无进展停下汇报）。编排进程自身段错误（exit 139）由「退出必通知 + 缓存续跑 ≤3 次」外层保险丝兜底
 - **改 N 处引用 grep 清零**；typecheck 必须跑出明确绿/红（静默失败=没验证），绿后才渲
@@ -72,7 +72,7 @@ description: wuh.site 视频工作室制作流程——AI 导演工作流：从�
 - `import` 自带对账（各幕 Σ 帧 vs 幕表），对不上会红——**这条对账是资产，别绕过**
 
 ### B. Remotion 三个必炸的坑
-1. **`useVideoConfig().durationInFrames` 在装配层是根时长**（如 9060），不是镜长。任何拿它算推进进度的组件，装进序列后推拉近乎静止（1.000→1.002）。镜内一律用**显式传入 `total` + `frame`** 的 `ShotScene/ShotSlide`。本次 21 镜中招，从上一版一直带着。
+1. **`useVideoConfig().durationInFrames` 在装配层是根时长**（如 9060），不是镜长。任何拿它算推进进度的组件，装进序列后推拉近乎静止（1.000→1.002）。镜内一律用**显式传入 `total` + `frame`** 的 `ShotScene/ShotSlide`（实测见 `references/v12-evidence.md`）。
 2. **`interpolate` 的 `inputRange` 必须严格递增**。写死淡入淡出窗（`[from, from+10, to-12, to]`）遇到短于 22f 的元素就变成 `[132,142,138,150]` → 抛 `inputRange must be strictly monotonically increasing` → 该镜三次重试全败 → 整片拼不出。**淡变窗按实际时长自适应**，并留 ≥1f 满亮度。
 3. **兜底写在组件里，不能只写在数据校验里**：生成器警告 ≠ 渲染安全。
 
@@ -109,7 +109,7 @@ description: wuh.site 视频工作室制作流程——AI 导演工作流：从�
 - 入库的是可复现的一切文本与图片：剧本、分镜、底图、组件、cue/lay/审计表、配乐方案、混音脚本
 
 ### H. 多 agent 并行的分工纪律
-- 按幕切片（A1–A4 / A5–A8），一镜一文件、零共享状态；**禁止任何 agent 在本机起渲染**（否则僵尸 Chrome 把机器堵死，全员抽帧 SIGSEGV）
+- 按幕切片（A1–A4 / A5–A8），一镜一文件、零共享状态；**禁止任何 agent 在本机起渲染**（否则僵尸 Chrome 堵机）
 - 每个 agent 交付时自报：改了几镜、底图名逐个核对结果、有没有留旧组件、哪些是它自己判断的
 - Lead 最后统一提交，提交前 `git status` 核对是否混入二进制/隐私文件
 

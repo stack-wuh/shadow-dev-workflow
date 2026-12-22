@@ -6,7 +6,7 @@ description: 开始执行 — 按 brief 的 Phase 执行任务，加载 active K
 
 **执行纪律：** AI 只负责推导、决策与审查 CLI 返回的结果。一切仓库与 GitHub 写操作一律经 `shadow-dev` CLI 完成；禁止原始 `git`/`gh` 写命令，禁止脚本旁路。运行项目测试、lint 与诊断脚本属于收集验证证据，允许直接执行，但结论必须引用真实输出。
 
-**CLI 前置（非协商）：** `shadow-dev` 不在 PATH，或返回 `UNKNOWN_COMMAND` / `ARTIFACT_INCOMPATIBLE`，即**响亮阻塞**——报告「已装 CLI 低于产物 `requiresCommands` 所需」，给出升级动作（`bash scripts/install-cli.sh install --version <pin>` 或 `shadow-dev workflow plan` + `execute`）后停止。禁止静默降级到次优命令路径（如「worktree 不可用就改走 branch」），更禁止回退原始 `git`/`gh`。
+**CLI 前置：** `shadow-dev` 不在 PATH，或返回 `UNKNOWN_COMMAND` / `ARTIFACT_INCOMPATIBLE`，即**响亮阻塞**——报告「已装 CLI 低于产物 `requiresCommands` 所需」，给出升级动作（`bash scripts/install-cli.sh install --version <pin>` 或 `shadow-dev workflow plan` + `execute`）后停止。禁止静默降级到次优命令路径（如「worktree 不可用就改走 branch」），更禁止回退原始 `git`/`gh`。
 
 **进场：** 任何操作前，先输出：`▶ [进场] shadow-dev-apply · 按 brief 执行`
 
@@ -42,7 +42,7 @@ shadow-dev branch plan --name <name>
 shadow-dev branch execute --name <name> --confirm
 ```
 
-`worktree inspect` 的 `recommendation` 决定路径（该域不可用即按「CLI 前置」阻塞，不得改走 branch 蒙混）：**create**（L 级且无自己的 workspace）→ `worktree plan --name <name> --path <dir>` + `worktree execute --name <name> --path <dir> --confirm` 建独立 workspace（替代 branch 流程，回写 `branch` 与 `workflow.worktree`），此后本变更全部命令在 `cd <dir>` 内执行；**reuse** → 直接 `cd` 到 `workflow.worktree` 记录的目录继续；**inline**（S/M 级）→ 照常 branch 切分支。分支类型使用 feat、fix、refactor、docs 或 chore。
+`worktree inspect` 的 `recommendation` 决定路径——该域不可用即按「CLI 前置」阻塞，禁止改走 branch 蒙混：**create**（L 级且无自己的 workspace）→ `worktree plan --name <name> --path <dir>` + `worktree execute --name <name> --path <dir> --confirm` 建独立 workspace（替代 branch 流程，回写 `branch` 与 `workflow.worktree`），此后本变更全部命令在 `cd <dir>` 内执行；**reuse** → 直接 `cd` 到 `workflow.worktree` 记录的目录继续；**inline**（S/M 级）→ 照常 branch 切分支。分支类型使用 feat、fix、refactor、docs 或 chore。
 
 ### 4. 分析依赖
 
@@ -58,11 +58,11 @@ shadow-dev branch execute --name <name> --confirm
 2. **M**：冒烟命令 + 每条被触及不变量一个观察点 + 走查；不新建测试文件，触及既有探针断言时同步更新（属维护）。
 3. **S**：执行结构、引用、路由和残留扫描（探针可选）。
 
-**取证策略决定实现顺序。** brief 声明 `取证策略: assert-first`（仅 L 级、propose 批准）时，对该策略覆盖的不变量先写失败断言、看到红再写实现，断言留在既有套件并指名 `INV-n`；声明 `observation` 时**不新增测试文件**，长期机检写成 `scripts/` 下的可重复命令（guard 探针）并在 brief 指名它钉哪条。S/M 级新建套件断言文件由 `scripts/check-brief.mjs` 直接判红（INV-4）。既有探针照常跑一遍：绿不加分（门槛而已），红必须归因（真实回归 / 环境噪声如本机 139、禁网、runner 挂死），未归因＝未验证；归因成噪声**不解除门槛**——跑不了就记证据缺口。**夹具必须与真实产物同构**：本仓实测过 YAML 夹具配 JSON 门，9 条断言全绿而门在真实 brief 上静默半读。
+**取证策略决定实现顺序。** brief 声明 `取证策略: assert-first`（仅 L 级、propose 批准）时，对该策略覆盖的不变量先写失败断言、看到红再写实现，断言留在既有套件并指名 `INV-n`；声明 `observation` 时**不新增测试文件**，长期机检写成 `scripts/` 下的可重复命令（guard 探针）并在 brief 指名它钉哪条。S/M 级新建套件断言文件由 `scripts/check-brief.mjs` 直接判红（INV-4）。既有探针照常跑一遍：绿不加分，红必须归因（真实回归 / 环境噪声如本机 139、禁网、runner 挂死），未归因＝未验证；归因成噪声**不解除门槛**——跑不了就记证据缺口。**夹具必须与真实产物同构**：本仓实测过 YAML 夹具配 JSON 门，9 条断言全绿而门在真实 brief 上静默半读。
 
-**进度报告（非协商，`norms/verification.md`「进度可见性」）：** 开工前报数——探针与命令总数 N（逐项列名）、任务总数 M、不变量总数 I。此后每完成一个单元立即输出一行进度线：检查项 `▶ [verify] n/N <检查项> pass|fail`、不变量 `▶ [inv] i/I INV-n observed|pending`（行键与 `scripts/check-brief.mjs` 输出同构）、任务 `▶ [task] m/M <task-id> done`。单步挂起（进程空转、外部命令超时、同一失败重复）先输出 `⏸ [verify|inv|task] <名称> 卡住：<现象与排查方向>` 再处理——用户靠进度线判断是否卡死，静默长跑视为违规。收口汇总行 `✅ N/N 全绿 · I/I 不变量有观察点`，数目与开工报数一致。
+**进度报告（`norms/verification.md`「进度可见性」）：** 开工前报数——探针与命令总数 N（逐项列名）、任务总数 M、不变量总数 I。此后每完成一个单元立即输出一行进度线：检查项 `▶ [verify] n/N <检查项> pass|fail`、不变量 `▶ [inv] i/I INV-n observed|pending`（行键与 `scripts/check-brief.mjs` 输出同构）、任务 `▶ [task] m/M <task-id> done`。单步挂起（进程空转、外部命令超时、同一失败重复）先输出 `⏸ [verify|inv|task] <名称> 卡住：<现象与排查方向>` 再处理——用户靠进度线判断是否卡死，静默长跑视为违规。收口汇总行 `✅ N/N 全绿 · I/I 不变量有观察点`，数目与开工报数一致。
 
-**证据台账（交接契约）：** 「## 结果」段是 apply 交给 review 的唯一交接物，离场前必须落盘。每条观察点行包含：真实命令 + 输出摘要 + 取证 commit（`git rev-parse --short HEAD`）；runtime 观察点另附**入口配方**（入口选择器/路径、操作步骤、环境坑——如后台 tab 节流卡过渡、Teleport 节点在 body 下）。review 直接消费台账：引用已绿证据、按配方抽查，不重新摸索入口（`norms/verification.md`「证据绑定 commit」）。
+**证据台账（交接契约）：** 「## 结果」段是 apply 交给 review 的唯一交接物，离场前必须落盘。每条观察点行包含：真实命令 + 输出摘要 + 取证 commit（`git rev-parse --short HEAD`）；runtime 观察点另附**入口配方**（入口选择器/路径、操作步骤、环境坑——如后台 tab 节流卡过渡、Teleport 节点在 body 下）。review 直接消费台账：引用已绿证据、按配方抽查，不重新摸索入口（`norms/verification.md`「证据绑定 commit」）。**台账与偏差排版：** 验证 / 观察点台账一条不变量一行（独立表格行或有序列表项），同一 INV 多个观察点同样一项一行，**禁止**用 `||`、分号或空格把多条 INV / 多个观察点连排进同一行或同一段；执行期偏差一项一行有序列表（1. 2. …），每项＝偏差现象＋处置或授权来源，**禁止**①②③ 在同一段连排；仅单项时可与字段名同行。
 
 ### 6. 按 Phase 执行
 
@@ -79,6 +79,6 @@ shadow-dev task set --name <name> --task <task-id> --state done --confirm
 
 每个 task 完成后更新，禁止直接改 brief 的受管状态。`task-id` 的格式固定为 `task-N`（N 为正文任务清单中复选框的 1-based 序号），先用 `shadow-dev task list --name <name>` 确认。
 
-**离场门禁（非协商）：** 离场前运行 `node scripts/check-brief.mjs`，确认本 brief 对账闭合（每条 `INV-n` 行含「观察点」或「证据缺口」）；未闭合先补台账，不得离场。门禁通过后输出离场日志并进入 `shadow-dev-review`。
+**离场门禁：** 离场前运行 `node scripts/check-brief.mjs`，确认本 brief 对账闭合（每条 `INV-n` 行含「观察点」或「证据缺口」）；未闭合先补台账，不得离场。门禁通过后输出离场日志并进入 `shadow-dev-review`。
 
 **离场：** 完成时输出：`✅ [离场] shadow-dev-apply · task N/N 完成 · 对账闭合 · 下一步: shadow-dev-review`
