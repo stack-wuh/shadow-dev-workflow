@@ -138,7 +138,7 @@ L 级变更或多变更并行时用 worktree 替代分支腾挪：apply §3 会�
 | `archive plan --name <n>` / `archive execute --name <n> --confirm` | 校验 review passed 且 GitHub API 证明 PR merged 后，brief 移入 `shadow-docs/changes/archive/` 并重建 INDEX |
 | `index rebuild plan` / `index rebuild execute --plan-hash <hash> --confirm` | 重建 `shadow-docs/INDEX.md`（无 brief 上下文，仍需显式传哈希） |
 
-归档是 `shadow-dev-release` 在 PR merged 后的末段动作，正常流程不需要单独调用；漏归档、Actions 自动归档失败与 hotfix 事后补归档时才作为恢复入口使用。发版（打 tag、创建 Release）属 `shadow-dev-publish` 阶段，与单个 change 解耦，可攒多个已合并 change 一次发布。
+归档是 `shadow-dev-release` 在 PR merged 后的末段动作，正常流程不需要单独调用；漏归档、release 末段归档失败与 hotfix 事后补归档时才作为恢复入口使用。发版（打 tag、创建 Release）属 `shadow-dev-publish` 阶段，与单个 change 解耦，可攒多个已合并 change 一次发布。
 
 ## 典型工作流
 

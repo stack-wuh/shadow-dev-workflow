@@ -66,7 +66,7 @@ CLI 校验 review passed 且 PR merged 后，把 `shadow-docs/changes/<name>/` �
 - **归档提交只动 `shadow-docs/`**：不得触碰 `package.json` 与两份宿主清单——版本权威由发版阶段独占，混进来会让 tag 指向的 tree 与实际发布内容分裂。
 - **brief 需一并进提交**：本 change 的 brief 在 `release plan` 的 `--files` 里就要列入，不靠归档提交补。
 - 独立 workspace（`brief.workflow.worktree` 有记录）时归档前先回收：`shadow-dev worktree remove plan --name <name>` + `shadow-dev worktree remove execute --name <name> --confirm`；脏 workspace 以 `WORKTREE_DIRTY` 拒绝，用户明确要求保留现场时可跳过，但须在报告中写明路径。
-- 漏归档、Actions 自动归档失败或 hotfix 事后补归档，用 `shadow-dev-archive` 作为幂等恢复入口补跑，不手改目录与 INDEX。
+- 漏归档、release 末段归档失败或 hotfix 事后补归档，用 `shadow-dev-archive` 作为幂等恢复入口补跑，不手改目录与 INDEX。
 
 ## 6. 输出
 
