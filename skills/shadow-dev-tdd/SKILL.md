@@ -7,7 +7,7 @@ description: 在本会话执行一份含多任务的实现计划时使用：任�
 
 逐 task 派发全新 implementer 子代理执行 TDD 红绿循环，按风险分级审查，收尾做全分支终审；调度上按文件 scope 分波并行、审查与下一实现重叠，让墙钟时间贴近关键路径而不是任务数之和。
 
-**定位：** 执行对象是**实现计划**——含 `Task N` 清单的 plan 文件（如 `writing-plans` 产物）。与 `shadow-dev-apply` 并列不互替：apply 执行 shadow change brief（Knowledge 驱动、`shadow-dev` CLI 受管）；本技能执行独立 plan，以 git worktree 与台账受管。brief 场景走 apply，不要用本技能顶替。
+**定位：** 执行对象是**实现计划**——含 `Task N` 清单的 plan 文件（如 `writing-plans` 产物）。与 `shadow-dev-apply` 并列不互替：apply 执行 shadow change brief、由 `shadow-dev` CLI 受管；本技能执行独立 plan，以 git worktree 与台账受管。brief 场景走 apply，不要用本技能顶替。
 
 **执行纪律：** 一切结论引用真实命令与真实输出。子代理在各自任务 worktree 内的 git 提交是本技能的调度机制，不属于脚本旁路；PR 与远端写操作在收尾阶段交回对应流程（`finishing-a-development-branch` 或 `shadow-dev-release`）。TDD 纪律遵循 `norms/verification.md` 分级制：断言优先（先写失败断言、看到红再写实现）是计划可选取证策略；提交前全量套件绿是本流程的**任务级机器门槛**，不上升为全仓规范。
 
@@ -69,7 +69,7 @@ wave 2: task 3 [tier: review, scope: src/shared/**] (serial — depends on 1+2)
 - **文件 scope：** 优先取计划里每 task 的 `Files:` 清单；没有就从计划文本判定并写进台账；scope 真判不出来就串行（单 task 波）——禁止靠猜制造并行。
 - **派发前机械校验：** `scripts/plan-graph PLAN --wave 1,2 --wave 3 [--scope "1=src/a/**;2=src/b/**"]`——校验 task 号存在、同波 scope 前缀不相交，输出规范台账块。校验不过不派发。
 - `MAX_PARALLEL = 2`；测试套件密闭（无固定端口、无跨 worktree 共享夹具）时最多 3。不再多。
-- **worktree：** 每个并行 task 一个——`scripts/task-worktree task-N BASE` 建 `.tdd/wt-task-N`（分支 `tdd/task-N`），派发时给子代理 `Work from: <打印路径>`。波首在各 worktree 各跑一次项目标准依赖安装（安装本身并行，成本约等于一份）；生态支持时（如 Windows junction `node_modules`）用链接代替重装。
+- **worktree：** 每个并行 task 一个——`scripts/task-worktree task-N BASE` 建 `.tdd/wt-task-N`（分支 `tdd/task-N`），派发时给子代理 `Work from: <打印路径>`。波首在各 worktree 各跑一次项目标准依赖安装（成本约一份）；生态支持时（如 Windows junction `node_modules`）用链接代替重装。
 - **波末顺序合回。** 合并冲突 = scope 判定错了：解决冲突，且这两个撞车 task 此后按一条串行链跑。
 - **串行兜底：** 整条依赖链的计划按单 task 波串行跑——下面的重叠规则仍然生效。
 
@@ -77,7 +77,7 @@ wave 2: task 3 [tier: review, scope: src/shared/**] (serial — depends on 1+2)
 
 task reviewer 是只读的、基于冻结 SHA 区间的 diff 包工作，不需要独占时段：
 
-- task i 的审查包一生成（BASE 派发前已记录——必须），就在**同一条消息里并行派发 reviewer(i) 与下一个 scope 不相交的 implementer**。「下一个不相交」要把 task i 可能的修复范围也算进去；剩余 task 全部与 task i 的 scope 相交时，只派 reviewer(i)，退回串行。
+- task i 的审查包一生成——BASE 必须已在派发前记录——就在**同一条消息里并行派发 reviewer(i) 与下一个 scope 不相交的 implementer**。「下一个不相交」要把 task i 可能的修复范围也算进去；剩余 task 全部与 task i 的 scope 相交时，只派 reviewer(i)，退回串行。
 - 审查出了 Critical/Important 立即派修复——前提是修复 scope 与所有在飞 implementer 不相交；相交就等兄弟落地再修。
 - **重审包必须带 pathspec：** `scripts/review-package BASE HEAD -- <task i 的文件>`。兄弟提交交错在 SHA 区间内，也进不了审查者的 diff。
 - 重叠是优化不是正确性交换：scope 有任何含糊，这一对就不重叠。
@@ -92,7 +92,7 @@ task reviewer 是只读的、基于冻结 SHA 区间的 diff 包工作，不需�
 
 ## 模型选择
 
-用能胜任该角色的最弱模型——省成本也省时间。派发时**必须显式指定模型**，省略会静默继承会话模型（往往最贵）。
+用能胜任该角色的最弱模型——省成本也省时间。派发时**必须显式指定模型**，省略会静默继承会话模型。
 
 - **机械实现任务**（隔立函数、完整规格、1-2 文件）：便宜模型。计划写得足够好时多数任务都是机械的。
 - **集成与判断任务**（多文件协调、模式套用、调试）：标准模型。
@@ -105,7 +105,7 @@ task reviewer 是只读的、基于冻结 SHA 区间的 diff 包工作，不需�
 
 ## 实现者状态处理
 
-- **DONE：** 先做 scope 对账（在该 task 的 worktree 里 `git diff --name-only BASE..HEAD` 对照声明 scope），干净 → `scripts/review-package BASE HEAD` 生成审查包，按重叠规则与下一个派发合并进同一条消息。BASE 用派发前记录的提交——永远不要 `HEAD~1`（多提交任务会被静默截断）。
+- **DONE：** 先做 scope 对账（在该 task 的 worktree 里 `git diff --name-only BASE..HEAD` 对照声明 scope），干净 → `scripts/review-package BASE HEAD` 生成审查包，按重叠规则与下一个派发合并进同一条消息。BASE 用派发前记录的提交——永远不要 `HEAD~1`（多提交会被截断）。
 - **DONE_WITH_CONCERNS：** 先读疑虑。正确性/scope 类先处理再审查——deferred task 顺带升级 review；观察类（如「这个文件变大了」）记台账继续。
 - **NEEDS_CONTEXT：** 补上下文重派；兄弟任务照跑。
 - **BLOCKED：** 评估卡点——上下文问题补上下文原模型重派；需要更强推理换更强模型重派；任务过大拆小；计划本身错升级到人。BLOCKED 不阻塞波内兄弟——记台账，继续跑其余任务。
@@ -204,7 +204,7 @@ task 1 reviewer：Spec ✅；质量问题（Important）：魔法数。
 - review 档的 task 跳过审查，或接受缺任一裁决（spec 合规与代码质量都要）的报告
 - 带着未修复的 Critical/Important 进下一个 task 或波次
 - 让子代理读整份 plan（给它 `scripts/task-brief` 的简报）
-- 省掉场景铺垫（子代理需要知道任务在全局的位置）
+- 省掉场景铺垫（需知全局位置）
 - 无视子代理的问题（先答再让它干）
 - spec 合规接受「差不多」（审出 spec 问题 = 没完成）
 - 跳过审查循环（审出问题 = 修复 = 重审）
