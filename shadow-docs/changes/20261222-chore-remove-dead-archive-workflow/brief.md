@@ -4,7 +4,7 @@
   "name": "20261222-chore-remove-dead-archive-workflow",
   "type": "chore",
   "scope": "distribution",
-  "status": "published",
+  "status": "committed",
   "baseBranch": "main",
   "branch": "chore/20261222-chore-remove-dead-archive-workflow",
   "files": [
@@ -30,8 +30,8 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "pr:97",
-    "planHash": "e5071297b01365475f0d8fa944e54efb81f3fb4197c72ce46edb4dbc89063b46",
+    "checkpoint": "cbfa7f8d501cd3a145e63f14d073e60d4a8b782a",
+    "planHash": "a5e252dc870e56ed3781805065f1687149c038e8fe0a047bab2e95c2944d11cc",
     "updatedAt": null,
     "lastError": null,
     "issuePlan": {
@@ -55,6 +55,12 @@
       "message": "chore(distribution): 删除 archive-on-issue-close 死工作流并修正假自动归档描述",
       "title": "chore(distribution): 删除 archive-on-issue-close 死工作流并修正假自动归档描述",
       "body": "## 变更\n- 删除零运行死代码 `.github/workflows/archive-on-issue-close.yml`（无 `on: issues` 触发器，从未运行）\n- 修正 7 个在用文件 9 处假「issue-close/Actions 自动归档」描述，改为真实机制（release 末段本地 CLI 归档）\n- 涉及：CLAUDE.md:48、README.md:17/74、docs/cli-guide.md:141、shadow-dev-archive/hotfix/release 三技能\n- 删除 shadow-dev-archive 技能悬空的「§3 GitHub Actions 自动归档」小节\n\n## 影响\n- 行为/触发面变化：无运行时行为变化——该 workflow 从未触发；仅文档向 active 卡 `release-artifact-pipeline.md:34` 对齐\n- 明确不受影响的范围：quality-gate.yml / publish-release.yml 两条流水不动；CLI `archive.*` 命令语义不变；历史 change brief 不回改\n\n## 验证\n- `npm run ci` 六门全绿（version/requires:strict/knowledge/brief/smoke/npm test，取证 commit 3405f95）\n- `Test-Path` 已删 workflow → False；肯定式假引用 grep 7 个在用文件命中=0\n- 未覆盖项：GitHub 侧 quality-gate 六门真跑待本 PR 触发，run 链接见 PR checks\n\n## 关联\n- Closes #96\n- brief: shadow-docs/changes/20261222-chore-remove-dead-archive-workflow/brief.md"
+    },
+    "commit": {
+      "files": [
+        "shadow-docs/INDEX.md"
+      ],
+      "message": "chore(distribution): 补登 INDEX 台账条目 20261222-chore-remove-dead-archive-workflow"
     }
   },
   "knowledge": {
