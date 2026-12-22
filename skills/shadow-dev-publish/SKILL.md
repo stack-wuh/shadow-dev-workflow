@@ -60,7 +60,7 @@ shadow-dev release execute --name <载体名> --confirm
 
 动作面＝断言三份 manifest 版本同源且等于目标版本 → 打 tag → 推 tag → 创建 Release。**该能力由 `execution-layer` 提供，本仓只消费，不自行执行 `git tag` / `gh release create`。**
 
-**能力未就位时响亮阻塞（当前状态，非协商）：** 已 pin 的 CLI 命令目录不含发版命令键。此时**停止并输出委托清单**，交用户执行，等用户回传 tag 与 Release 结果：
+**能力未就位时响亮阻塞（当前状态）——此项非协商：** 已 pin 的 CLI 命令目录不含发版命令键。此时**停止并输出委托清单**，交用户执行，等用户回传 tag 与 Release 结果：
 
 ```bash
 node scripts/bump-version.mjs --check        # 复核版本同源

@@ -98,7 +98,7 @@ shadow-dev release execute --name <name> --confirm
 
 ## 不可省清单
 
-- 复现确认先于修复（`norms/verification.md` 分级制：先取到不变量被破坏的可复现观察；取消先红仪式见 2026-10-09 裁决；验证强度与评级匹配非协商）
+- 复现确认先于修复——验证强度与评级匹配非协商（`norms/verification.md` 分级制：先取到不变量被破坏的可复现观察；取消先红仪式见 2026-10-09 裁决）
 - 全部写操作 plan/execute 两段式 + `--confirm`
 - 显式文件清单，禁止 `git add .`
 - main 只接受 PR 合入

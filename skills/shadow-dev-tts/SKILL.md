@@ -7,10 +7,10 @@ description: 产出音频——Qwen TTS 配音管线，文案到可进剪辑软�
 
 把文案变成视频旁白音频。工具载体：shadow-dev-cli 仓 `tools/qwen-tts/`（`tts.py` 零依赖单文件，Python 3.10+；API Key 存工具目录 `.api_key`——不入库，环境变量 `DASHSCOPE_API_KEY` 亦可）。执行真相与实证记录：shadow-dev-cli 仓的 `qwen-tts-voiceover` 知识卡（domain: media-tts）。
 
-## 快速出片（默认路径）
+## 快速出片
 
 1. 文案落成 UTF-8 txt → `cd <cli仓>/tools/qwen-tts && python tts.py 文案.txt --name <slug>`
-2. 成品 `tts-output/<slug>/final.wav`（44.1kHz / 16bit / 单声道），直接拖进剪辑软件；分段原件在 `segments/`（单段失败可只重跑该段）
+2. 成品 `tts-output/<slug>/final.wav`（44.1kHz / 16bit / 单声道），直接拖进剪辑软件；分段原件在 `segments/`
 3. 通道按 Key 前缀自动识别；换通道/模型/音色用 `--plan` / `--model` / `--voice`；`--voices` 列表、`--dry-run` 只看分段不烧额度
 
 ## 通道与音色速查
@@ -20,14 +20,16 @@ description: 产出音频——Qwen TTS 配音管线，文案到可进剪辑软�
 | token | `sk-sp-` | `qwen-audio-3.0-tts-plus` | CosyVoice（已验证 `longanhuan_v3.6`） | 订阅 Credits 抵扣，出片首选 |
 | standard | `sk-` | `qwen3-tts-flash` | Cherry/Ethan 等 48 音色 | 按量计费，多语种/方言 |
 
-## 执行纪律（实证坑位，逐条必守）
+## 执行纪律
+
+以下均为实证坑位，逐条必须遵守。
 
 - **Key 与端点必须配对**：`sk-sp-` 只能走 `token-plan.<region>.maas.aliyuncs.com` 专属端点，喂给通用端点恒 401 `InvalidApiKey`；三套计费体系（订阅 Credits / 免费额度 / 按量）凭证完全隔离，不互抵。
-- **WAV 头必须重写**：服务端返回的 nframes 是占位坏值（5s 音频被标成 ~6.8h），工具内置 `sanitize_wav` 落盘前修复；绕过工具手工拼音频时必须同样修复，否则剪辑软件时长错乱。
-- **URL 即时落盘**：响应里的音频 URL 有时效（约 24h），合成后立刻下载，不把 URL 当持久产物引用。
+- **WAV 头必须重写**：服务端返回的 nframes 是占位坏值，工具内置 `sanitize_wav` 落盘前修复；绕过工具手工拼音频时必须同样修复，否则剪辑软件时长错乱。
+- **URL 即时落盘**：响应里的音频 URL 约 24h 后失效，合成后立刻下载，不把 URL 当持久产物引用。
 - **显式 wav + 44100**：面向剪辑的规格写死（format=wav, sample_rate=44100）；换 mp3 等格式会破坏纯 Python 的 WAV 拼接路径。
 - **单请求 ≤600 字**：工具按 480 字句子边界自动切分再拼接，长文案永远走工具，不手工分段。
-- **先试后量**：计费按 `usage.characters`（与输入字数不同源），批量出片前短文案试音色、`--dry-run` 核分段，满意再跑全篇。
+- **先试后量**：计费按 `usage.characters` 而非输入字数，批量出片前短文案试音色、`--dry-run` 核分段，满意再跑全篇。
 - **长文案出片纪律**：后台运行 + 每段完成播报一行进度；失败重试只跑失败段，不整篇重来。
 
 ## 验收
