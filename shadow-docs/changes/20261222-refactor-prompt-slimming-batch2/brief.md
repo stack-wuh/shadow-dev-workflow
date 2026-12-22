@@ -4,7 +4,7 @@
   "name": "20261222-refactor-prompt-slimming-batch2",
   "type": "refactor",
   "scope": "skills/",
-  "status": "reviewed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "refactor/20261222-refactor-prompt-slimming-batch2",
   "files": [
@@ -23,8 +23,8 @@
     "repository": null,
     "issue": null,
     "issueUrl": null,
-    "pullRequest": null,
-    "pullRequestUrl": null
+    "pullRequest": 95,
+    "pullRequestUrl": "https://github.com/stack-wuh/shadow-dev-workflow/pull/95"
   },
   "review": {
     "conclusion": "passed",
@@ -33,7 +33,7 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": null,
+    "checkpoint": "pr:95",
     "planHash": "5bae5a95ae35875115d71d861190b26847d2521c9610edfad53711bef93c402a",
     "updatedAt": null,
     "lastError": null,
