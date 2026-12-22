@@ -4,7 +4,7 @@
   "name": "20261222-refactor-prompt-slimming-batch2",
   "type": "refactor",
   "scope": "skills/",
-  "status": "published",
+  "status": "archived",
   "baseBranch": "main",
   "branch": "refactor/20261222-refactor-prompt-slimming-batch2",
   "files": [
@@ -28,13 +28,13 @@
   },
   "review": {
     "conclusion": "passed",
-    "verifiedCommit": "08f75624dbf15d71edb9c56119ceeca1f0a8947b",
-    "verifiedAt": "2026-12-22T11:41:30.981Z"
+    "verifiedCommit": "882e310d4e32bef6192f57d2dfc638e78ae453d2",
+    "verifiedAt": "2026-12-22T12:02:08.017Z"
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "pr:95",
-    "planHash": "5bae5a95ae35875115d71d861190b26847d2521c9610edfad53711bef93c402a",
+    "checkpoint": "merged-pr:95",
+    "planHash": "2fbd68fb2675e2990bc5efd4c835565fe52f5cdc3345857d34f31fbedb6f186c",
     "updatedAt": null,
     "lastError": null,
     "release": {
