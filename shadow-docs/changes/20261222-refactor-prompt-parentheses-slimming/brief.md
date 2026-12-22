@@ -4,7 +4,7 @@
   "name": "20261222-refactor-prompt-parentheses-slimming",
   "type": "refactor",
   "scope": "skills/, norms/, menu.md, rules/, knowledge/, shadow-docs/domain.md",
-  "status": "reviewed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "refactor/20261222-refactor-prompt-parentheses-slimming",
   "files": [
@@ -23,8 +23,8 @@
     "repository": "stack-wuh/shadow-dev-workflow",
     "issue": 93,
     "issueUrl": "https://github.com/stack-wuh/shadow-dev-workflow/issues/93",
-    "pullRequest": null,
-    "pullRequestUrl": null
+    "pullRequest": 94,
+    "pullRequestUrl": "https://github.com/stack-wuh/shadow-dev-workflow/pull/94"
   },
   "review": {
     "conclusion": "passed",
@@ -33,8 +33,8 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "issue:93",
-    "planHash": "f603ba782fdffe001a8e87ecb3aea9d11c3fa6741d99f052b6c23a98266d919b",
+    "checkpoint": "pr:94",
+    "planHash": "4c014857e1a7bb5c30d8682fe5c74d7f817f3b620b982b390b96b38c49ad15bc",
     "updatedAt": null,
     "lastError": null,
     "issuePlan": {
