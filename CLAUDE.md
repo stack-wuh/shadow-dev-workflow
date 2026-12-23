@@ -45,7 +45,7 @@
 | 修 Bug、排查、根因定位 | `shadow-dev-debug`（调查态，与 hotfix 互补） |
 | 审查、验收 | `shadow-dev-review` |
 | 提交、PR、merged 后归档 | `shadow-dev-release` |
-| 归档恢复入口（漏归档、Actions 失败、hotfix 补跑） | `shadow-dev-archive` |
+| 归档恢复入口（漏归档、release 末段归档失败、hotfix 补跑） | `shadow-dev-archive` |
 | 正式发版（bump、tag、Release、发布链审查） | `shadow-dev-publish` |
 | Knowledge 查询 | `shadow-dev-knowledge`（propose 自动调用） |
 | 线上急修、紧急修复、hotfix | `shadow-dev-hotfix`（快车道，准入判定见其 SKILL.md） |
