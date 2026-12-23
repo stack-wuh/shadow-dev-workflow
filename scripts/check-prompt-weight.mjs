@@ -14,6 +14,7 @@ const root = resolve(argOf('--root') || process.cwd())
 const WAIVER = 'prompt-weight:ignore'
 const WAIVER_FILE = 'norms/prompt-style.md'
 const WEAK_G = /建议|推荐|尽量|应当|可以|最好|应该/g
+const ABS_G = /(?<![\w])(?:[A-Za-z]:[\\/]|\/(?:Users|home)\/|\\\\wsl\.)/gi
 
 // 受管文件清单：skills 只认 SKILL.md；rules / norms 只认一级 *.md（norms/templates 等子目录不在正文扫描面）。
 function listTargets() {
@@ -46,6 +47,10 @@ for (const rel of files) {
   const lines = readFileSync(join(root, rel), 'utf8').replace(/\r\n/g, '\n').split('\n')
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
+    const absHits = [...new Set(line.match(ABS_G) || [])]
+    if (absHits.length) {
+      fails.push(`[fail] ${rel}:${i + 1}: 写死绝对路径「${absHits.join('、')}」——位置一律运行时取或写占位符`)
+    }
     const hits = [...new Set(line.match(WEAK_G) || [])]
     if (!hits.length) continue
     if (rel === WAIVER_FILE && line.includes(WAIVER)) {

@@ -51,6 +51,7 @@
 | 线上急修、紧急修复、hotfix | `shadow-dev-hotfix`（快车道，准入判定见其 SKILL.md） |
 | 配音、旁白、TTS 语音合成、产出音频 | `shadow-dev-tts`（文案 → 旁白 WAV，Token Plan/百炼双通道自动识别） |
 | 做视频、宣传片、剧本、分镜、AI 导演、生图、首帧、角色一致性、出片 | `shadow-dev-video`（wuh.site.video 工作室：资产层 → 强 schema 分镜 → 生图子管线 → CI 渲染出片 → 终混） |
+| 发 Notion、文章发布、发布博客、md 转 Notion、Notion 草稿、排版迁移 | `shadow-dev-notion`（Markdown → Notion 草稿页：wuh.site 七条风格特征 + 落点约定 + 代码块拆块 + MCP 坑位兜底，完成判据为回读） |
 
 ## 机器门（scripts/ 是执法层）
 
