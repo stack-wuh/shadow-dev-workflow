@@ -4,9 +4,9 @@ description: 开始执行 — 按 brief 的 Phase 执行任务，加载 active K
 ---
 # Shadow Dev Apply — 执行
 
-**执行纪律：** AI 只负责推导、决策与审查 CLI 返回的结果。一切仓库与 GitHub 写操作一律经 `shadow-dev` CLI 完成；禁止原始 `git`/`gh` 写命令，禁止脚本旁路。运行项目测试、lint 与诊断脚本属于收集验证证据，允许直接执行，但结论必须引用真实输出。
+**执行纪律：** AI 只负责推导、决策与审查 CLI 返回的结果。一切仓库与托管平台（GitHub / GitLab）写操作一律经 `shadow-dev` CLI 按 provider 路由完成；仓库、PR/MR 等一律由 CLI 路由解析；禁止原始 `git`/`gh`/`glab` 写命令，禁止脚本旁路。写操作命中 `GITLAB_PROVIDER_NOT_IMPLEMENTED` 时必须原样报告该错误码并响亮阻塞，禁止回落 `gh`、手工 API 或其他绕行。运行项目测试、lint 与诊断脚本属于收集验证证据，允许直接执行，但结论必须引用真实输出。
 
-**CLI 前置：** `shadow-dev` 不在 PATH，或返回 `UNKNOWN_COMMAND` / `ARTIFACT_INCOMPATIBLE`，即**响亮阻塞**——报告「已装 CLI 低于产物 `requiresCommands` 所需」，给出升级动作（`bash scripts/install-cli.sh install --version <pin>` 或 `shadow-dev workflow plan` + `execute`）后停止。禁止静默降级到次优命令路径（如「worktree 不可用就改走 branch」），更禁止回退原始 `git`/`gh`。
+**CLI 前置：** `shadow-dev` 不在 PATH，或返回 `UNKNOWN_COMMAND` / `ARTIFACT_INCOMPATIBLE`，即**响亮阻塞**——报告「已装 CLI 低于产物 `requiresCommands` 所需」，给出升级动作（`bash scripts/install-cli.sh install --version <pin>` 或 `shadow-dev workflow plan` + `execute`）后停止。禁止静默降级到次优命令路径（如「worktree 不可用就改走 branch」），更禁止回退原始 `git`/`gh`/`glab`、手工 API 或其他绕行。
 
 **进场：** 任何操作前，先输出：`▶ [进场] shadow-dev-apply · 按 brief 执行`
 
@@ -14,11 +14,11 @@ description: 开始执行 — 按 brief 的 Phase 执行任务，加载 active K
 
 ### 1. 确认变更和约束
 
-确定 change 名称，读取 brief 引用的 active Knowledge，将其执行约束加入任务上下文。
+必须确定 change 名称，读取 brief 引用的 active Knowledge，将其执行约束加入任务上下文。
 
 **L 级另须载入 brief 的「## 领域模型」段**：限界上下文、统一语言增量与不变量清单进入任务上下文，不变量就是本阶段要逐条取证的验收对象（`norms/domain-model.md`、`rules/iron-laws.md` §7）。缺该段或清单为空 → 退回 propose 补齐后再开工，不得边写边补。
 
-若卡片已 deprecated、source 不存在或 scope 与任务不匹配，停止并返回 propose/review 修正引用。
+若卡片已 deprecated、source 不存在或 scope 与任务不匹配，必须停止并返回 propose/review 修正引用。
 
 ### 2. 检查冲突
 
@@ -26,7 +26,7 @@ description: 开始执行 — 按 brief 的 Phase 执行任务，加载 active K
 shadow-dev conflict inspect --name <name>
 ```
 
-同时检查：
+必须同时检查：
 
 - 其他 active change 是否修改相同文件。
 - 当前代码事实是否与 active Knowledge 冲突。
@@ -46,13 +46,13 @@ shadow-dev branch execute --name <name> --confirm
 
 ### 4. 分析依赖
 
-按 brief Phase 和 task 构建执行表。
+必须按 brief Phase 和 task 构建执行表。
 
-若项目存在 `shadow-docs/signals.md`：按任务域与 scope 匹配信号设定探索优先级——正信号排前，weight ≥ 4 且深度为 runtime 的负信号视为已排除路径；扇宽按 brief 复杂度评级（S 直走 / M 排序 / L 先张满扇形只剪已证死路）。探索中命中或证伪信号时记录，供 review 写回。Bug 调查保持主代理或一个持续上下文，不把关联代码拆给多个子代理。只有无共享状态、不会影响根因判断的任务才并行。
+若项目存在 `shadow-docs/signals.md`：必须按任务域与 scope 匹配信号设定探索优先级——正信号排前，weight ≥ 4 且深度为 runtime 的负信号视为已排除路径；扇宽按 brief 复杂度评级（S 直走 / M 排序 / L 先张满扇形只剪已证死路）。探索中命中或证伪信号时必须记录，供 review 写回。Bug 调查必须保持主代理或一个持续上下文，禁止把关联代码拆给多个子代理。仅允许无共享状态、不会影响根因判断的任务并行。
 
 ### 5. 验证门禁
 
-按 brief 复杂度评级执行验证（`norms/verification.md` 三层职责）。验收对象是不变量，证据是观察点；探针分两类且**门槛不同**：guard 探针（指名 `INV-n` 的 `scripts/check-*.mjs`）必须绿；regression 探针（既有套件）在该仓 CI 实测耗时 ≤ 60s 时必须绿。绿是门槛，不是完成证据：
+必须按 brief 复杂度评级执行验证（`norms/verification.md` 三层职责）。验收对象是不变量，证据是观察点；探针分两类且**门槛不同**：guard 探针（指名 `INV-n` 的 `scripts/check-*.mjs`）必须绿；regression 探针（既有套件）在该仓 CI 实测耗时 ≤ 60s 时必须绿。绿是门槛，不是完成证据：
 
 1. **L**：brief「## 领域模型」段的**每条 `INV-n` 一个可追溯观察点**——真实命令 + 真实输出，必须覆盖拒绝路径与状态不变量（指针不动、无半成品残留、旧路径不可回退），并在「## 结果」段按 `| INV-n | 观察点：… |` 逐行落表——行内必须含「观察点」或「证据缺口」字样（`scripts/check-brief.mjs` 的对账判定按这两个词匹配，缺词判红）；本机确实取不到证据时写明证据缺口与**补充**观察点（CI run 链接＋job 名）。CI 绿灯链接不得单独充当观察点。
 2. **M**：冒烟命令 + 每条被触及不变量一个观察点 + 走查；不新建测试文件，触及既有探针断言时同步更新（属维护）。
@@ -66,9 +66,9 @@ shadow-dev branch execute --name <name> --confirm
 
 ### 6. 按 Phase 执行
 
-- 无依赖且无共享调查上下文的 task 可并行。
-- 有依赖、单 task 或同一 Bug 调查由主代理串行执行。
-- 只修改 brief 声明的文件。
+- 仅允许无依赖且无共享调查上下文的 task 并行。
+- 有依赖、单 task 或同一 Bug 调查必须由主代理串行执行。
+- 只允许修改 brief 声明的文件。
 - Knowledge 最终写入发生在 ship；apply 只记录发现的知识影响。
 
 ### 7. 更新进度
@@ -77,7 +77,7 @@ shadow-dev branch execute --name <name> --confirm
 shadow-dev task set --name <name> --task <task-id> --state done --confirm
 ```
 
-每个 task 完成后更新，禁止直接改 brief 的受管状态。`task-id` 的格式固定为 `task-N`（N 为正文任务清单中复选框的 1-based 序号），先用 `shadow-dev task list --name <name>` 确认。
+每个 task 完成后必须更新，禁止直接改 brief 的受管状态。`task-id` 的格式固定为 `task-N`（N 为正文任务清单中复选框的 1-based 序号），必须先用 `shadow-dev task list --name <name>` 确认。
 
 **离场门禁：** 离场前运行 `node scripts/check-brief.mjs`，确认本 brief 对账闭合（每条 `INV-n` 行含「观察点」或「证据缺口」）；未闭合先补台账，不得离场。门禁通过后输出离场日志并进入 `shadow-dev-review`。
 

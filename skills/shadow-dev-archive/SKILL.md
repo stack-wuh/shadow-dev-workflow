@@ -4,20 +4,20 @@ description: 归档恢复入口 — 幂等补跑已合并 change 的 brief 归�
 ---
 # Shadow Dev Archive — 归档恢复入口
 
-**正常流程不需要单独跑本技能**：`shadow-dev-release` 在 PR merged 后已在末段完成归档。本技能是**幂等恢复入口**，用于三种场景——历史 change 漏归档、release 末段归档漏跑或失败、hotfix 无 issue 需事后补归档。归档一律由本地 CLI 执行，不存在 issue-close 自动触发通道。
+**正常流程无需单独跑本技能**：`shadow-dev-release` 在 PR/MR merged 后已在末段完成归档。本技能是**幂等恢复入口**，用于三种场景——历史 change 漏归档、release 末段归档漏跑或失败、hotfix 无 issue 需事后补归档。归档一律由本地 CLI 执行，不存在 issue-close 自动触发通道。
 
-**执行纪律：** AI 只负责推导、决策与审查 CLI 返回的结果。归档动作本体由 CLI 完成（移动目录、重建 INDEX、本地提交）。唯一允许的原始 git 命令：合并后本地 main 落后时的 `git pull --ff-only` 只读同步；其余一切写操作经 CLI。
+**执行纪律：** AI 只负责推导、决策与审查 CLI 返回的结果。归档动作本体由 CLI 按 provider 路由完成（移动目录、重建 INDEX、本地提交）。唯一允许的原始 git 命令：合并后本地 main 落后时的 `git pull --ff-only` 只读同步；其余一切写操作一律经 `shadow-dev` CLI 完成。命中 `GITLAB_PROVIDER_NOT_IMPLEMENTED` 时必须原样报告该错误码并响亮阻塞，禁止回落 `gh`、手工 API 或其他绕行。
 
 **进场：** 任何操作前，先输出：`▶ [进场] shadow-dev-archive · 归档 merged change`
 
 ## 前置条件
 
 - 本地 main 与远端一致：落后时先 `git pull --ff-only`；HEAD 必须与 review 的 verifiedCommit 同源，不一致时在 main 上重跑 review plan + execute
-- PR 已 merged，由 CLI 通过 GitHub API 验证
+- PR/MR 已 merged，由 CLI 按 provider 路由通过平台 API 验证（GitHub / GitLab；GitLab 占位命中 `GITLAB_PROVIDER_NOT_IMPLEMENTED` 时原样报告响亮阻塞）
 - review conclusion 为 passed
 - brief `workflow.worktree` 有记录的独立 workspace 时，归档前先回收：`shadow-dev worktree remove plan --name <name>` + `shadow-dev worktree remove execute --name <name> --confirm`（脏 workspace 会以 `WORKTREE_DIRTY` 拒绝；用户明确要求保留现场时可跳过回收，但须在归档报告中写明 workspace 路径）
 
-**发版结论不是归档前置**：正式对外发版（打 tag、创建 Release）属 `shadow-dev-publish`，与单个 change 的归档解耦——已合并的 change 不因「还没发版」而禁止归档。若项目 Knowledge 另声明了别的部署触发方式并要求交付证据，按该卡片把结论写进 brief「结果」段，但归档动作本身仍只要求 merged + review passed。
+**发版结论不是归档前置**：正式对外发版（打 tag、创建 Release）属 `shadow-dev-publish`，与单个 change 的归档解耦——已合并的 change 不因「还没发版」而禁止归档。若项目 Knowledge 另声明了别的部署触发方式并要求交付证据，必须按该卡片把结论写进 brief「结果」段，但归档动作本身仍只要求 merged + review passed。
 
 ## 流程
 

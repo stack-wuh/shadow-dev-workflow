@@ -21,12 +21,12 @@ description: 知识库查询 — 根据限界上下文、任务域、关键词�
 
 ### 2. 按菜单路由
 
-1. 读取通用 `menu.md`，得到通用 norms 和通用 Knowledge。
-2. 如项目存在 `shadow-docs/menu.md`，追加项目路由。
-3. 只读取菜单命中的文件，不全文扫描全部 Knowledge。
+1. 必须读取通用 `menu.md`，得到通用 norms 和通用 Knowledge。
+2. 如项目存在 `shadow-docs/menu.md`，必须追加项目路由。
+3. 只允许读取菜单命中的文件，禁止全文扫描全部 Knowledge。
 4. Knowledge 必须同时综合 `domain`、`keywords` 和 `scope` 判断相关性；`domain`（限界上下文）优先于技术域收敛范围，跨上下文的卡片只用于说明依赖，不作为本任务约束。
 5. 默认只读取 `status: active`；deprecated 仅用于追溯替代关系。
-6. 所有变更默认读取 `norms/code-style.md`。
+6. 所有变更一律读取 `norms/code-style.md`。
 
 ## Knowledge 卡片要求
 
@@ -43,14 +43,14 @@ verified: 2026-08-08
 ---
 ```
 
-读取前检查：
+读取前必须检查：
 
 - source 指向存在的 brief。
-- active 卡片出现在 menu 的至少一条路由中。
+- active 卡片必须出现在 menu 的至少一条路由中。
 - scope 是明确的路径、包、路由或业务域。
 - 同一 scope 下不存在相互冲突的 active 结论。
 
-任一检查失败时输出阻塞项，不把卡片作为可靠执行依据。
+任一检查失败时必须输出阻塞项，不得把卡片作为可靠执行依据。
 
 ## 输出格式
 
@@ -86,8 +86,8 @@ verified: 2026-08-08
 
 - 每条适用约束必须进入 brief 的「引用规范」，记录路径、当前结论和 scope。
 - 不遵循约束时必须在「决策」中说明理由。
-- 新增 Knowledge 前按 `domain + keywords + scope` 查重，能更新现有卡片时不新增。
-- 命中卡片中的公开名词必须与 `norms/domain-model.md` 术语表及项目上下文地图一致；不一致时列为阻塞项返回 propose，不自行改词或改地图。
+- 新增 Knowledge 前必须按 `domain + keywords + scope` 查重，能更新现有卡片时不得新增。
+- 命中卡片中的公开名词必须与 `norms/domain-model.md` 术语表及项目上下文地图一致；不一致时必须列为阻塞项返回 propose，不得自行改词或改地图。
 - 新组件和样式必须先确认项目组件库是否已有可复用实现。
 
 **离场：** 完成时输出：`✅ [离场] shadow-dev-knowledge · 命中 N 条 active 卡片 · 返回 shadow-dev-propose`

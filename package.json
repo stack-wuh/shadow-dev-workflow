@@ -6,14 +6,15 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test test/bootstrap.test.mjs test/brief-gate.test.mjs test/install-cli.test.mjs test/pack.test.mjs test/release-smoke.test.mjs",
+    "test": "node --test test/bootstrap.test.mjs test/brief-gate.test.mjs test/install-cli.test.mjs test/pack.test.mjs test/release-smoke.test.mjs test/prompt-weight.test.mjs",
     "check:requires": "node scripts/check-requires.mjs",
     "check:requires:strict": "node scripts/check-requires.mjs --strict",
     "check:knowledge": "node scripts/check-knowledge.mjs",
     "check:brief": "node scripts/check-brief.mjs",
     "check:smoke": "node scripts/check-release-smoke.mjs",
+    "check:prompt-weight": "node scripts/check-prompt-weight.mjs",
     "check:version": "node scripts/bump-version.mjs --check",
-    "ci": "npm run check:version && npm run check:requires:strict && npm run check:knowledge && npm run check:brief && npm run check:smoke && npm test"
+    "ci": "npm run check:version && npm run check:requires:strict && npm run check:knowledge && npm run check:brief && npm run check:smoke && npm run check:prompt-weight && npm test"
   },
   "cliVersion": "v1.9.0",
   "requiresCommands": [
