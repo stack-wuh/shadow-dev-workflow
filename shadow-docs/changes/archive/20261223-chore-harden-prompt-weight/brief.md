@@ -4,7 +4,7 @@
   "name": "20261223-chore-harden-prompt-weight",
   "type": "chore",
   "scope": "workflow-governance",
-  "status": "published",
+  "status": "archived",
   "baseBranch": "main",
   "branch": "chore/20261223-chore-harden-prompt-weight",
   "files": [
@@ -53,16 +53,16 @@
   },
   "review": {
     "conclusion": "passed",
-    "verifiedCommit": "3405f956bdff325b9239a382c62e6dd2df0eadc8",
-    "verifiedAt": "2026-12-23T02:55:35.690Z"
+    "verifiedCommit": "fd19e5581addf447d533e10f5385f551588650e3",
+    "verifiedAt": "2026-12-23T03:34:51.008Z"
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "pr:99",
-    "planHash": "2e844f0dd1234905d10889c8ed706e51ace4ee7968fc3cec3f48002c70080f42",
+    "checkpoint": "merged-pr:99",
+    "planHash": "de4bcb354311ec60ab290030f91dcec281a71f4274bc8d340c7271588dd5a5ac",
     "updatedAt": null,
     "lastError": null,
-    "worktree": "D:\\works\\_worktrees\\shadow-dev-workflow\\20261223-chore-harden-prompt-weight",
+    "worktree": null,
     "issuePlan": {
       "title": "[chore] 全仓加固提示词权重词并接入机器门禁",
       "titleRaw": "全仓加固提示词权重词并接入机器门禁",
@@ -117,7 +117,7 @@
   "knowledge": {
     "action": "无需变更",
     "target": null,
-    "reason": "本次为规范与技能提示词加固：norms/prompt-style.md 与 30 个受管提示词文件在本次已更新，无 knowledge 卡片变更"
+    "reason": "合并后 main 上重跑 review：提示词与 CI 门禁变更已随 PR #99 合入，GitHub Actions 六项检查全绿，无 knowledge 卡片变更"
   }
 }
 ---
