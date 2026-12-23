@@ -4,7 +4,7 @@
   "name": "20261223-chore-update-notion-skill",
   "type": "chore",
   "scope": "workflow-governance",
-  "status": "reviewed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "chore/20261223-chore-update-notion-skill",
   "files": [
@@ -16,8 +16,8 @@
     "repository": "stack-wuh/shadow-dev-workflow",
     "issue": 100,
     "issueUrl": "https://github.com/stack-wuh/shadow-dev-workflow/issues/100",
-    "pullRequest": null,
-    "pullRequestUrl": null
+    "pullRequest": 101,
+    "pullRequestUrl": "https://github.com/stack-wuh/shadow-dev-workflow/pull/101"
   },
   "review": {
     "conclusion": "passed",
@@ -26,7 +26,7 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "issue:100",
+    "checkpoint": "pr:101",
     "planHash": "c21804de627d28acf4dcdea479b6af155c77699d898a7d3ba2518d8a9739522c",
     "updatedAt": null,
     "lastError": null,
