@@ -49,5 +49,7 @@
 | 20261107-chore-release-v740 | ✅ 完成 | shadow-docs/changes/archive/20261107-chore-release-v740/brief.md |
 | 20261107-feature-ai-director-video-skill | ✅ 完成 | shadow-docs/changes/archive/20261107-feature-ai-director-video-skill/brief.md |
 | 20261110-docs-remotion-capabilities | ✅ 完成 | shadow-docs/changes/archive/20261110-docs-remotion-capabilities/brief.md |
+| 20261222-chore-remove-dead-archive-workflow | published | shadow-docs/changes/20261222-chore-remove-dead-archive-workflow/brief.md |
 | 20261222-refactor-prompt-parentheses-slimming | ✅ 完成 | shadow-docs/changes/archive/20261222-refactor-prompt-parentheses-slimming/brief.md |
 | 20261222-refactor-prompt-slimming-batch2 | ✅ 完成 | shadow-docs/changes/archive/20261222-refactor-prompt-slimming-batch2/brief.md |
+| 20261223-chore-harden-prompt-weight | published | shadow-docs/changes/20261223-chore-harden-prompt-weight/brief.md |

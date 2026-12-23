@@ -44,7 +44,7 @@ const SKILLS = readdirSync(join(ROOT, 'skills'), { withFileTypes: true })
 // INV-5 快照：frontmatter description 的 sha256（本次只硬化正文，name/description 不得改动）
 const FRONTMATTER_HASH = {
   'shadow-dev-apply': '79591c82858de874e63c791cb5884c265dd050f548b302cc41f988749f4657c7',
-  'shadow-dev-archive': 'cfa523a69cd57017faedacbd4c0299c61af23165775bfcfcc42db3984b71add8',
+  'shadow-dev-archive': '358b82f05fd2d0c0db03002349d432659bd2569f0db18a82d595fc0ea46ef6ff', // main #97 修正假自动归档描述后同步快照
   'shadow-dev-debug': '5b122f2f4924f0d564e76862aad66e186fe464e0dd231903b1c82a62b856f85c',
   'shadow-dev-design': '4b9e6bcfe038fa1b947a28b55f6179f5b8f7c5b602c05b50672a7a0b5972a908',
   'shadow-dev-drawio': 'ec6fd16f57a88a7eef95a89581b90d1d21990136074ae4d1c10df4209ed6f69a',

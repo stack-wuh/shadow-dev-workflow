@@ -14,7 +14,7 @@ skills/
 ├── shadow-dev-debug/       # Bug 根因调查：复现固定、假设验证、同源扫描（调查态技能）
 ├── shadow-dev-review/      # 质量门禁和最终知识评估
 ├── shadow-dev-release/     # Knowledge 闭环 + 提交 + PR + merged 后归档
-├── shadow-dev-archive/     # 归档恢复入口（漏归档 / Actions 失败时幂等补跑）
+├── shadow-dev-archive/     # 归档恢复入口（漏归档 / release 末段归档失败时幂等补跑）
 ├── shadow-dev-publish/     # 正式发版：bump + tag + Release + 审查发布链
 ├── shadow-dev-knowledge/   # 精确查询 active Knowledge
 └── shadow-dev-hotfix/      # 紧急修复快车道：最小修复直达 PR
@@ -71,7 +71,7 @@ propose → apply → review → release → publish
 - **release：** 新增、原位更新、废弃卡片或记录无需变更，提交并发布 PR；PR merged 后在本阶段末段把 brief 移入 `archive/` 并重建 INDEX——所有代码问题提交完即收口。
 - **publish：** 正式对外发版，**与单个 change 解耦**：只在要求发布可安装产物时运行，一次可攒多个已合并 change。bump 三份 manifest → 提交合并 → 打 tag 创建 Release → 审查 `publish-release` 发布链与冒烟。发版自身也建一个 `chore` change 作载体，结论回填后归档。
 
-漏归档、Actions 自动归档失败或 hotfix 事后补归档，用 `shadow-dev-archive` 作为幂等恢复入口。
+漏归档、release 末段归档失败或 hotfix 事后补归档，用 `shadow-dev-archive` 作为幂等恢复入口。
 
 ## brief
 

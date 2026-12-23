@@ -94,7 +94,7 @@ shadow-dev release plan --name <name> --files <逗号分隔路径> --message "fi
 shadow-dev release execute --name <name> --confirm
 ```
 
-复合命令一次完成 commit → push → PR/MR（直达 main，幂等可断点续跑）。归档在 PR/MR merged 后由 release 末段自动完成（快车道同样先 `review execute` 写入 passed 结论）；无 issue 时 Actions 不触发自动归档，漏归档用 `shadow-dev-archive` 幂等补跑。正式对外发版按需走 `shadow-dev-publish`——发版与 change 解耦，快修不单独决定版本号。
+复合命令一次完成 commit → push → PR/MR（直达 main，幂等可断点续跑）。归档在 PR/MR merged 后由 release 末段本地 CLI 自动完成（快车道同样先 `review execute` 写入 passed 结论）；归档无 issue-close/Actions 自动触发通道，漏归档用 `shadow-dev-archive` 幂等补跑。正式对外发版按需走 `shadow-dev-publish`——发版与 change 解耦，快修不单独决定版本号。
 
 ## 不可省清单
 
