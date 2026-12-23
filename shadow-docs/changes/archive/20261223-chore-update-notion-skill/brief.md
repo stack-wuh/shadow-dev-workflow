@@ -4,7 +4,7 @@
   "name": "20261223-chore-update-notion-skill",
   "type": "chore",
   "scope": "workflow-governance",
-  "status": "published",
+  "status": "archived",
   "baseBranch": "main",
   "branch": "chore/20261223-chore-update-notion-skill",
   "files": [
@@ -21,13 +21,13 @@
   },
   "review": {
     "conclusion": "passed",
-    "verifiedCommit": "337a07848dec85f160cde1870636f01a1a190d03",
-    "verifiedAt": "2026-12-23T09:54:16.797Z"
+    "verifiedCommit": "ebd298835f208dcbd33641fccd5c59816e610d1b",
+    "verifiedAt": "2026-12-23T09:59:56.000Z"
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "pr:101",
-    "planHash": "c21804de627d28acf4dcdea479b6af155c77699d898a7d3ba2518d8a9739522c",
+    "checkpoint": "merged-pr:101",
+    "planHash": "e47eaa34c4089d765bccd151e84de2c537f0f66d088b19a22f9e333f31eb36c4",
     "updatedAt": null,
     "lastError": null,
     "issuePlan": {
