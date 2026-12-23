@@ -50,7 +50,7 @@ const FRONTMATTER_HASH = {
   'shadow-dev-drawio': 'ec6fd16f57a88a7eef95a89581b90d1d21990136074ae4d1c10df4209ed6f69a',
   'shadow-dev-hotfix': '8c9c8f6264d66a4d6b09819cd6446a20870018ae2dbab26c04ef0b0b0e33b0ff',
   'shadow-dev-knowledge': '2bc39647e62b055380981fd31db459947695ce65af0ca2139ac77f6679c1619f',
-  'shadow-dev-notion': 'b44e24f5d46e881a6f1aeac13776cdd361f4726d41a404e00b88506ca5c4fba9', // 2026-12-23 新增 Notion 发布技能同批登记
+  'shadow-dev-notion': '5863513c44f9f8689f65298389cbd6509ccacaf28691c2e370d2da46d11a8ee4', // 2026-12-23 扩展知识库与原创图标/封面触发面后同步快照
   'shadow-dev-propose': '89ac2ca828f2be7431bfdc18ed00f4b9cab213819715aa1123d604b535869e3a',
   'shadow-dev-publish': '3f678bd4ca32b7f6e3e7a4a6d5254388caa1c37e0faf201c023a23d7ab51d57d',
   'shadow-dev-release': '392c2675baf682979159d026ebdd779d484912d6fc7c73a368d06ab827cf01ef',
