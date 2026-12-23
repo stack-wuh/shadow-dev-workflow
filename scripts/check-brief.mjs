@@ -9,10 +9,13 @@ const argOf = (flag) => { const i = argv.indexOf(flag); return i >= 0 ? argv[i +
 const root = resolve(argOf('--root') || process.cwd())
 
 // 门自本变更起只作用于新立项与其后在途 brief（INV-6）。名单只减不增：archive 消解一份就删一行。
+// 仅允许补录门生效前已存在、有引入提交证据但初始漏列的历史 brief；不得为新 brief 增量。
 // 往里塞新 brief 等于把门关掉；追溯判红历史 brief 只会逼执行者改旧文档换绿灯，那是伪证不是修复。
 const GRANDFATHERED = new Set([
   '20261010-build-quality-gate',
   '20261010-refactor-domain-driven-workflow',
+  '20261010-feature-brief-scope-amend',
+  '20261010-fix-worktree-uncommitted-brief',
 ])
 
 const STRATEGIES = new Set(['assert-first', 'observation'])

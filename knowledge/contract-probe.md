@@ -9,6 +9,7 @@ source:
   - changes/20261012-refactor-evidence-gate-layers/brief.md
   - changes/20261012-fix-smoke-failure-as-fixture/brief.md
   - changes/20261012-refactor-release-smoke-single-implementation/brief.md
+  - changes/20261223-fix-brief-gate-grandfather-legacy-briefs/brief.md
 verified: 2026-10-12
 verified-depth: runtime
 verified-scope: 本卡分层结论以真实命令取证——`scripts/check-brief.mjs` 自身断言 `node --test test/brief-gate.test.mjs` 9/9 绿（含拒绝路径与阶段边界）；`npm run check:brief` 在真实仓 fail=0 且点名豁免 2 份历史在途 brief；CI 禁项集合追加一条被废除的 L 级逃逸口措写（该字符串只存在于 workflow 参数里，本卡不逐字复现）后 `npm run check:knowledge -- --forbid <集合>` exit=0；regression 套件 `npm test` 11/11 绿。**先红记录**：门实现前该 9 条断言 exit=1（Cannot find module scripts/check-brief.mjs），实现后转绿——assert-first 顺序在本变更自身上跑通。**中途实测到本卡新增的第 4 则「夹具同构」**：初版夹具按 YAML frontmatter 写而真实 brief 是 `shadow-dev/v1` JSON，9 条断言全绿而门在真实仓把 status 读成默认 draft、files 读成空集（静默半读），修正夹具并加「非 JSON 即判红」断言后才暴露。
@@ -49,7 +50,7 @@ verified-scope: 本卡分层结论以真实命令取证——`scripts/check-brie
 ## 验证方式
 
 1. `node scripts/check-brief.mjs` 对在途 brief 判绿，且对不合规 brief 给出 `MISSING_DOMAIN_MODEL / BAD_INV_FORMAT / DUPLICATE_INV / UNRECONCILED INV-n / ASSERT_FIRST_NEEDS_L / BAD_FRONTMATTER` 之类可定位到文件的码。
-2. 门不追溯 `shadow-docs/changes/archive/`；豁免名单只减不增，且每次运行点名被豁免的 brief。
+2. 门不追溯 `shadow-docs/changes/archive/`；豁免名单不得为新 brief 增量；有历史证据的 pre-gate 漏列补录除外，且每次运行点名被豁免的 brief。
 3. 红灯记录中可见归因结论（回归／噪声），未归因视为未完成。
 4. 残留禁项定位到**文件:行号**；CI run 链接作为补充观察点时须可点开且指明 job。
 
@@ -71,7 +72,7 @@ verified-scope: 本卡分层结论以真实命令取证——`scripts/check-brie
 ## 验证方式
 
 1. `node scripts/check-brief.mjs` 对在途 brief 判绿，且对不合规 brief 给出 `MISSING_DOMAIN_MODEL / BAD_INV_FORMAT / DUPLICATE_INV / UNRECONCILED INV-n / ASSERT_FIRST_NEEDS_L / BAD_FRONTMATTER` 之类可定位到文件的码。
-2. 门不追溯 `shadow-docs/changes/archive/`；豁免名单只减不增，且每次运行点名被豁免的 brief。
+2. 门不追溯 `shadow-docs/changes/archive/`；豁免名单不得为新 brief 增量；有历史证据的 pre-gate 漏列补录除外，且每次运行点名被豁免的 brief。
 3. 红灯记录中可见归因结论（回归／噪声），未归因视为未完成。
 4. 残留禁项定位到**文件:行号**；CI run 链接作为补充观察点时须可点开且指明 job。
 
