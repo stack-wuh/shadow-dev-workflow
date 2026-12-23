@@ -113,3 +113,27 @@ test('门的自我防线：frontmatter 非 JSON 时拒绝半读', () => {
   assert.equal(r.code, 1)
   assert.match(r.out, /BAD_FRONTMATTER/)
 })
+
+test('INV-1 pre-gate 补录：两个历史 brief 被显式豁免并点名', () => {
+  const legacy = [
+    ['20261010-feature-brief-scope-amend', '## 复杂度评级\n- **评级:** M\n\n## 结果\n- 验证: —\n', { files: ['test/newone.test.mjs'] }],
+    ['20261010-fix-worktree-uncommitted-brief', '## 复杂度评级\n- **评级:** L\n\n## 不变量（验收对象）\n- INV-1 旧格式\n\n## 结果\n- 验证: —\n', {}],
+  ]
+  for (const [name, body, extra] of legacy) {
+    const fx = fixture(name, body, { status: 'published', ...extra })
+    const r = run(fx.root)
+    assert.equal(r.code, 0, r.out)
+    assert.ok(r.out.includes('GRANDFATHERED shadow-docs/changes/' + name + '/brief.md'), r.out)
+    assert.match(r.out, /warn=1/)
+    assert.match(r.out, /fail=0/)
+  }
+})
+
+test('INV-2 严格边界：未列入豁免名单的不合规 brief 仍判红', () => {
+  const fx = fixture('20261010-feature-brief-scope-unlisted', '## 复杂度评级\n- **评级:** M\n\n## 结果\n- 验证: —\n', { status: 'published', files: ['test/newone.test.mjs'] })
+  const r = run(fx.root)
+  assert.equal(r.code, 1)
+  assert.match(r.out, /MISSING_DOMAIN_MODEL/)
+  assert.match(r.out, /ASSERT_FIRST_NEEDS_L/)
+  assert.doesNotMatch(r.out, /GRANDFATHERED/)
+})
