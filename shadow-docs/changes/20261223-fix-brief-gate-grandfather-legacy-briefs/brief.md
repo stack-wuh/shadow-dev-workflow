@@ -4,7 +4,7 @@
   "name": "20261223-fix-brief-gate-grandfather-legacy-briefs",
   "type": "fix",
   "scope": "workflow-governance",
-  "status": "reviewed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "fix/20261223-fix-brief-gate-grandfather-legacy-briefs",
   "files": [
@@ -16,8 +16,8 @@
     "repository": "stack-wuh/shadow-dev-workflow",
     "issue": 102,
     "issueUrl": "https://github.com/stack-wuh/shadow-dev-workflow/issues/102",
-    "pullRequest": null,
-    "pullRequestUrl": null
+    "pullRequest": 103,
+    "pullRequestUrl": "https://github.com/stack-wuh/shadow-dev-workflow/pull/103"
   },
   "review": {
     "conclusion": "passed",
@@ -26,7 +26,7 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "issue:102",
+    "checkpoint": "pr:103",
     "planHash": "f3ed6f3d1c7ed87f4d9ae69eba88045ce756b757ca06a71d110d9b12fa158048",
     "updatedAt": null,
     "lastError": null,
