@@ -4,7 +4,7 @@
   "name": "20261223-chore-harden-prompt-weight",
   "type": "chore",
   "scope": "workflow-governance",
-  "status": "reviewed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "chore/20261223-chore-harden-prompt-weight",
   "files": [
@@ -48,8 +48,8 @@
     "repository": "stack-wuh/shadow-dev-workflow",
     "issue": 98,
     "issueUrl": "https://github.com/stack-wuh/shadow-dev-workflow/issues/98",
-    "pullRequest": null,
-    "pullRequestUrl": null
+    "pullRequest": 99,
+    "pullRequestUrl": "https://github.com/stack-wuh/shadow-dev-workflow/pull/99"
   },
   "review": {
     "conclusion": "passed",
@@ -58,7 +58,7 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "issue:98",
+    "checkpoint": "pr:99",
     "planHash": "2e844f0dd1234905d10889c8ed706e51ace4ee7968fc3cec3f48002c70080f42",
     "updatedAt": null,
     "lastError": null,
