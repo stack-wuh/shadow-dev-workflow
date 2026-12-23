@@ -7,7 +7,7 @@ description: wuh.site 视频工作室制作流程——AI 导演工作流：从�
 
 为 wuh.site.video 视频工作室制作长片（≥2min）。两段式：前期定稿后再正式制作，避免在错误叙事上烧动效工时。素材仓库：`github/wuh.site.video`（工作室三层结构，见其项目内知识卡）。方法论基座：本技能目录 `ai-director.md`（2026-11-07 五路调研沉淀——开源管线/官方指南/中文实战/生图工程/视听语言；逐镜词汇表、生图模板、翻车诊断查它，本文件不复述）；镜级契约：`shot-spec.md`。
 
-> **渲染只在 GitHub Actions。** 本机（8 核 / 16GB 集显）跑不动 Remotion，本地起渲染会把机器堵死（实测见 `references/v12-evidence.md`）。本机只允许：文本处理、音频处理（ffmpeg/sox/python+numpy）、git、`gh`、读 CI 产物抽帧。
+> **渲染只在 GitHub Actions（GitHub provider 专属流水线）。** 本机（8 核 / 16GB 集显）跑不动 Remotion，本地起渲染会把机器堵死（实测见 `references/v12-evidence.md`）。本机只允许：文本处理、音频处理（ffmpeg/sox/python+numpy）、git、`gh`、读 CI 产物抽帧。
 
 ## 两段式管线
 
@@ -53,7 +53,7 @@ description: wuh.site 视频工作室制作流程——AI 导演工作流：从�
 
 ## 执行纪律（实战坑位，逐条必守；详见素材仓 render-stability-playbook 与 `references/v12-evidence.md`）
 
-- **本机不渲（第一铁律）**：所有渲染走 GitHub Actions。万一必须本地跑（用户明确要求），先清场：`lsof -ti :3211 | xargs kill -9`、`pkill -f chrome-headless-shell`、`pkill -f puppeteer_dev_chrome_profile`——僵尸 Chrome 是数小时连败与 SIGSEGV 的头号真凶
+- **本机不渲（第一铁律）**：所有渲染必须走 GitHub Actions。万一必须本地跑（用户明确要求），必须先清场：`lsof -ti :3211 | xargs kill -9`、`pkill -f chrome-headless-shell`、`pkill -f puppeteer_dev_chrome_profile`——僵尸 Chrome 是数小时连败与 SIGSEGV 的头号真凶
 - **帧号只用局部**：Sequence 挂载后 useCurrentFrame 已是局部帧；镜内动画 `frame - shotStart`，禁止再减幕起点
 - **镜渲染确定性**：随机只 `random(seed)`，禁 `Date.now`/`Math.random`/渲染期网络请求——同 bundle 同帧同像素是镜级缓存成立的前提
 - **长任务三禁**：禁阻塞等待（>3 分钟一律后台+轮询）；禁无心跳裸跑（`render-status.json` 的 `updatedAt` 是活/卡唯一判据，停更 120s=卡死即杀，同任务 3 轮止损后通知+停）；禁静默硬磨（每单元完成播报一行进度，会话级 45 分钟无进展停下汇报）。编排进程自身段错误（exit 139）由「退出必通知 + 缓存续跑 ≤3 次」外层保险丝兜底

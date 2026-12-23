@@ -15,14 +15,14 @@
 - **防什么**：同仓库并存 `[feature] …`、`chore(ci): …`、裸分支名三种标题，历史无法扫读、无法机器校验
 - **触发**：commit subject 与 PR 标题
 - **做什么**：`<type>(<scope>): <subject>`
-  - `type` ∈ `build | feat | chore | style | docs | ui | fix | refactor | ci | test`，小写，取自宿主 `commitlint.config.js` 的 `type-enum`；表外禁用，不新造
+  - `type` ∈ `build | feat | chore | style | docs | ui | fix | refactor | ci | test`，小写，取自宿主 `commitlint.config.js` 的 `type-enum`；表外禁用，禁止新造
   - `scope` ∈ `next | nest | components | hooks | config | shared-contracts | docs | ci`（2026-10-12 定表，8 项）；表外一律不写，**禁止 AI 自行造词**，也不新增同义层级的词
   - `scope` 只表达**代码落点**（目录/包边界）。`deploy` 已删除——它不是落点而是动作，部署链的落点就是 `.github/workflows/**`，用 `ci` 表达，具体动作（restart-nginx、切流、发版）写进 subject
   - `docs` 作 scope 时只指 `packages/docs` 这个包；「只改文档」属意图，走 `type=docs` 且不写 scope
   - 同一维度不重复表达：`type` 已经说明意图时不再把它塞进 scope（避免 `ci(ci):`、`docs(docs):`）
   - 词表变更由人改本文件后重新生成模板
-  - `subject` 单行、≤ 50 字、结尾不加句号，不强制动词开头；整条 ≤ 100 字符（`header-max-length`）
-  - 标题内不写 PR 编号：PR 合并时 GitHub 自动把 `(#<PR>)` 追加进 subject，手写会产出 `(#512) (#515)` 双编号
+  - `subject` 单行、≤ 50 字、结尾不加句号，不要求动词开头；整条 ≤ 100 字符（`header-max-length`）
+  - 标题内禁止写 PR 编号：PR 合并时 GitHub 自动把 `(#<PR>)` 追加进 subject，手写会产出 `(#512) (#515)` 双编号
   - 一个 PR 只装一种 `type`（`CONTRIBUTING.md`「禁止混交」）
 - **验收**：标题匹配 `^(build|feat|chore|style|docs|ui|fix|refactor|ci|test)(\([^)]+\))?!?: \S` 且不含 `(#<数字>)`
 
@@ -44,21 +44,21 @@
 
 - **防什么**：改动无来源，事后答不出「为什么动这里」
 - **触发**：建 PR 前
-- **做什么**：`关联` 段必须有 `Closes #<issue>`；没有对应 issue 时**先建 issue 再提 PR**，不许拿 PR 当来源记录
+- **做什么**：`关联` 段必须有 `Closes #<issue>`；没有对应 issue 时**必须先建 issue 再提 PR**，禁止拿 PR 当来源记录
 - **验收**：正文含 `Closes #<数字>`，且该 issue 存在
 
 ## 5. 禁止署名尾注
 
 - **防什么**：AI 自发追加 `Co-authored-by: 吴红02 <596540@ky-tech.com.cn>`——该约定在仓库规则、shadow-dev CLI、git 全局配置中均不存在，纯属模型习惯
 - **触发**：生成 commit message 或 PR 正文时
-- **做什么**：不写 `Co-authored-by:` 等任何署名行；不在正文重复 PR 编号或标题
+- **做什么**：禁止写 `Co-authored-by:` 等任何署名行；禁止在正文重复 PR 编号或标题
 - **验收**：对 `co-authored-by`（忽略大小写）零命中
 
 ## 6. 换行不许切断 token
 
 - **防什么**：按 ~40 列硬折，产出 `完整\nbrief：…` 这类把词切碎的正文
 - **触发**：写正文时
-- **做什么**：单行 ≤ 100 字符；文件路径、issue 编号、反引号代码、`shadow-docs/…` 链接整行不折断——宁可一行长，不可中间断
+- **做什么**：单行 ≤ 100 字符；文件路径、issue 编号、反引号代码、`shadow-docs/…` 链接必须整行不折断——宁可一行长，不得中间断
 - **验收**：`brief：`、路径、`#<数字>` 不出现在行首
 
 ## 模板与生成

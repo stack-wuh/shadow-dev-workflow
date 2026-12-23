@@ -59,5 +59,9 @@ jobs:
         shell: bash
         run: npm run check:brief
 
+      - name: 强权重词门（约束句弱化词零命中，仅 prompt-style 白名单豁免）
+        shell: bash
+        run: npm run check:prompt-weight
+
       - name: 产物与安装器测试（含 brief 契约门自身断言）
         run: npm test
