@@ -4,7 +4,7 @@
   "name": "20261224-feature-notion-visual-system",
   "type": "feature",
   "scope": "workflow-governance",
-  "status": "reviewed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "feature/20261224-feature-notion-visual-system",
   "files": [
@@ -18,8 +18,8 @@
     "repository": "stack-wuh/shadow-dev-workflow",
     "issue": 104,
     "issueUrl": "https://github.com/stack-wuh/shadow-dev-workflow/issues/104",
-    "pullRequest": null,
-    "pullRequestUrl": null
+    "pullRequest": 105,
+    "pullRequestUrl": "https://github.com/stack-wuh/shadow-dev-workflow/pull/105"
   },
   "review": {
     "conclusion": "passed",
@@ -28,7 +28,7 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "issue:104",
+    "checkpoint": "pr:105",
     "planHash": "db4e979a8a95252c05c2c499a7cb558504cafbb040f61eb61b67a872fb6df25d",
     "updatedAt": null,
     "lastError": null,
