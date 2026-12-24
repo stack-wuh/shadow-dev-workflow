@@ -2,6 +2,15 @@
 
 > 格式、生命周期与护栏见 workflow 仓 `norms/signals.md`。条目按命中时间排序，最新命中的在前。
 
+## SGN-012 · Notion 页级图标/封面在后台标签页禁走系统剪贴板或 CDP 模拟 Ctrl+V，改用页内 Canvas 生成 PNG + 合成 ClipboardEvent 上传
+- 方向: negative
+- 权重: 2
+- 深度: runtime
+- 域/scope: Notion · shadow-dev-notion 页级图标/封面
+- 证据: 20261224-feature-notion-visual-system（真实归档中 `PAGE_HIDDEN` 使 `chrome_key` 粘贴不可用，`chrome_cdp` 的 `Input.dispatchKeyEvent` 模拟 Ctrl+V 把页级图标误改为随机 Emoji；改用页内 Canvas 生成 PNG + 合成 `ClipboardEvent` 后 5 个页面的图标/封面全部落盘、原正文未污染，详见技能内 `references/chrome-upload-playbook.md`）
+- 命中: 1（最近 2026-12-24）
+- 退役条件: Notion 网页在后台标签页支持受信任上传，或 Chrome 合成 `ClipboardEvent` 失效时重审
+
 ## SGN-011 · Windows 上 `npm test` 两挂先查 bash 来源：PATH 首命中 System32/WindowsApps 的 WSL 入口桩时 rc=1 并打印「装 WSL」提示，症状与 pack 解包/安装器内容断言失败同形，别按代码回归排查
 - 方向: negative
 - 权重: 4
