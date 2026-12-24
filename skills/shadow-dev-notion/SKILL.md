@@ -7,6 +7,8 @@ description: Use when 将 Markdown 文章发布到 Notion 或维护 Notion 知�
 
 将 Markdown 或 `.mdx` 发布为 Notion 页面并落入知识库，同时维护原创图标、封面与图册视图。完成判据是 `notion-fetch` 回读与真实渲染，不是工具返回 ok。
 
+> **每个新建 Notion 页面都必须有页级图标 + 页级封面，缺一即未完成。** 正文发布或入库成功不等于页面完成。统一视觉规范见 `references/visual-system.md`，生成器见 `scripts/render-visuals.js`，页内合成粘贴步骤见 `references/chrome-upload-playbook.md`。视觉结论交用户肉眼确认；助手仅确认附件已落盘、页面未污染，禁止跑全量检查或拿自动化结果代替用户审美。
+
 ## 前置
 
 - 禁止写死本机或仓库绝对路径；目标位置运行时向用户索取，示例用 `<博客仓>`、`<源文件>`。
@@ -21,7 +23,8 @@ description: Use when 将 Markdown 文章发布到 Notion 或维护 Notion 知�
 3. 建页：`notion-create-pages` 顶层传 `creation_mode: "draft"` 与 `allow_async`，二者与 `pages` 同级，禁止塞进 `pages[]`；每项含 `properties.title`、`content`、`full_width`。
 4. `allow_async: true` 时返回 async_task，必须用 `get_async_task` 轮询到 succeeded 再取 page id 与 URL；未 succeeded 禁止回读。同步建页直接取 page id。
 5. 回读：`notion-fetch` 取页面 Markdown；`truncated: true` 时按 offset 续读到完整。
-6. 交付：报 page id 与 URL 并附回读证据；草稿默认私有，Move 到指定父页或团队空间由用户拍板。
+6. **补视觉：必须在交付前完成，不得后置省略。** 按 `references/visual-system.md` 给每页定一张视觉卡，用 `scripts/render-visuals.js` 在页内生成图标/封面，按 `references/chrome-upload-playbook.md` 上传并回读附件。缺图标或封面不得进入交付。
+7. 交付：报 page id 与 URL 并附回读证据；草稿默认私有，Move 到指定父页或团队空间由用户拍板。
 
 建页调用形状，正文键名是 `content`：
 
@@ -41,14 +44,16 @@ description: Use when 将 Markdown 文章发布到 Notion 或维护 Notion 知�
 
 ## 页面图标与封面
 
-MCP 无 `create-file-upload`；本地 PNG 只能经 Notion 网页 `Upload` 转成 `attachment:...:image.png`，没有真实附件证据禁止声称已设置。
+**每个新建页都必须有页级图标与页级封面，缺一即未完成。** 必须先查 `references/visual-system.md` 选固定视觉卡（kind/theme/motif/label/subtitle/initials），再用 `scripts/render-visuals.js` 在页内生成；禁止每次临时设计色板、构图，或依赖本机字体/临时文件。视觉是否合格交用户肉眼确认，助手只做附件落盘的最小回读。
 
-- 图标：原创母版派生每页独立主图形与主题色，导出透明方形 PNG（≥256×256），禁止用内置图标库拼凑。
-- 封面：母版 1500×600 PNG。图册 `Card preview = Page cover` 约 16:9，只显示中央约 1067×600（x≈217..1283）；标识、标题、副标题、页脚与主图形必须落在安全区；图册出现残词必须改母版重传，禁止交付裁切封面。
-- 上传：将 PNG 写入系统剪贴板（Windows Clipboard 需 STA）。图标点页级 `Add icon` 或 `Change page icon`，禁止误点 `Change callout icon`；封面 hover `img.notion-page-cover` 及父级触发 `Update the page cover image`；`Add cover` 先塞随机图，必须继续上传自制图替换。弹窗切 `Upload` 页签并确认仍含 `Upload file` 与 `or Ctrl+V to paste an image` 后才可粘贴；激活或焦点切换后必须重新确认弹窗存在，禁止盲发 `Ctrl+V`。图标等 `Preview` 且 `naturalWidth>0` 后点 `Save`；封面粘贴后自动保存并关窗。
-- `PAGE_HIDDEN`：禁止盲重试；确认弹窗仍打开后经 CDP `Input.dispatchKeyEvent` 发送 Control+v 按下与抬起，失败交回用户。
-- 误粘贴正文：立即选中 image block 删除到提示 `1 block deleted`，再用 `notion-fetch` 回读确认原页恢复（空页 `<blank-page>`）。
-- 验收：图标认 `icon="attachment:...:image.png"`；`notion-fetch` 不回显 page cover，封面认 `img.notion-page-cover.src` 新 attachment。图册仅在浏览器 `Settings → Layout → Card preview` 设置，`Page cover` 持久化；等懒加载稳定后截真实图册，待验卡片标题、主图形与配色必须完整可读，首帧半透明重影不算成品。交付附真实图册截图，并核对数据库页顶部封面与图册两处。
+MCP 无 `create-file-upload`；PNG 只能经 Notion 网页 `Upload` 转成 `attachment:...:image.png`，没有真实附件证据禁止声称已设置。
+
+- 图标：用 `scripts/render-visuals.js` 从固定母版派生，每页独立主图形与主题色，导出透明方形 PNG（512×512，源规范 ≥256×256），禁止用内置图标库拼凑或临时改色。
+- 封面：固定 1500×600 PNG。图册 `Card preview = Page cover` 约 16:9，只显示中央约 1067×600（x≈217..1283）；标识、标题、副标题、页脚与主图形必须落在安全区；图册出现残词必须改母版重传，禁止交付裁切封面。
+- 上传：默认走 `references/chrome-upload-playbook.md` 的页内 Canvas + 合成 `ClipboardEvent` 粘贴，不依赖系统剪贴板/系统焦点。图标点页级 `Add icon` 或 `Change page icon`，禁止误点 `Change callout icon`；封面 hover `img.notion-page-cover` 及父级触发 `Update the page cover image`；`Add cover` 先塞随机图，必须继续上传自制图替换。弹窗切 `Upload` 页签并确认出现上传提示（当前界面实测为 `or Ctrl+V to paste an image or link`，部分界面还会显示 `Upload file`）后才可粘贴；激活或焦点切换后必须重新确认弹窗存在，禁止盲发粘贴。图标等 `Preview` 且 `naturalWidth>0` 后点 `Save`；封面粘贴后自动保存并关窗。
+- `PAGE_HIDDEN`：不盲重试、不抢前台；`document.hidden` 时继续用 `chrome_evaluate` 的页内合成粘贴，禁止用 CDP `Input.dispatchKeyEvent` 模拟 Ctrl+V；该误操作案例详见 `references/chrome-upload-playbook.md`。需要真实输入而拿不到焦点时交回用户点亮标签页。
+- 误粘贴正文：立即用 `notion-update-page` 的 `replace_content` 清掉误入图片并回读确认原页恢复（空页 `<blank-page>`）。
+- 验收：图标认 `icon="attachment:...:image.png"`；`notion-fetch` 不回显 page cover，封面认 `img.notion-page-cover.src` 新 attachment。`Card preview=Page cover` 由浏览器设置并在用户可见处呈现；助手只核附件/正文没有被污染，视觉是否完整可读交用户肉眼，不跑全量检查、不替用户宣布「好看/通过」。交付告诉用户看两处：数据库页顶部封面与图册卡片。
 
 ## 风格层：wuh.site 硬特征
 
@@ -103,11 +108,12 @@ MCP 无 `create-file-upload`；本地 PNG 只能经 Notion 网页 `Upload` 转�
 
 - 机器：`notion-fetch` 回读；以本地归一 Markdown 的 fence 数量与标签序列为基线逐项相等；摘要 callout 独立成块且非转义字面量、标签行紧跟摘要 callout 后、无重复标题、无字面量 `\<`、无重复段落、`truncated: false`；返修页比对 `page_last_edited_at` 前后值，新页只核非空。未回读禁止称已发布。
 - 入库：`notion-query-data-sources` 按 `线上地址` 或标题查得到该行，必填属性无空，relation 至少指向存在实体行；查不到即未入库。
-- 视觉资产：按「页面图标与封面」核对新 attachment id、原正文未污染并附真实图册截图；出现残词、旧图或随机封面均判未完成。
-- 人工：浏览器目视一次，核对列表缩进、代码块高亮、表格列宽。`PAGE_HIDDEN` 禁止重试输入，按上节确认弹窗后经 CDP 发键盘事件，仍失败交回用户点亮标签页。无法目视时交付只能写「已建页并回读通过，未目视」。
+- 视觉资产：确认页级图标与页封面均有新 attachment（icon 回读、cover `img` 回读）、原正文未被污染；两者缺一即未完成。风格/裁切是否满意由用户肉眼判断，不默认跑全量检查。
+- 人工：视觉/版式结论交用户肉眼确认；助手只做必要的附件/回读，不将自动化检查或截图当作审美通过。`PAGE_HIDDEN` 不盲重试，按 `references/chrome-upload-playbook.md` 用页内合成粘贴；需要真实输入而仍失败时交回用户点亮标签页。
 
 ## 协作与收尾
 
 - 与 `<博客仓>` 同源：排版口径变更必须同时回写本技能与该仓文章规范。
 - 本地仓路径、库 id、工号等机器专属值禁止进正文，运行时取或问用户。
 - 新坑位、新语言标签口径直接回写本技能正文；跨包路径禁止引用 `norms/`、`knowledge/`。
+- 验收必须按改动面取最小闭环：本技能文档/脚本改动用语法、一次生成冒烟、引用路径存在这类针对性检查；禁止习惯性跑 `check:knowledge` 或无关全量检查。视觉结论交用户肉眼。
