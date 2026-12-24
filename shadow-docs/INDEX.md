@@ -58,3 +58,4 @@
 | 20261224-chore-redesign-quality-gate | published | shadow-docs/changes/20261224-chore-redesign-quality-gate/brief.md |
 | 20261224-chore-rollout-prompt-style | ✅ 完成 | shadow-docs/changes/archive/20261224-chore-rollout-prompt-style/brief.md |
 | 20261224-feature-notion-visual-system | published | shadow-docs/changes/20261224-feature-notion-visual-system/brief.md |
+| 20261224-refactor-embed-cli-single-artifact | committed | shadow-docs/changes/20261224-refactor-embed-cli-single-artifact/brief.md |
