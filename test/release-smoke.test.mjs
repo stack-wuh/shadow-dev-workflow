@@ -24,6 +24,8 @@ const GOOD_SH = [
 'VER=$(jq "$WORK/exec.json" .data.version)',
 'echo "OK execute version=$VER"',
 'ROOT="$WORK/prefix/shadow-dev-workflow-$VER"',
+'test -f "$ROOT/cli.mjs"',
+'echo "OK artifact cli.mjs self-version=$SELF_VER"',
 'PTR=$(jq "$WORK/status.json" .data.current)',
 'echo "x CURRENT 指针=$PTR 物化版本=$VER"',
 'test -f "$ROOT/norms/verification.md"',
@@ -83,6 +85,18 @@ test('INV-2 断言条目缺失必须点名缺哪一条', () => {
 test('INV-2 手拼路径判红', () => {
   const r = run(base(fixture(DELEGATED, GOOD_SH.replace('prefix/shadow-dev-workflow-$VER', 'prefix/$CUR/shadow-dev-workflow'))))
   assert.equal(r.code, 1); assert.match(r.out, /SMOKE_BAD_LAYOUT/)
+})
+
+// 单产物契约的运行期一半：执行层必须随产物落盘且自报版本与物化版本同源。
+// 少了这条，冒烟会对「装完没有 CLI」的产物判绿——正是本变更要退役的形态。
+test('INV-2 缺「产物含 cli.mjs」断言判红并点名', () => {
+  const r = run(base(fixture(DELEGATED, GOOD_SH.replace('test -f "$ROOT/cli.mjs"', 'echo skipped'))))
+  assert.equal(r.code, 1); assert.match(r.out, /SMOKE_ASSERTION_MISSING/); assert.match(r.out, /产物含 cli\.mjs/)
+})
+
+test('INV-2 缺「产物自报版本一致」断言判红并点名', () => {
+  const r = run(base(fixture(DELEGATED, GOOD_SH.replace('echo "OK artifact cli.mjs self-version=$SELF_VER"', 'echo x'))))
+  assert.equal(r.code, 1); assert.match(r.out, /SMOKE_ASSERTION_MISSING/); assert.match(r.out, /产物自报版本一致/)
 })
 
 test('正例：委派与条目齐备判绿', () => {

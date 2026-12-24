@@ -1,5 +1,5 @@
 // bootstrap.mjs 契约测试：插件自同步的触发/非触发边界 + CLI 自举的失败语义。
-// CLI 自举本体（bootstrap-cli.sh）与安装器的用例在 install-cli.test.mjs，本文件只钉 bootstrap.mjs
+// CLI 自举本体（bootstrap-cli.sh）与安装器的用例在 test/cli/install.test.mjs，本文件只钉 bootstrap.mjs
 // 的编排行为：成功静默（stdout 恒空）、失败仅 stderr、恒 exit 0，以及「只在 ZCode 插件形态 + 版本
 // 不一致 + 源仓在 main」三条同时成立时才动宿主安装。
 import assert from 'node:assert/strict'
@@ -43,7 +43,7 @@ function runBootstrap (f, env = {}) {
     encoding: 'utf8',
     env: {
       ...process.env,
-      SHADOW_CLI_HOOK_DISABLE: '1', // 隔离：CLI 自举不在本文件断言面（install-cli.test.mjs 覆盖）
+      SHADOW_CLI_HOOK_DISABLE: '1', // 隔离：CLI 自举不在本文件断言面（test/cli/install.test.mjs 覆盖）
       SHADOW_ZCODE_CLI_HOME: f.cliHome,
       SHADOW_ZCODE_CLI: f.stubCli,
       STUB_LOG: f.cliLog,
