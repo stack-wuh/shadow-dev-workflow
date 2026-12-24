@@ -4,7 +4,7 @@
   "name": "20261224-chore-rollout-prompt-style",
   "type": "chore",
   "scope": "workflow-governance",
-  "status": "published",
+  "status": "archived",
   "baseBranch": "main",
   "branch": "chore/20261224-chore-rollout-prompt-style",
   "files": [
@@ -38,16 +38,16 @@
   },
   "review": {
     "conclusion": "passed",
-    "verifiedCommit": "fe34afe25bf87c71b3c61e2b0d6a2ac48dcbcf5b",
-    "verifiedAt": "2026-12-24T09:27:24.840Z"
+    "verifiedCommit": "145c3b8d6678bad21226f7d49f5097ff8e034b5e",
+    "verifiedAt": "2026-12-24T09:38:27.264Z"
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "pr:109",
-    "planHash": "6896a09dafd5c26b0338e78754b6df8ae379c7b38c27596cb69ec13c8089065d",
+    "checkpoint": "merged-pr:109",
+    "planHash": "4be495d3742b96b8e90a5e1a5ef45c3ed145c620d6dd5f85cee258ad1c668349",
     "updatedAt": null,
     "lastError": null,
-    "worktree": "D:\\works\\shadow-dev-workflow\\.worktree\\20261224-chore-rollout-prompt-style",
+    "worktree": null,
     "issuePlan": {
       "title": "[chore] 全技能树 prompt-style 机检与存量清理",
       "titleRaw": null,
@@ -89,7 +89,7 @@
   "knowledge": {
     "action": "无需变更",
     "target": null,
-    "reason": "阻塞项已补齐：brief 补录 assert-first 先红记录，INV-2 口径更正为 skills 21→0、rules/norms 16 项不参与，task-reviewer-prompt.md:129 缩进修正；复跑 check:prompt-weight、定向测试、npm test、check-brief 均通过；未产生新的长期知识，Knowledge 无需变更。"
+    "reason": null
   }
 }
 ---

@@ -56,3 +56,5 @@
 | 20261223-chore-update-notion-skill | ✅ 完成 | shadow-docs/changes/archive/20261223-chore-update-notion-skill/brief.md |
 | 20261223-fix-brief-gate-grandfather-legacy-briefs | ✅ 完成 | shadow-docs/changes/archive/20261223-fix-brief-gate-grandfather-legacy-briefs/brief.md |
 | 20261224-chore-redesign-quality-gate | published | shadow-docs/changes/20261224-chore-redesign-quality-gate/brief.md |
+| 20261224-chore-rollout-prompt-style | ✅ 完成 | shadow-docs/changes/archive/20261224-chore-rollout-prompt-style/brief.md |
+| 20261224-feature-notion-visual-system | published | shadow-docs/changes/20261224-feature-notion-visual-system/brief.md |
