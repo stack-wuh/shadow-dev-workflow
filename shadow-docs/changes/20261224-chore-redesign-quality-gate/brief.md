@@ -4,7 +4,7 @@
   "name": "20261224-chore-redesign-quality-gate",
   "type": "chore",
   "scope": "distribution",
-  "status": "published",
+  "status": "committed",
   "baseBranch": "main",
   "branch": "chore/20261224-chore-redesign-quality-gate",
   "files": [
@@ -26,8 +26,8 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "pr:107",
-    "planHash": "578079c3155164f5b321b695a6604283f9c822c79942020e1f390ffc77982109",
+    "checkpoint": "375b0fe0fa1b2c48a1ae28169f47523fe39dda70",
+    "planHash": "c97a1303aa93ce556831809155bc9ffd69337296591bb74660c438d7abd11db3",
     "updatedAt": null,
     "lastError": null,
     "worktree": "D:\\works\\shadow-dev-workflow\\.worktree\\20261224-chore-redesign-quality-gate",
@@ -50,6 +50,20 @@
       "message": "chore(ci): 重设计 quality-gate 为单快车道与低频全量矩阵",
       "title": "chore(ci): 重设计 quality-gate 为单快车道与低频全量矩阵",
       "body": "## 变更\n- 删除原有 3 OS × Node 20/22 六路重复 `quality-gate` 矩阵，重写为 `verify` 单快车道与 `full` 低频全矩阵。\n- `verify` 始终执行五道静态门；diff 仅含 Markdown 时跳过 `npm test`，任意非 Markdown 路径即运行测试。\n- `full` 仅在每周 `schedule` 与手动 `workflow_dispatch` 触发，保留 3 OS × Node 20/22 全矩阵。\n- 同步 README 门禁说明，并更新知识卡 `knowledge/release-artifact-pipeline.md` 的稳定事实。\n\n## 影响\n- 行为/触发面变化：PR 与 push main 的必需检查从 6 个 `gate` 上下文收敛为单个 `verify`。\n- Markdown-only 改动跳过单测；非 Markdown 改动与定时/手动 `full` 仍保留完整验证。\n- 明确不受影响的范围：`publish-release.yml`、静态门判定逻辑、`npm test` 检查项、跨平台全矩阵覆盖均保留。\n- 合并前需管理员把分支保护必需检查切换到 `verify`；PR #105 的 INDEX 问题不在本变更内修复。\n\n## 验证\n- `check:version`、`check:requires:strict` exit 0；`git diff --check` exit 0。\n- `check:knowledge` ok=11 warn=17 fail=0；`check:brief` briefs=7 ok=5 warn=2 fail=0。\n- `check:prompt-weight` files=31 ok=31 waived=2 warn=0 fail=0；`npm test` 47/47。\n- YAML 解析、结构断言与临时仓库 diff-scope 模拟通过；review 结论 passed。\n- 未覆盖项：新 workflow 未在 GitHub Actions 真实 runner 上实跑；分支保护切换待管理员完成。\n\n## 关联\n- Closes #106\n- brief: shadow-docs/changes/20261224-chore-redesign-quality-gate/brief.md"
+    },
+    "commit": {
+      "files": [
+        ".github/workflows/publish-release.yml",
+        ".github/workflows/quality-gate.yml",
+        "README.md",
+        "knowledge/contract-probe.md",
+        "knowledge/release-artifact-pipeline.md",
+        "scripts/check-release-smoke.mjs",
+        "shadow-docs/INDEX.md",
+        "test/prompt-weight.test.mjs",
+        "test/release-smoke.test.mjs"
+      ],
+      "message": "chore(ci): 删除全部 GitHub Actions workflow 并适配本地门禁"
     }
   },
   "knowledge": {
