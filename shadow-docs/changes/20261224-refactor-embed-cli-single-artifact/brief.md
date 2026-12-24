@@ -59,26 +59,15 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "754472559b330bd63835a63e47bb60de8f5837cd",
-    "planHash": "9f49d3ab8dcbb1277b62555501ae0b0723d555ba34d61eb6b7d8d9fa15b9cdb8",
+    "checkpoint": "6fe75e525a205e21ea35b14c711bdcbd05eaf3a6",
+    "planHash": "5c8a1bfb6c2b511659b175a40bd107d3ac8540debe3652b07cd454646f1d22a4",
     "updatedAt": null,
     "lastError": null,
     "commit": {
       "files": [
-        "README.md",
-        "docs/cli-guide.md",
-        "knowledge/distribution-capability-contract.md",
-        "knowledge/release-artifact-pipeline.md",
-        "menu.md",
-        "shadow-docs/domain.md",
-        "shadow-docs/knowledge/",
-        "shadow-docs/menu.md",
-        "shadow-docs/signals.md",
-        "skills/shadow-dev-apply/SKILL.md",
-        "skills/shadow-dev-publish/SKILL.md",
-        "skills/shadow-dev-tts/SKILL.md"
+        "shadow-docs/INDEX.md"
       ],
-      "message": "docs(knowledge): 单产物分发能力契约与自举链路补全，skills/menu/domain 同步"
+      "message": "docs(index): 登记本 change 台账"
     }
   },
   "knowledge": {
