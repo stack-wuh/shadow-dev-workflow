@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// 打包发布产物：dist/shadow-dev-workflow-v<version>.tar.gz，解包得到 shadow-dev-workflow/ 目录
+// 打包发布产物：dist/shadow-dev-workflow-v<version>.tar.gz，解包得到 shadow-dev-workflow/ 目录。
+// 单产物（INV-2）：执行层（cli.mjs + lib/ + tools/）与内容包（skills/hooks/adapters/...）在同一棵树里，
+// 不产第二份 shadow-dev-cli-* 资产——版本因此只有一个坐标，无从漂移。
 import { execFileSync } from 'node:child_process'
 import { cpSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -15,8 +17,8 @@ const tarCwd = argOut ? dirname(dist) : root
 const staging = join(dist, 'staging')
 
 // 运行必需集：hook fallback 依赖 scripts/install-cli.sh；.codex-plugin/ 与 .agents/ 随产物分发供 Codex 宿主消费；排除 test/shadow-docs/changes 等开发产物
-const FILES = ['marketplace.json', 'package.json', 'README.md', 'menu.md']
-const DIRS = ['.agents', '.codex-plugin', 'skills', 'adapters', 'hooks', 'rules', 'knowledge', 'norms', 'docs', 'scripts']
+const FILES = ['cli.mjs', 'marketplace.json', 'package.json', 'README.md', 'menu.md']
+const DIRS = ['.agents', '.codex-plugin', 'skills', 'adapters', 'hooks', 'rules', 'knowledge', 'norms', 'docs', 'scripts', 'lib', 'tools']
 
 rmSync(dist, { recursive: true, force: true })
 mkdirSync(staging, { recursive: true })

@@ -32,6 +32,8 @@ const ALLOW = {
 const REQUIRED_ASSERTIONS = [
   ['plan 版本', 'OK plan version'],
   ['execute 版本', 'OK execute version'],
+  ['产物含 cli.mjs', 'test -f "$ROOT/cli.mjs"'],
+  ['产物自报版本一致', 'OK artifact cli.mjs self-version'],
   ['CURRENT 指针一致', 'CURRENT 指针'],
   ['规范文件在位', 'norms/verification.md'],
   ['skills 动态期望值', 'materialized skills count'],

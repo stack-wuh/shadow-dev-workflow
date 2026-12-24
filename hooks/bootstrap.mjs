@@ -8,11 +8,11 @@
 // 由它解析可信 bash（scripts/resolve-bash.mjs，本仓唯一口径）再调用既有自举脚本。
 //
 // 职责（全部成功静默、失败仅 stderr 警告、恒 exit 0，绝不阻塞会话）：
-//   1) CLI 自举：确保 package.json 锁定的 shadow-dev-cli 版本就位（逻辑仍在 hooks/bootstrap-cli.sh）
+//   1) shim 自举：确保 `shadow-dev` shim 指向本产物根（逻辑仍在 hooks/bootstrap-cli.sh）
 //   2) 插件自同步（仅 ZCode 插件形态）：本机安装版本与目录型 marketplace 源仓版本不一致且源仓在
 //      main 时，自动 `plugins marketplace update` + `plugins update`——本仓发版后的本机安装不再
 //      依赖手工命令，重启宿主后生效。
-// 开关：SHADOW_CLI_HOOK_DISABLE=1 跳过 CLI 自举（双仓开发保护，既有语义）；
+// 开关：SHADOW_CLI_HOOK_DISABLE=1 跳过 shim 自举（保护手动指向别的产物根，既有语义）；
 //       SHADOW_PLUGIN_SYNC_DISABLE=1 跳过插件自同步。
 // 测试注入点：SHADOW_ZCODE_CLI_HOME（默认 ~/.zcode/cli）、SHADOW_ZCODE_CLI（zcode.cjs 绝对路径）。
 import { spawnSync } from 'node:child_process'
@@ -27,7 +27,7 @@ const HOOK_DIR = dirname(fileURLToPath(import.meta.url))
 const warn = (m) => { try { process.stderr.write(`shadow-dev bootstrap: ${m}\n`) } catch { /* stderr 不可写时静默 */ } }
 const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')) } catch { return null } }
 
-// —— 1) CLI 自举：解析可信 bash（去 WSL 桩）后调用既有脚本；该脚本自身恒 exit 0、失败仅 stderr ——
+// —— 1) shim 自举：解析可信 bash（去 WSL 桩）后调用既有脚本；该脚本自身恒 exit 0、失败仅 stderr ——
 function ensureCli () {
   if (process.env.SHADOW_CLI_HOOK_DISABLE === '1') return
   const bash = resolveBash()

@@ -53,8 +53,18 @@ const walkAll = () => {
   return out
 }
 const inSkip = p => p.split('/').some(seg => SKIP_DIRS.has(seg))
-const trackedList = trackedFiles || walkAll().filter(p => !inSkip(p))
-const scanList = scanFiles || trackedList.concat(walkAll().filter(p => !inSkip(p) && !trackedList.includes(p)))
+// 索引里有、工作树里没有 = 删除尚未提交。`git ls-files --cached` 仍会列出它，直接 read 会 ENOENT 整门崩掉
+// （实证：删掉一个测试文件后 `npm run ci` 停在 check:knowledge 抛出 readFileSync ENOENT）。
+// 缺失文件不是「活文本」，一律从扫描集剔除，但要响亮 warn——否则「删了忘 commit」会被门静默吞掉。
+const missing = []
+const present = p => {
+  if (existsSync(join(root, p))) return true
+  missing.push(p)
+  return false
+}
+const trackedList = (trackedFiles || walkAll().filter(p => !inSkip(p))).filter(present)
+if (missing.length) warn(`索引中有 ${missing.length} 个文件在工作树缺失（删除未提交？先 git rm 再跑门）：${missing.slice(0, 5).join(', ')}`)
+const scanList = (scanFiles || trackedList.concat(walkAll().filter(p => !inSkip(p) && !trackedList.includes(p)))).filter(p => existsSync(join(root, p)))
 
 // 1) 知识卡与规范：frontmatter 字段、status 枚举、source 存在性、active 卡路由覆盖
 const REQUIRED = ['title', 'domain', 'keywords', 'scope', 'status', 'source', 'verified']
@@ -90,8 +100,11 @@ function sourceResolve(p) {
   if (archived !== p && bases.some(base => existsSync(join(root, base, archived)))) return 'archived'
   return 'missing'
 }
-const cardDirs = ['knowledge']
-const menuText = read('menu.md')
+// 卡片两处存放：跨项目经验在 knowledge/，本项目独有的执行真相在 shadow-docs/knowledge/
+// （norms/knowledge-cards.md「作用域」）。路由文本同样两处：仓级 menu.md 与项目 shadow-docs/menu.md。
+const cardDirs = ['knowledge', 'shadow-docs/knowledge']
+const menuPaths = ['menu.md', 'shadow-docs/menu.md']
+const menuText = menuPaths.filter(p => existsSync(join(root, p))).map(read).join('\n')
 const cards = []
 for (const dir of cardDirs) {
   for (const f of readdirSync(join(root, dir)).filter(x => x.endsWith('.md'))) {
