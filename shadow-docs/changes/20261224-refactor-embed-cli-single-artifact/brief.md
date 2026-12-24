@@ -59,24 +59,18 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "ee167155d87ffa7b558bb1c21100bd78ff2e3cce",
-    "planHash": "219703cef3c8637a83ab676c7332b43d995c3d327d0bc4f3d0e855658f744231",
+    "checkpoint": "81c52f00f4b1c159896c04a243849d333409a40c",
+    "planHash": "e0e6004c8149bc7e58ccd80bf64f59e2224c79a229ffecb060a2a9468275e47b",
     "updatedAt": null,
     "lastError": null,
     "commit": {
       "files": [
-        "hooks/bootstrap-cli.sh",
-        "hooks/bootstrap.mjs",
-        "scripts/bump-version.mjs",
-        "scripts/check-knowledge.mjs",
-        "scripts/check-release-smoke.mjs",
-        "scripts/check-requires.mjs",
-        "scripts/install-cli.sh",
-        "scripts/pack.mjs",
-        "scripts/publish.mjs",
-        "scripts/release-smoke.sh"
+        "test/bootstrap.test.mjs",
+        "test/cli/",
+        "test/install-cli.test.mjs",
+        "test/release-smoke.test.mjs"
       ],
-      "message": "refactor(distribution): 自举改 shim 指向产物根，发布链收敛单资产，能力门改仓内解析"
+      "message": "test(cli): CLI 测试迁入 test/cli/，重写安装/自举与产物契约断言"
     }
   },
   "knowledge": {
