@@ -31,8 +31,9 @@ norms/                      # 跨项目硬规则与工程规范
 knowledge/                  # 跨项目经验与协作知识
 menu.md                     # 任务到规范和 Knowledge 的路由
 rules/                      # 行为准则与铁律
-hooks/                      # SessionStart 自举（node）：CLI 锁版本就位 + 本机插件自同步
-scripts/install-cli.sh      # vendored CLI 仓库安装器（hook 与手工共用）
+cli.mjs + lib/              # 执行层本体内化在本仓（brief/INDEX/Git/GitHub 写操作、workflow/bind 域）
+hooks/                      # SessionStart 自举（node）：shim 就位 + 本机插件自同步
+scripts/install-cli.sh      # shim 装配器（写 ~/.local/share/shadow-dev-shim/TARGET + ~/.local/bin/shadow-dev）
 ```
 
 项目使用：
@@ -83,26 +84,29 @@ propose → apply → review → release → publish
 
 ## Deterministic CLI
 
-CLI 独立分发于 [stack-wuh/shadow-dev-cli](https://github.com/stack-wuh/shadow-dev-cli)（纯脚手架实现：brief、INDEX、Git 与 GitHub 写操作的确定性执行层）。插件不再内置或 vendored CLI，而是通过 **SessionStart hook 自动安装锁版本 CLI**：
+执行层（brief、INDEX、Git 与 GitHub 写操作的确定性实现）**已内化在本仓**：`cli.mjs` + `lib/`，与 `skills/`、`norms/`、`knowledge/` 同一个 `package.json`、同一个版本号。**单仓单产物单版本**——不存在需要 pin 的外部 CLI 版本，因此也没有「装哪个版本」的错位可能。
 
-- `package.json` 的 `cliVersion` 字段锁定 CLI 版本（当前 `v1.5.0`），与插件版本配对发布，兼容配对由 manifest 机检；此外产物用 `requiresCommands` 自声明所需命令键，CLI 在物化/直通落盘前断言（缺失即 `ARTIFACT_INCOMPATIBLE`，指针不动）。
-- 首次会话自动安装到 `~/.local/share/shadow-dev-cli/shadow-dev-cli-<ver>/`（版本化目录 + `CURRENT`/`PREVIOUS` 指针），并在 `~/.local/bin/shadow-dev` 生成托管 shim；此后每次会话幂等秒退（不触网）。
-- hook 永不阻塞会话：安装失败仅 stderr 警告；CLI 未就位时 skills 中 `shadow-dev` 命令不可用。
-- `SHADOW_CLI_HOOK_DISABLE=1` 跳过自举（双仓开发时保护手动 `--channel main` / `--from` 安装）。
+- 安装＝把本仓的 shim 装到 PATH 上。`scripts/install-cli.sh` 只做两件事：写指针文件 `~/.local/share/shadow-dev-shim/TARGET`（内容是本仓根绝对路径），在 `~/.local/bin/shadow-dev` 生成托管 shim（运行时读 `TARGET` 再 `exec node "$t/cli.mjs"`）。Windows 的 Git Bash 下另生成 `shadow-dev.cmd`。
+- 自校验：安装器跑 `node "$ROOT/cli.mjs" version --json`，其 `data.version` 必须等于 `$ROOT/package.json.version`，否则 `exit 3` 并自曝 `selfcheck`——保证 shim 指向的树真的是可运行的同一份产物。
+- **SessionStart hook 幂等秒退**：`$PREFIX/TARGET` 已等于本仓根且 `$BIN/shadow-dev` 在位时零输出退出；否则调一次安装器。hook 恒不阻塞会话，失败仅 stderr 警告。
+- `requiresCommands` 仍是能力契约：内容声明所需命令键，CLI 在物化/落盘前断言（缺失即 `ARTIFACT_INCOMPATIBLE`，指针不动）。一致性门 `npm run check:requires` 判 `skills 引用 ⊆ requiresCommands ⊆ 仓内 CLI 命令目录`，命令目录直接来自仓内 `cli.mjs`——**不依赖 PATH 上装了哪个 CLI**。
+- `SHADOW_CLI_HOOK_DISABLE=1` 跳过自举。
 
-手动管理（vendored 安装器随插件分发）：
+手动管理（`scripts/install-cli.sh` 随产物分发）：
 
 ```bash
-bash scripts/install-cli.sh install                       # 装锁版本（同 hook 行为）
-bash scripts/install-cli.sh install --version v1.5.0      # 显式锁版本
-bash scripts/install-cli.sh rollback                      # 切回上一版（离线）
-bash scripts/install-cli.sh status                        # 查看当前/上一版本指针
+bash scripts/install-cli.sh install                # 把 shim 指向本仓（同 hook 行为）
+bash scripts/install-cli.sh status                 # 查看 TARGET 指针与 bin 目录
+bash scripts/install-cli.sh install --dry-run      # 只打印将执行的动作
+bash scripts/install-cli.sh unlink                 # 移除托管的 shim 与指针
 ```
 
 排障：
 
 - `shadow-dev: command not found`：确认 `~/.local/bin` 在 PATH（`export PATH="$HOME/.local/bin:$PATH"`）。
-- 升级 CLI 与更新 pin：CLI 仓库发新版 → 验证 → 本仓库改 `cliVersion` 并同步 `scripts/install-cli.sh`，随插件发版；**改完必须跑 `npm run check:requires`**——它判 `skills 引用 ⊆ requiresCommands ⊆ 已装 CLI 命令目录`，pin 与能力声明不再靠人记忆同步。
+- `unmanaged-shim`（退出码 1）：`~/.local/bin/shadow-dev` 已存在但不是本安装器写的（缺 `managed-by:` 托管标记）。安装器拒绝覆盖——先手工移走，或 `--bin` 指到别处。上一代双产物时代的旧标记会被识别，从 v7 升级不会踩这条。
+- 换检出目录后指针失效：重跑 `install`（`TARGET` 记的是绝对路径）。多仓并行开发时不要共用同一 `PREFIX`。
+- 版本永远只有一个来源：`node cli.mjs version` 与根 `package.json.version`。改版本走 `node scripts/bump-version.mjs <ver>`，三份 manifest 一次同步。
 
 示例：
 
@@ -131,10 +135,10 @@ shadow-dev bind plan --host dsh && shadow-dev bind execute --host dsh --plan-has
 ```
 
 - `tier: native`；`skillsDir: ~/.dsh/skills`，`skillLayout` 与其余宿主一致（`{skillsDir}/{skill}/SKILL.md`）。
-- **无 hook 轨**（`hooks.supported: false`）：DSH 没有与 Claude Code/Codex 等价的 SessionStart hook 契约，要自动执行 `hooks/bootstrap.mjs` 需另写 Cordis 插件，不属本插件范围。CLI 自举在 DSH 上走手动：
+- **无 hook 轨**（`hooks.supported: false`）：DSH 没有与 Claude Code/Codex 等价的 SessionStart hook 契约，要自动执行 `hooks/bootstrap.mjs` 需另写 Cordis 插件，不属本插件范围。shim 自举在 DSH 上走手动：
 
   ```bash
-  bash scripts/install-cli.sh install     # 装 pin 版本 CLI（与 hook 行为一致）
+  bash scripts/install-cli.sh install     # 把 shim 指向本仓（与 hook 行为一致）
   ```
 
 - 与所有 bind 宿主相同：bind 只复制 `skills/`，技能正文对 `norms/` 与 `menu.md` 的引用会脱离产物根目录。DSH 场景下 `~/.dsh/skills` 是唯一发现根，需要在同机保留物化产物（`~/.local/share/shadow-dev-workflow/`）供引用解析。
@@ -158,7 +162,7 @@ codex plugin add shadow-dev-workflow@shadow-dev-workflow-local   # 装完重启�
 
 Windows 自举：hook 入口是 node（`hooks/bootstrap.mjs`，三宿主统一），不再依赖 PATH 上的裸 `bash`——Windows 上 `bash` 常先命中 `System32\bash.exe` / `WindowsApps\bash.exe` 这两个 WSL 入口桩（未启用子系统时只打印安装提示、不执行脚本，hook 静默失败）。可信 bash 由 `scripts/resolve-bash.mjs` 统一解析（先认 `%ProgramFiles%\Git\bin\bash.exe` 等 Git 安装位，明确去桩）；可用 `SHADOW_DEV_BASH` 显式指定（指向无效路径即按不可用告警，不静默改用别的解释器），`SHADOW_CLI_HOOK_DISABLE=1` 关闭 CLI 自举。
 
-CLI 轨（shadow-dev-cli 的 workflow/bind 域，v1.4.0 起可用，已实测）：
+workflow/bind 域（本仓 CLI 内实现，已实测）：
 
 ```bash
 shadow-dev workflow plan && shadow-dev workflow execute --plan-hash <哈希> --confirm   # 物化本仓 release tarball 到 ~/.local/share/shadow-dev-workflow/
@@ -180,7 +184,7 @@ git tag v6.10.0 && git push origin v6.10.0
 gh release create v6.10.0 --generate-notes
 ```
 
-打 tag 与创建 Release 目前仍由人执行：已 pin 的 CLI 命令目录不含发版命令键，本仓按「能力缺失只能阻塞、不降级」的契约把这两步留在 `shadow-dev-publish` 的委托清单里。待 `execution-layer` 发布含该能力的版本后，本仓同步 `requiresCommands` 与 `cliVersion`，把委托换成 CLI 调用。
+打 tag 与创建 Release 目前仍由人执行：本仓 CLI 命令目录不含发版命令键，本仓按「能力缺失只能阻塞、不降级」的契约把这两步留在 `shadow-dev-publish` 的委托清单里。单产物内化后这条更硬——命令目录由本仓 `lib/commands.mjs` 决定，缺键就是本仓未实现，不能推给「等外部仓发布」；补齐时在本仓加命令键、加 `requiresCommands` 声明、改技能文本，三者同一提交。
 
 仓库当前不包含 GitHub Actions workflow：`publish-release.yml` 与 `quality-gate.yml` 均已删除，发版不再由远端自动接手。需要时在本地执行 `npm run ci`、`node scripts/pack.mjs`，再用 `scripts/release-smoke.sh` 对产物做隔离 prefix 冒烟后手动上传资产；资产名仍须匹配 CLI 的 tarball 命名约定（名字写错等于没发布）。
 
@@ -191,7 +195,7 @@ gh release create v6.10.0 --generate-notes
 | 门 | 命令 | 判什么 |
 |----|------|--------|
 | 版本同源 | `npm run check:version` | `package.json` 与两份宿主清单版本一致 |
-| 能力一致性 | `npm run check:requires` / `:strict` | `skills 引用 ⊆ requiresCommands ⊆ CLI 命令目录`；`requires:strict` 解析不到命令目录即判红，禁止「未参与断言」的半绿 |
+| 能力一致性 | `npm run check:requires` / `:strict` | `skills 引用 ⊆ requiresCommands ⊆ 仓内 CLI 命令目录`；命令目录解析不到即判红（任何模式），禁止「未参与断言」的半绿 |
 | 发布冒烟契约 | `npm run check:smoke` | 校验 `scripts/release-smoke.sh` 的字段契约、物化 ROOT 派生、skills 期望值与 7 条断言；workflow 不存在时输出 `SMOKE_WORKFLOW_ABSENT` 警告并跳过委派对账，离线 `--from` 本地资产复现冒烟（Windows 遇 execution-layer 的 tar 路径缺陷时显式 deferred） |
 | brief 契约 | `npm run check:brief` | 领域模型段存在性、`INV-n` 编号与去重、结果段对账闭合、取证策略取值、S/M 级新建套件断言判红；`archive/` 与豁免名单不追溯判红，但每次点名 |
 | 知识治理 | `npm run check:knowledge` | 卡片字段与 status、source 存在性（含归档兜底）、active 卡 menu 路由、引用死链、废弃 token 残留（`--forbid`）、孤儿规范、技能 `name/description` 一致性 |

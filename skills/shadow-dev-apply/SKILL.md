@@ -6,7 +6,7 @@ description: 开始执行 — 按 brief 的 Phase 执行任务，加载 active K
 
 **执行纪律：** AI 只负责推导、决策与审查 CLI 返回的结果。一切仓库与托管平台（GitHub / GitLab）写操作一律经 `shadow-dev` CLI 按 provider 路由完成；仓库、PR/MR 等一律由 CLI 路由解析；禁止原始 `git`/`gh`/`glab` 写命令，禁止脚本旁路。写操作命中 `GITLAB_PROVIDER_NOT_IMPLEMENTED` 时必须原样报告该错误码并响亮阻塞，禁止回落 `gh`、手工 API 或其他绕行。运行项目测试、lint 与诊断脚本属于收集验证证据，允许直接执行，但结论必须引用真实输出。
 
-**CLI 前置：** `shadow-dev` 不在 PATH，或返回 `UNKNOWN_COMMAND` / `ARTIFACT_INCOMPATIBLE`，即**响亮阻塞**——报告「已装 CLI 低于产物 `requiresCommands` 所需」，给出升级动作（`bash scripts/install-cli.sh install --version <pin>` 或 `shadow-dev workflow plan` + `execute`）后停止。禁止静默降级到次优命令路径（如「worktree 不可用就改走 branch」），更禁止回退原始 `git`/`gh`/`glab`、手工 API 或其他绕行。
+**CLI 前置：** `shadow-dev` 不在 PATH，或返回 `UNKNOWN_COMMAND` / `ARTIFACT_INCOMPATIBLE`，即**响亮阻塞**——报告「`shadow-dev` 未就位或与产物 `requiresCommands` 不符」，给出修复动作（`bash scripts/install-cli.sh install --root <产物根>` 把 shim 指回产物，或 `shadow-dev workflow plan` + `execute` 物化最新产物）后停止。禁止静默降级到次优命令路径（如「worktree 不可用就改走 branch」），更禁止回退原始 `git`/`gh`/`glab`、手工 API 或其他绕行。
 
 **进场：** 任何操作前，先输出：`▶ [进场] shadow-dev-apply · 按 brief 执行`
 

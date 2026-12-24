@@ -1,25 +1,27 @@
 # shadow-dev CLI 使用指南
 
-`shadow-dev` 是 shadow-dev-workflow 的确定性执行层：brief、INDEX、Git 和 GitHub 的全部写操作都由它完成，技能（skills）只负责编排与判断，不直接执行写命令。CLI 独立分发于 [stack-wuh/shadow-dev-cli](https://github.com/stack-wuh/shadow-dev-cli)（命令面以**已安装 CLI** 为准：产物用 `requiresCommands` 声明所需命令键，CLI 落盘前断言；`cliVersion` pin 只决定装哪个版本，两者由 `npm run check:requires` 互校），本文档是完整命令参考。
+`shadow-dev` 是 shadow-dev-workflow 的确定性执行层：brief、INDEX、Git 和 GitHub 的全部写操作都由它完成，技能（skills）只负责编排与判断，不直接执行写命令。执行层**已内化在本仓**（`cli.mjs` + `lib/`），与 `skills/`、`norms/`、`knowledge/` 同仓同版本——单仓单产物单版本，没有需要 pin 的外部 CLI。命令面以**仓内 `lib/commands.mjs`** 为准：产物用 `requiresCommands` 声明所需命令键，CLI 落盘前断言，两者由 `npm run check:requires` 互校。本文档是完整命令参考，命令清单始终以 `shadow-dev help --full --json` 的实际输出为准。
 
 ## 安装（SessionStart 自动自举）
 
 插件通过 SessionStart hook 自动确保锁版本 CLI 就位，无需手动初始化：
 
-- **布局**：`~/.local/share/shadow-dev-cli/shadow-dev-cli-<ver>/`（版本化目录，`CURRENT`/`PREVIOUS` 指针文件）+ 托管 shim `~/.local/bin/shadow-dev`（运行时读 `CURRENT`，更新与回滚不动 shim 文件）。
-- **入口形态**：hook 命令为 `node hooks/bootstrap.mjs`（三宿主统一）；由它经 `scripts/resolve-bash.mjs`（可信 bash 解析，排除 Windows 的 WSL 入口桩）调用 `hooks/bootstrap-cli.sh` 完成安装——直接 spawn 裸 `bash` 的形态在部分宿主（实测 ZCode）会命中 `WindowsApps\bash.exe` 桩而静默失败。
-- **幂等**：已就位时 hook 秒退，不触安装器、不触网；pin 变更或指针漂移时才精确安装 pin 版本。
-- **失败语义**：hook 恒不阻塞会话——离线等失败仅 stderr 警告，此时 skills 中 `shadow-dev` 命令不可用。
+- **布局**：指针文件 `~/.local/share/shadow-dev-shim/TARGET`（内容＝产物根绝对路径；可用 `SD_PREFIX` 改指针目录、`SD_BIN` 改 shim 目录）+ 托管 shim `~/.local/bin/shadow-dev`（运行时读 `TARGET` 再 `exec node "$t/cli.mjs"`；shim 文件本身不随版本变动）。
+- **TARGET 的路径形态**：由 MSYS 系 bash 的 `pwd` 写出，即 POSIX 形态（`/d/works/x`）。bash shim 直接可用，但 `.cmd` shim 由 cmd.exe 交给 node 时，node 会把 `/d/...` 当盘符相对路径解析成 `D:\d\...` 而报 `Cannot find module`。因此 v3 的 `.cmd` 自带形态归一（首段单字母且非 UNC 时按盘符重拼）；改 shim 模板时必须保留这一步，别假设 TARGET 一定是 Windows 形态。
+- **入口形态**：hook 命令为 `node hooks/bootstrap.mjs`（三宿主统一）；由它经 `scripts/resolve-bash.mjs`（可信 bash 解析，排除 Windows 的 WSL 入口桩）调用 `hooks/bootstrap-cli.sh` → `scripts/install-cli.sh` 完成装配——直接 spawn 裸 `bash` 的形态在部分宿主（实测 ZCode）会命中 `WindowsApps\bash.exe` 桩而静默失败。
+- **幂等**：`TARGET` 已指向本仓根且 shim 在位时 hook **零输出秒退**，不触安装器、不触网。
+- **自校验**：安装器跑 `node "$ROOT/cli.mjs" version --json`，`data.version` 必须等于 `$ROOT/package.json.version`，否则 `exit 3 selfcheck` 且 `TARGET`/shim 都不动。
+- **失败语义**：hook 恒不阻塞会话——失败仅 stderr 警告，此时 skills 中 `shadow-dev` 命令不可用。
 - **插件自同步（ZCode 插件形态）**：本机安装版本与目录型 marketplace 源仓版本不一致且源仓在 `main` 时，hook 自动 `zcode plugins marketplace update` + `plugins update`，重启 ZCode 后生效；`SHADOW_PLUGIN_SYNC_DISABLE=1` 可关闭。
 
-手动管理（vendored 安装器 `scripts/install-cli.sh` 随插件分发，供 hook 与人工共用）：
+手动管理（`scripts/install-cli.sh` 随产物分发，供 hook 与人工共用）：
 
 ```bash
-bash scripts/install-cli.sh install                       # 装锁版本（同 hook 行为）
-bash scripts/install-cli.sh install --version v1.5.0      # 显式锁版本
-bash scripts/install-cli.sh rollback                      # 切回上一版（离线，不动 shim）
-bash scripts/install-cli.sh status                        # 查看 CURRENT/PREVIOUS
-bash scripts/install-cli.sh install --from dist/shadow-dev-cli-v1.5.0.tar.gz  # 离线安装
+bash scripts/install-cli.sh install                       # 把 shim 指向本仓（同 hook 行为）
+bash scripts/install-cli.sh install --root <产物根>        # 指向物化产物或其它的含 cli.mjs 的根
+bash scripts/install-cli.sh install --dry-run             # 只打印将执行的动作
+bash scripts/install-cli.sh status                        # 查看 TARGET 指针与 bin 目录
+bash scripts/install-cli.sh unlink                        # 移除托管的 shim 与指针
 ```
 
 排障：
@@ -27,9 +29,11 @@ bash scripts/install-cli.sh install --from dist/shadow-dev-cli-v1.5.0.tar.gz  # 
 | 症状 | 处置 |
 |------|------|
 | `shadow-dev: command not found` | 把 `~/.local/bin` 加入 PATH：`export PATH="$HOME/.local/bin:$PATH"` |
-| hook 日志出现「未能就位」 | 网络受限；在线后重开会话，或手动跑上面 install 命令 |
-| 双仓开发（跑未发布 CLI） | `export SHADOW_CLI_HOOK_DISABLE=1`，再用 `install --channel main` 或 `--from` 手动安装；hook 不会把开发安装拉回 pin |
-| 怀疑版本异常 | `bash scripts/install-cli.sh status` 后用 `rollback` 回退 |
+| hook 日志出现「未能就位」 | 手动跑上面 install 命令；失败原因会带 `artifact`/`selfcheck` 码 |
+| 换了检出目录导致指针失效 | 重跑 `install`（`TARGET` 存的是绝对路径）；多仓并行开发不要共用同一 `PREFIX` |
+| `unmanaged-shim`（退出码 1） | 目标 shim 已存在且缺 `managed-by:` 托管标记；手工移走或 `--bin` 换目录。v7 旧标记会被识别，升级不会踩 |
+| `Cannot find module 'D:\d\...'`（命令行入口） | 已装的是 v2 shim，它把 POSIX 形态的 `TARGET` 直接交给 node。重跑 `install` 即可：shim 标记带版本号，v2 会被判定需重写 |
+| 怀疑版本异常 | `bash scripts/install-cli.sh status` 看 TARGET；`node cli.mjs version` 应等于根 `package.json.version`（版本只有一个来源） |
 
 ## 输出协议
 
@@ -200,11 +204,13 @@ node scripts/bump-version.mjs 6.10.0 && npm run ci
 
 ## 本地开发
 
-CLI 的实现与契约测试在 [shadow-dev-cli](https://github.com/stack-wuh/shadow-dev-cli) 仓库（含安装器测试 install.test.mjs）。本仓库保留 hook 自举与 vendored 安装器的契约测试：
+CLI 的实现、命令面与契约测试都在**本仓**：`cli.mjs`、`lib/`、`test/cli/`（含安装器测试 `install.test.mjs`、`cli.test.mjs`）。hook 自举与 shim 装配器的契约测试同样在本仓 `test/bootstrap.test.mjs`：
 
 ```bash
-npm test                       # wrapper 契约 + 安装器 --from fixture 测试（无网络依赖）
-bash scripts/install-cli.sh install   # 从 release 真实安装（同 hook）
+npm test                       # 9 个套件：bootstrap / brief-gate / pack / prompt-weight / release-smoke / cli 四件（无网络依赖）
+bash scripts/install-cli.sh install --dry-run   # 只看装配动作；去掉 --dry-run 即真实装配（同 hook）
 ```
+
+改了命令面（`lib/commands.mjs`）必须同批跑 `npm run check:requires`：它判 `skills 引用 ⊆ requiresCommands ⊆ 仓内 CLI 命令目录`，命令目录直接取自 `cli.mjs help --full --json`。
 
 `.shadow-dev/config.json` **已实现**（双层：项目级自 cwd 向上第一个命中 + 用户级 `~/.shadow-dev/config.json`；优先级 flag > env > 项目 config > 用户 config > 默认；键 `lang`/`quiet`/`json`/`github.*`/`blog.*` 逐键校验，损坏报 `CONFIG_INVALID`）。token 只走环境变量；项目级稳定事实仍以 `shadow-docs/` 为准。

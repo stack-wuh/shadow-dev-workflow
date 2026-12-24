@@ -5,11 +5,11 @@ description: 产出音频——Qwen TTS 配音管线，文案到可进剪辑软�
 
 # Shadow Dev TTS — 配音音频产出
 
-把文案变成视频旁白音频。工具载体：shadow-dev-cli 仓 `tools/qwen-tts/`（`tts.py` 零依赖单文件，Python 3.10+；API Key 存工具目录 `.api_key`——不入库，环境变量 `DASHSCOPE_API_KEY` 亦可）。执行真相与实证记录：shadow-dev-cli 仓的 `qwen-tts-voiceover` 知识卡（domain: media-tts）。
+把文案变成视频旁白音频。工具载体：本仓 `tools/qwen-tts/`（`tts.py` 零依赖单文件，Python 3.10+；API Key 存工具目录 `.api_key`——不入库，环境变量 `DASHSCOPE_API_KEY` 亦可）。执行真相与实证记录：本仓 `shadow-docs/knowledge/qwen-tts-voiceover.md`（domain: media-tts）。
 
 ## 快速出片
 
-1. 文案落成 UTF-8 txt → `cd <cli仓>/tools/qwen-tts && python tts.py 文案.txt --name <slug>`
+1. 文案落成 UTF-8 txt → `cd <产物根>/tools/qwen-tts && python tts.py 文案.txt --name <slug>`
 2. 成品 `tts-output/<slug>/final.wav`（44.1kHz / 16bit / 单声道），直接拖进剪辑软件；分段原件在 `segments/`
 3. 通道按 Key 前缀自动识别；换通道/模型/音色用 `--plan` / `--model` / `--voice`；`--voices` 列表、`--dry-run` 只看分段不烧额度
 
@@ -40,4 +40,4 @@ description: 产出音频——Qwen TTS 配音管线，文案到可进剪辑软�
 ## 协作与收尾
 
 - 与 `shadow-dev-video` 协作：本技能产旁白音频，成片音轨（配乐/SFX/mux）由 video 管线装配层消费。
-- 新音色验证结论、新坑位：回写 shadow-dev-cli 仓 `media-tts` 域知识卡或本技能目录，冲突时以知识卡为准。
+- 新音色验证结论、新坑位：回写本仓 `shadow-docs/knowledge/qwen-tts-voiceover.md`（domain: media-tts）或本技能目录，冲突时以知识卡为准。

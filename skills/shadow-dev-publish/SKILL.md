@@ -41,7 +41,7 @@ npm run check:version                   # 三份同源，不一致即红
 npm run ci                              # 四门一体：版本 / requires:strict / 知识治理 / 产物测试
 ```
 
-**只允许 bump 三份 manifest，不得改动 `cliVersion`**——pin 属能力契约，随能力变化单独走变更，不与发版混在一起。
+**只允许 bump 三份 manifest**——版本只有一个坐标（根 `package.json.version`），`cliVersion` 已随执行层内化删除，不得复活。若本次发版同时触及命令面，那是能力变更，走独立 change 再发版，不与纯 bump 混在一起。
 
 宿主清单里含流程描述文本（`.claude-plugin/plugin.json`、`.codex-plugin/plugin.json` 的 description 与 interface）：若本次发版携带的流程语义有变，这些文本必须与 README/CLAUDE.md 同源，否则视为对外表述与产物不一致。
 
@@ -58,9 +58,9 @@ shadow-dev release execute --name <载体名> --confirm
 
 ## 5. 发版（打 tag + 创建 GitHub Release —— GitHub provider 专属发布链）
 
-动作面＝断言三份 manifest 版本同源且等于目标版本 → 打 tag → 推 tag → 创建 Release。**该能力由 `execution-layer` 提供，本仓只消费，不自行执行 `git tag` / `gh release create`。**
+动作面＝断言三份 manifest 版本同源且等于目标版本 → 打 tag → 推 tag → 创建 Release。**该能力尚未在仓内 CLI 实现**（`lib/commands.mjs` 无发版命令键），因此本仓不得自行执行 `git tag` / `gh release create`。
 
-**能力未就位时响亮阻塞（当前状态）——此项非协商：** 已 pin 的 CLI 命令目录不含发版命令键。此时必须**停止并输出委托清单**，交用户执行，等用户回传 tag 与 Release 结果：
+**能力未就位时响亮阻塞（当前状态）——此项非协商：** 仓内 CLI 命令目录不含发版命令键。此时必须**停止并输出委托清单**，交用户执行，等用户回传 tag 与 Release 结果：
 
 ```bash
 node scripts/bump-version.mjs --check        # 复核版本同源

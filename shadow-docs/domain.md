@@ -9,6 +9,9 @@
 |---|---|---|---|---|
 | `workflow-governance` | 开发流程治理：规范、技能、知识路由、brief 生命周期与质量门禁语义 | ← `execution-layer`；→ 各项目 `shadow-docs/` | `skills/`, `norms/`, `rules/`, `knowledge/`, `menu.md`, `scripts/check-knowledge.mjs`, `shadow-docs/changes/` | 限界上下文 / 统一语言 / 聚合 / 领域不变量 / INV 行键 / 对账表 / 观察点 / 复杂度评级 / 取证策略 / 断言优先 / 分级验证 / 门槛层 / guard 探针 / regression 探针 / 三条放行判据 / 信号 / 阶段顺序 / publish 发版阶段 / 发版载体 / 攒版 |
 | `distribution` | 产物打包、多宿主分发、版本与发布链 | ← `execution-layer`；→ claude-code / codex / zcode 三宿主 | `scripts/pack.mjs`, `scripts/bump-version.mjs`, `scripts/check-requires.mjs`, `scripts/install-cli.sh`, `adapters/`, `hooks/`, `.claude-plugin/`, `.codex-plugin/`, `.agents/`, `marketplace.json`, `package.json`, `.github/workflows/` | 能力契约 / requiresCommands / ARTIFACT_INCOMPATIBLE / pin / 资产契约 / 版本权威 / 离线冒烟 / 字段契约 / 发布冒烟 / 半绿 / 发版命令键（待 `execution-layer` 提供） |
+| `cli-infrastructure` | CLI 进程内基础设施：brief frontmatter、plan/execute 凭证、双通道输出、worktree 与 workspace 归属 | ← 无（仓内实现）；→ `distribution` 提供命令面 | `cli.mjs`, `lib/`, `test/cli/` | frontmatter 行尾 / planHash / 凭证漂移 / stdout-stderr 双通道 / 零 dirty / 最终态提交 / 专属 workspace / 归属树 |
+| `install-distribution` | 安装器、指针文件与产物兼容判定 | ← `distribution`；→ 用户 `~/.local` | `scripts/install-cli.sh`, `scripts/bootstrap.sh`, `lib/domains/workflow.mjs`, `lib/domains/bind.mjs` | 安装 / shim / 指针文件 / 双轨 / 回滚 / sidecar / 能力契约 / ARTIFACT_INCOMPATIBLE |
+| `github-integration` | GitHub 侧写操作与正文渲染 | ← `workflow-governance`；→ GitHub API | `lib/issue-render.mjs`, `lib/domains/issue.mjs` | issue 正文双通道 / 渲染器 / 机器通道 / 最小投影 / bodySha256 |
 
 ## 横切实践
 
@@ -17,12 +20,13 @@
 | 名称 | 说明 | 关联卡片 |
 |---|---|---|
 | `debugging` | 缺陷调查方法（根因分析优先、单一持续上下文） | `knowledge/bug-investigation.md` |
+| `media-tts` | 媒体产出的配音管线实践（与业务上下文无关，只在产出音频时消费） | `shadow-docs/knowledge/qwen-tts-voiceover.md` |
 
 ## 外部上游（本仓不定义其语义，只经能力契约消费）
 
 | 名称 | 仓库 | 反腐边界 |
 |---|---|---|
-| `execution-layer` | `stack-wuh/shadow-dev-cli` | 依赖单向：CLI 驱动本仓产物（`bootstrap → workflow plan/execute → bind plan/execute`）。本仓用 `package.json.requiresCommands` 声明所需命令键，缺失即 `ARTIFACT_INCOMPATIBLE` 响亮阻塞；兼容判定用能力名不用版本号；本仓不装 CLI、不 pin 之外的安装轨 |
+| `execution-layer` | `stack-wuh/shadow-dev-cli` | **已内化**：CLI 源码并入本仓，单一产物单版本；本名保留为历史归属键（存量卡片 `domain` 仍取此值）。原「不装 CLI、不 pin 之外的安装轨」约束作废 |
 
 ## 术语表增量
 

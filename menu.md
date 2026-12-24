@@ -20,7 +20,7 @@
 | 发布与质量门 | 发布 release tag 版本权威 资产名 tarball pack 上传 发布冒烟 quality-gate publish-release CI strict 半绿 假绿 机器门 死链 孤儿规范 | knowledge/release-artifact-pipeline.md |
 | 流程阶段与发版 | 阶段顺序 五段 propose apply review release publish archive 归档 发版 攒版 发版载体 打 tag 正式发版 交付发布 | knowledge/release-artifact-pipeline.md, norms/domain-model.md |
 | 插件多宿主分发 | Codex Claude Code zcode 宿主 插件清单 marketplace hooks adapters 打包 分发 技能加载 命令 not found | knowledge/multi-host-plugin-distribution.md |
-| 分发一致性与能力声明 | pin cliVersion requiresCommands 能力声明 一致性门 check:requires ARTIFACT_INCOMPATIBLE missingCommands 静默降级 响亮阻塞 版本错位 命令 not found | knowledge/distribution-capability-contract.md |
+| 分发一致性与能力声明 | pin cliVersion requiresCommands 能力声明 一致性门 check:requires ARTIFACT_INCOMPATIBLE missingCommands 静默降级 响亮阻塞 版本错位 命令 not found 单产物 内嵌执行层 cli.mjs 命令目录 半绿 | knowledge/distribution-capability-contract.md |
 | Bug 修复 | 报错 崩溃 异常 不对 显示不正常 | norms/verification.md, knowledge/bug-investigation.md, 项目相关 active Knowledge |
 | 交互/动画 | 动效 过渡 动画 手势 滚动 | norms/interaction.md, 项目动效 active Knowledge |
 | 无障碍 | a11y aria 对比度 屏幕阅读 焦点 键盘 | norms/interaction.md, norms/ui-patterns.md |
