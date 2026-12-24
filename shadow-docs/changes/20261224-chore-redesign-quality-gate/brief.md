@@ -4,7 +4,7 @@
   "name": "20261224-chore-redesign-quality-gate",
   "type": "chore",
   "scope": "distribution",
-  "status": "committed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "chore/20261224-chore-redesign-quality-gate",
   "files": [
@@ -26,8 +26,8 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "375b0fe0fa1b2c48a1ae28169f47523fe39dda70",
-    "planHash": "c97a1303aa93ce556831809155bc9ffd69337296591bb74660c438d7abd11db3",
+    "checkpoint": "pr:107",
+    "planHash": "09fbd4ca473dbef47305d4018ec8f150dd0704f002407eb7839681f8b1eaf687",
     "updatedAt": null,
     "lastError": null,
     "worktree": "D:\\works\\shadow-dev-workflow\\.worktree\\20261224-chore-redesign-quality-gate",
