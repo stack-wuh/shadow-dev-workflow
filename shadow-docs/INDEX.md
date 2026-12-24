@@ -54,3 +54,4 @@
 | 20261222-refactor-prompt-slimming-batch2 | ✅ 完成 | shadow-docs/changes/archive/20261222-refactor-prompt-slimming-batch2/brief.md |
 | 20261223-chore-harden-prompt-weight | ✅ 完成 | shadow-docs/changes/archive/20261223-chore-harden-prompt-weight/brief.md |
 | 20261223-chore-update-notion-skill | ✅ 完成 | shadow-docs/changes/archive/20261223-chore-update-notion-skill/brief.md |
+| 20261223-fix-brief-gate-grandfather-legacy-briefs | ✅ 完成 | shadow-docs/changes/archive/20261223-fix-brief-gate-grandfather-legacy-briefs/brief.md |

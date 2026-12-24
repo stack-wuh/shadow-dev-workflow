@@ -4,7 +4,7 @@
   "name": "20261223-fix-brief-gate-grandfather-legacy-briefs",
   "type": "fix",
   "scope": "workflow-governance",
-  "status": "published",
+  "status": "archived",
   "baseBranch": "main",
   "branch": "fix/20261223-fix-brief-gate-grandfather-legacy-briefs",
   "files": [
@@ -21,16 +21,16 @@
   },
   "review": {
     "conclusion": "passed",
-    "verifiedCommit": "65234b383e33896bf7ce1cbdfe67de1f6f8158f6",
-    "verifiedAt": "2026-12-23T11:47:55.807Z"
+    "verifiedCommit": "83cc027f7882876d83f3ed5155ed1095e3b3262a",
+    "verifiedAt": "2026-12-23T12:38:53.780Z"
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "pr:103",
-    "planHash": "f3ed6f3d1c7ed87f4d9ae69eba88045ce756b757ca06a71d110d9b12fa158048",
+    "checkpoint": "merged-pr:103",
+    "planHash": "807c404152762f769d44062ac1bd3bb652674c9b27940ede519fad905168de13",
     "updatedAt": null,
     "lastError": null,
-    "worktree": "D:\\works\\shadow-dev-workflow\\.worktree\\20261223-fix-brief-gate-grandfather-legacy-briefs",
+    "worktree": null,
     "issuePlan": {
       "title": "[fix] brief 契约门补录 CLI 历史 brief 豁免",
       "titleRaw": null,
@@ -55,7 +55,7 @@
   "knowledge": {
     "action": "更新",
     "target": "knowledge/contract-probe.md",
-    "reason": "四项任务完成；GRANDFATHERED 补录两份 pre-gate 历史 brief，门测试先红后绿 11/11；contract-probe 豁免边界同步且 check:knowledge exit 0；workflow 根与真实 CLI 根 check-brief 均 exit 0 fail=0，真实根两份历史 brief 以 GRANDFATHERED 点名；无越界或未登记公开名词。"
+    "reason": "PR #103 合并后 main 83cc027 复验：brief-gate 11/11、workflow 与真实 CLI 根 check-brief 均 exit 0 fail=0；知识卡更新已随合并进入 main，归档后重建 INDEX 闭合。"
   }
 }
 ---
