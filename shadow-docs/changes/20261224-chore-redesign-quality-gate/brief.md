@@ -4,7 +4,7 @@
   "name": "20261224-chore-redesign-quality-gate",
   "type": "chore",
   "scope": "distribution",
-  "status": "reviewed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "chore/20261224-chore-redesign-quality-gate",
   "files": [
@@ -16,8 +16,8 @@
     "repository": "stack-wuh/shadow-dev-workflow",
     "issue": 106,
     "issueUrl": "https://github.com/stack-wuh/shadow-dev-workflow/issues/106",
-    "pullRequest": null,
-    "pullRequestUrl": null
+    "pullRequest": 107,
+    "pullRequestUrl": "https://github.com/stack-wuh/shadow-dev-workflow/pull/107"
   },
   "review": {
     "conclusion": "passed",
@@ -26,7 +26,7 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "issue:106",
+    "checkpoint": "pr:107",
     "planHash": "578079c3155164f5b321b695a6604283f9c822c79942020e1f390ffc77982109",
     "updatedAt": null,
     "lastError": null,
