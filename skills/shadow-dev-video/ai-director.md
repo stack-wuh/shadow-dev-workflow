@@ -195,7 +195,7 @@
 | Flux/SDXL 角色 LoRA | 15-30 张图+训练 | **最强** | 固定主角的多镜生产 |
 | PuLID(-Flux) | 免费 | 接近 InstantID 且姿态自由度高 | **影视关键帧首选免训练方案** |
 | InstantID | 免费 | 高保真但锁姿态表情 | 严格按定妆照复刻 |
-| IP-Adapter FaceID v2 | 免费 | 中,风格兼容最好 | 与风格 LoRA 叠加 |
+| IP-Adapter FaceID v2 | 免费 | 中,风格兼容性最佳 | 与风格 LoRA 叠加 |
 | ReActor 换脸 | 免费 | 后处理兜底 | 面部漂移最后一道工序 |
 | StoryDiffusion / Phantom | 免费 | 连续叙事图 / 1-3 图锁主体 | 连续分镜序列 |
 
@@ -359,7 +359,7 @@ Apple 发布会数据页(一镜一焦点、超大数字+产品特写交替)· St
 
 ## 8. 工具矩阵(2026-11 时点)
 
-| 环节 | 推荐 | 备注 |
+| 环节 | 常用选择 | 备注 |
 |---|---|---|
 | 剧本/分镜 | Claude(实测拆分镜最稳)、豆包、DeepSeek | LLM 只填 schema 字段 |
 | 生图 | MJ V7(--oref/--sref)、Flux(+LoRA)、即梦(免费额度大)、Seedream、Nano Banana Pro | 一致性选型见 §4.4 |
@@ -390,9 +390,9 @@ GitHub 方法论仓库:[lanshu-awesome-ai-video-kit](https://github.com/cclank/l
 
 ---
 
-## 10. 落地路线:shadow-dev-video 升级建议(待评审)
+## 10. 落地路线:shadow-dev-video 升级方向(待评审)
 
-现管线(Remotion 确定性渲染)+ 本文档方法论,建议按三层升级,**混合渲染策略**是关键决策:
+现管线(Remotion 确定性渲染)+ 本文档方法论,拟按三层升级,**混合渲染策略**是关键决策:
 
 ### 10.1 混合渲染策略(核心决策)
 

@@ -35,7 +35,7 @@
 | `index` | `violet` | `ledger` | `INDEX` | `KNOWLEDGE ENTRY / INDEX` | `IDX` | 知识索引行 |
 | `article` | `coral` | `hub` | `FIELD NOTE` | `SHADOW-DEV / FIELD MANUAL` | `FN` | 文章正文；用 `label/subtitle/initials` 标明本篇 |
 
-五个 kind 默认对应五组不同的主题 + 主图形，方便同一批页面互相区分。多篇文章用同一种 kind 时，必须给每篇不同的 `label`、`subtitle`、`initials`，并在可用的主题/主图形中换一组，保证每页有自己的主图形与主题色（禁止一组图复制给所有页面）。
+五个 kind 默认对应五组不同的主题 + 主图形，方便同一批页面互相区分。多篇文章用同一种 kind 时，必须给每篇不同的 `label`、`subtitle`、`initials`，并在可用的主题/主图形中换一组，保证每页有自己的主图形与主题色；禁止把一组图复制给所有页面。
 
 ### 主题色板
 

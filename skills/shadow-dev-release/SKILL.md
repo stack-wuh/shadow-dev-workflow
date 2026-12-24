@@ -42,7 +42,7 @@ shadow-dev release execute --name <name> --confirm
 
 ## 4. 等待 merged 并同步基线
 
-归档前置是「托管平台 API 证明 PR/MR merged」——由 CLI 按 provider 路由验证（GitHub / GitLab；GitLab 命中 `GITLAB_PROVIDER_NOT_IMPLEMENTED` 时必须原样报告响亮阻塞），本阶段在此等待，不得提前归档。合并后把本地基线快进到上游：
+归档前置是「托管平台 API 证明 PR/MR merged」——由 CLI 按 provider 路由验证 GitHub 与 GitLab；GitLab 命中 `GITLAB_PROVIDER_NOT_IMPLEMENTED` 时，必须原样报告该错误码并响亮阻塞。本阶段在此等待，不得提前归档。合并后把本地基线快进到上游：
 
 ```bash
 git switch main

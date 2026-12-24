@@ -85,7 +85,7 @@ TRANS.slideOut/slideIn/wipeOut/wipeIn/flashVeil/flashReveal(frame, dur) // 转�
 
 - transitions: https://www.remotion.dev/docs/transitions
 - three: https://www.remotion.dev/docs/three （含 gl:angle 服务端渲染口径）
-- GPU: https://www.remotion.dev/docs/gpu （headless 默认禁 GPU；Lambda 无 GPU）
+- GPU: https://www.remotion.dev/docs/gpu （headless 场景不启用 GPU；Lambda 无 GPU）
 - paths: https://www.remotion.dev/docs/paths
 - noise: https://www.remotion.dev/docs/noise
 - motion-blur: https://www.remotion.dev/docs/motion-blur

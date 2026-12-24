@@ -82,7 +82,7 @@ if (save) save.click();
 ```
 
 5. 保存后弹窗可能关闭，也可能又弹出一个 Emoji 选择器。**不要因为第二个弹窗就重复上传**：用一次 `Escape`（或弹窗的 Cancel/Close）关掉它即可；随后用 `notion-fetch` 核对 `icon="attachment:...:image.png"`，并确认正文没有新增图片块。
-6. 若页面原本已有图标，也可以点 `Change page icon` 走同样流程替换；生成器会给出新附件。旧的附件留在 Notion 历史里，页面当前状态以新样式为准。
+6. 若页面原本已有图标，直接点 `Change page icon` 走同样流程替换；生成器会给出新附件。旧的附件留在 Notion 历史里，页面当前状态以新样式为准。
 
 ## 上传封面
 

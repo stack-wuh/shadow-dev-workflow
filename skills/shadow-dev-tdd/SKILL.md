@@ -84,8 +84,8 @@ task reviewer 是只读的、基于冻结 SHA 区间的 diff 包工作，不需�
 
 ### 3. 分级 —— 审查花在值得的地方
 
-- **`review`（默认）：** 多文件改动、并发或共享状态、鉴权/资金/安全、公共 API 或数据契约、计划标记为高风险的。走完整 task reviewer 模板（spec 合规 + 代码质量双裁决）。
-- **`deferred`（挣来的，不是默认）：** 单文件机械/转录（计划含完整代码）、纯测试补充、文档配置。不派独立 reviewer；implementer 自审 + 提交前全量套件绿把关，另做机械 scope 对账：`git diff --name-only BASE..HEAD` 必须与声明 scope 完全一致。
+- **`review`（未指定级别时采用）：** 多文件改动、并发或共享状态、鉴权/资金/安全、公共 API 或数据契约、计划标记为高风险的。走完整 task reviewer 模板（spec 合规 + 代码质量双裁决）。
+- **`deferred`（挣来的，不是缺省级别）：** 单文件机械/转录（计划含完整代码）、纯测试补充、文档配置。不派独立 reviewer；implementer 自审 + 提交前全量套件绿把关，另做机械 scope 对账：`git diff --name-only BASE..HEAD` 必须与声明 scope 完全一致。
 - **deferred 升级 review 的触发：** 报告 DONE_WITH_CONCERNS，或 scope 对账有漂移。scope 漂移本身就是风险信号。
 - **上限：** deferred 过半要在台账标记，且终审必须派最强模型。
 - **终审永远跑**，必须派最强模型，派发时必须附上全部 deferred task 清单与累计 Minor 发现。分级只是把发现后移，从不丢弃。

@@ -1,14 +1,14 @@
 # 提示词括号、序号与权重词使用规范
 
 ## 适用范围
-- 本规范覆盖 `skills/*/SKILL.md`、`rules/*.md`、`norms/*.md` 正文。
+- 本规范覆盖 `skills/**/*.md`（含根级、references 与嵌套子目录）、`rules/*.md`、`norms/*.md` 正文。
 - 括号规则：判定对象为全角括号「（）」片段；半角括号用于代码/参数形态，不在管辖内。
-- 权重词分级：机器门 `scripts/check-prompt-weight.mjs`（`npm run check:prompt-weight`）扫描上述三处正文；`knowledge/`、`shadow-docs/` 不在扫描面。
+- 权重词与绝对路径门禁：机器门 `scripts/check-prompt-weight.mjs`（`npm run check:prompt-weight`）扫描以上全部受管路径；括号残留正则只对 `skills/**/*.md` 执行，`rules/`、`norms/` 的括号暂不扩面；`knowledge/`、`shadow-docs/` 不在扫描面。
 - **渐进式治理：** 默认渐进式——只修正当前变更触及的文件，不以本规范为全仓一次性改造入口；经用户批准并在 brief 决策登记的全仓加固变更不受此限（norms/code-style.md）。
 
 ## 权重词分级
 
-约束句是对执行者下达义务、禁令、默认值或授权范围的句子。受管治理文件（`skills/*/SKILL.md`、`rules/*.md`、`norms/*.md`）的约束句一律使用强制级权重词；弱化级词在全文件范围一律禁用，机器门按行命中判定。
+约束句是对执行者下达义务、禁令、默认值或授权范围的句子。受管治理文件（`skills/**/*.md`、`rules/*.md`、`norms/*.md`）的约束句一律使用强制级权重词；弱化级词在全文件范围一律禁用，机器门按行命中判定。
 
 - **强制级（约束句必须使用）：** 必须、禁止、不得、必填、一律、严禁、一概、仅允许、默认。
 - **弱化级（一律禁用）：** 建议、推荐、尽量、应当、可以、最好、应该。`prompt-weight:ignore`
@@ -44,7 +44,7 @@
 
 （[^（）]*(必须|禁止|必填|不得|非协商|一律|严禁|一概|仅允许|默认)[^（）]*）
 
-验证由 `npm run check:prompt-weight`（`scripts/check-prompt-weight.mjs`）与上述正则共同执行。
+验证由 `npm run check:prompt-weight`（`scripts/check-prompt-weight.mjs`）对 `skills/**/*.md` 与上述正则共同执行；`rules/*.md`、`norms/*.md` 不参与括号残留判据。
 
 ## 下沉规则（references/）
 - 仅情景说明型中的证据/过程内容可下沉；下沉文件必须自包含，禁止引用 `norms/`、`knowledge/` 等跨产物根路径（bind 路线只复制 skills/ 树，跨包引用脱根，knowledge/multi-host-plugin-distribution.md）。
