@@ -193,9 +193,9 @@ gh release create v6.10.0 --generate-notes   # 之后由 publish-release.yml 接
 | 发布冒烟契约 | `npm run check:smoke` | yml 读的 payload 字段、物化 ROOT 派生、skills 期望值不得写死；离线 `--from` 本地资产复现冒烟（Windows 遇 execution-layer 的 tar 路径缺陷时显式 deferred） |
 | brief 契约 | `npm run check:brief` | 领域模型段存在性、`INV-n` 编号与去重、结果段对账闭合、取证策略取值、S/M 级新建套件断言判红；`archive/` 与豁免名单不追溯判红，但每次点名 |
 | 知识治理 | `npm run check:knowledge` | 卡片字段与 status、source 存在性（含归档兜底）、active 卡 menu 路由、引用死链、废弃 token 残留（`--forbid`）、孤儿规范、技能 `name/description` 一致性 | quality-gate |
-| 产物与安装器 | `npm test` | pack 产物内容契约、三清单版本机检、hook wrapper 装配、离线安装 | quality-gate（ubuntu/macos/windows × node 20/22） |
+| 产物与安装器 | `npm test` | pack 产物内容契约、三清单版本机检、hook wrapper 装配、离线安装 | quality-gate（非 Markdown 改动才在 `verify` 跑；`full` 仅每周/手动 3 OS × Node 20/22） |
 
-`quality-gate.yml` 在 push main 与每个 PR 上跑全部六门。它存在的原因很实在：这些门此前只能靠执行者本机口头自证，而半绿的门比没有门更危险。
+`quality-gate.yml` 把 PR 反馈压成单条 `verify` 快车道（ubuntu-latest / Node 22）：五道静态门始终执行；改动全部是 Markdown 时跳过 `npm test`，只要出现非 Markdown 文件就跑。3 OS × Node 20/22 的全矩阵降为低频 `full` job，只在每周定时与手动 `workflow_dispatch` 触发，不阻塞 PR。它存在的原因很实在：这些门此前只能靠执行者本机口头自证，而半绿的门比没有门更危险。
 
 但**门是探针，不是验收**：完成证据永远是 brief 里「不变量 × 观察点」的对账表；探针绿不加分，探针红必须归因（真实回归 / 环境噪声），未归因即未验证。分工见 `knowledge/contract-probe.md`。2026-10-11 用户裁定彻底去 TDD 后，「套件必须全绿」类门槛已从规范清除，旧措辞进入 CI 禁项集合，一出现即判红。
 

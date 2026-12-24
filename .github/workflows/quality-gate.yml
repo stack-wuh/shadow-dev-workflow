@@ -1,22 +1,100 @@
 name: quality-gate
 
-# 机器门：本仓所有可离线判定的断言都在这儿跑，AI 与人的口头自证不可替代它。
-# 覆盖：版本同源 → 能力一致性（strict，禁止半绿）→ 知识治理（卡片/source/路由/死链/残留）→ 产物与安装器测试。
+# 两条通道：
+# - verify：PR / push main 的唯一必需检查。单 Ubuntu + Node 22，静态门全跑；纯 Markdown 改动跳過单元测试。
+# - full：仅每周定时与手动触发，3 OS × Node 20/22 全量回归，不阻塞 PR。
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '17 18 * * 0'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: quality-gate-${{ github.ref }}
+  group: quality-gate-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  gate:
-    name: gate (${{ matrix.os }} / node ${{ matrix.node }})
+  verify:
+    name: verify
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install pinned shadow-dev CLI
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          PIN=$(node -pe 'require("./package.json").cliVersion')
+          bash scripts/install-cli.sh install --version "$PIN"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          shadow-dev --version
+
+      - name: 版本同源门
+        run: npm run check:version
+
+      - name: 能力一致性门（strict）
+        shell: bash
+        run: npm run check:requires:strict
+
+      - name: 知识治理门
+        shell: bash
+        run: npm run check:knowledge -- --forbid 'tdd-verification,▶ [TDD],既有测试保持绿,测试总数,相关测试,或 CI 全绿链接'
+
+      - name: brief 契约门
+        shell: bash
+        run: npm run check:brief
+
+      - name: 强权重词门
+        shell: bash
+        run: npm run check:prompt-weight
+
+      - name: 判定改动是否仅 Markdown
+        id: scope
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            changed=$(git diff --name-only --no-renames "$PR_BASE_SHA" "$HEAD_SHA")
+          elif [ -n "$PUSH_BEFORE_SHA" ] && ! printf '%s' "$PUSH_BEFORE_SHA" | grep -qE '^0+$'; then
+            changed=$(git diff --name-only --no-renames "$PUSH_BEFORE_SHA" "$HEAD_SHA")
+          else
+            changed=$(git ls-files)
+          fi
+          if [ -n "$changed" ] && ! printf '%s\n' "$changed" | grep -qvE '\.md$'; then
+            echo "run_tests=false" >> "$GITHUB_OUTPUT"
+            echo "仅 Markdown 改动：静态门已跑，跳过 npm test。" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "run_tests=true" >> "$GITHUB_OUTPUT"
+            echo "存在非 Markdown 改动：运行 npm test。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 产物与安装器测试
+        if: steps.scope.outputs.run_tests == 'true'
+        shell: bash
+        run: npm test
+
+  full:
+    name: full (${{ matrix.os }} / node ${{ matrix.node }})
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
@@ -39,29 +117,28 @@ jobs:
           PIN=$(node -pe 'require("./package.json").cliVersion')
           bash scripts/install-cli.sh install --version "$PIN"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          # $GITHUB_PATH 只对后续步骤生效；同一步内紧接着的冒烟必须自带 PATH，
-          # 否则 windows-latest（Git Bash 默认不含 ~/.local/bin）判红而 ubuntu/macos 靠镜像默认值蒙过。
           export PATH="$HOME/.local/bin:$PATH"
           shadow-dev --version
 
       - name: 版本同源门
         run: npm run check:version
 
-      - name: 能力一致性门（strict：命令目录不可解析即判红，禁止降级半绿）
+      - name: 能力一致性门（strict）
         shell: bash
         run: npm run check:requires:strict
 
-      - name: 知识治理门（卡片字段 / source / menu 路由 / 死链 / 已废除措辞禁项）
+      - name: 知识治理门
         shell: bash
         run: npm run check:knowledge -- --forbid 'tdd-verification,▶ [TDD],既有测试保持绿,测试总数,相关测试,或 CI 全绿链接'
 
-      - name: brief 契约门（领域模型段 / INV 行键 / 对账闭合 / 断言优先边界）
+      - name: brief 契约门
         shell: bash
         run: npm run check:brief
 
-      - name: 强权重词门（约束句弱化词零命中，仅 prompt-style 白名单豁免）
+      - name: 强权重词门
         shell: bash
         run: npm run check:prompt-weight
 
-      - name: 产物与安装器测试（含 brief 契约门自身断言）
+      - name: 产物与安装器测试
+        shell: bash
         run: npm test
