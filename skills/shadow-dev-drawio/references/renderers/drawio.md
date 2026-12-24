@@ -3,9 +3,9 @@
 产出 `.drawio` 源文件 + `.png`（通过 draw.io CLI 导出）。一次性本地产物落 `outputs/<diagram-name>/`，不提交 git（用户明确要求除外）；AI 不执行 git 写操作（用户明确要求除外）。
 
 ## 产出流程
-1. 按 `references/<type>.md` 构图，按 `references/styles/<style>.md` 取视觉 token（默认 `../styles/apple.md`）。
-2. 写 `<name>.drawio`（页面宽默认 1100，列多可放宽到 1400；高按内容）。
-3. 导出 PNG：`C:\Program Files\draw.io\draw.io.exe -x -f png -s 2 -b 30 -o <out.png> <in.drawio>`；CLI 不存在时交付 `.drawio` 并说明用 diagrams.net 手动导出。
+1. 按 `references/<type>.md` 构图，按 `references/styles/<style>.md` 取视觉 token（未指定时用 `../styles/apple.md`）。
+2. 写 `<name>.drawio`（页面宽未指定时 1100，列多可放宽到 1400；高按内容）。
+3. 导出 PNG：运行时定位 draw.io CLI，执行 `drawio -x -f png -s 2 -b 30 -o <out.png> <in.drawio>`（Windows 使用安装目录下的 draw.io.exe）；CLI 不存在时交付 `.drawio` 并说明用 diagrams.net 手动导出。
 4. `read_image` 核验：无重叠、无裁切、无孤字折行、端口与代码着色正确；不合格回到第 2 步。
 5. 交付：`![标题](绝对路径)` + 源文件与 PNG 链接。
 

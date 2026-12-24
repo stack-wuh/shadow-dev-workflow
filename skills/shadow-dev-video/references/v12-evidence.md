@@ -2,7 +2,7 @@
 
 本文件是 `shadow-dev-video` 技能的证据层，按需加载。每条 = 坑 → 实测 → 规则；正文 SKILL.md 只留规则与指向本文件的指针。
 
-## dispatch-ref（派发必须带 --ref）
+## dispatch-ref：派发必须带 --ref
 
 `gh workflow run` 不带 `--ref <branch>` 就跑默认分支 main。v12 因此在 main 的旧 manifest 上渲出一支 245s / 38 镜的废片。规则：派发必须带 `--ref <branch>`。
 
@@ -18,7 +18,7 @@ Sequence 挂载后 useCurrentFrame 已是局部帧；v12 再减幕起点，六�
 
 `useVideoConfig().durationInFrames` 在装配层是根时长（如 9060）不是镜长；任何拿它算推进进度的组件装进序列后推拉近乎静止（1.000→1.002）。v12 有 21 镜中招，且从上一版一直带着。规则：镜内一律用显式传入 `total` + `frame` 的 `ShotScene/ShotSlide`。
 
-## input-range（淡变窗必须自适应）
+## input-range：淡变窗必须自适应
 
 写死淡入淡出窗 `[from, from+10, to-12, to]` 遇到短于 22f 的元素变成 `[132,142,138,150]` → `interpolate` 抛 `inputRange must be strictly monotonically increasing` → 该镜三次重试全败 → 整片拼不出。规则：淡变窗按实际时长自适应，并留 ≥1f 满亮度。
 

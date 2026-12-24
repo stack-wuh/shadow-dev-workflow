@@ -82,9 +82,17 @@ test('INV-1 通过路径：约束句使用强制级权重词基线 pass', () => 
   assert.match(r.out, /fail=0/)
 })
 
-test('INV-1 扫描范围：skills/*/SKILL.md、rules/*.md、norms/*.md 受管，其他文件不在范围', () => {
+test('INV-1 扫描范围：skills/**/*.md 全量受管（含根级、references 与嵌套），rules/norms 一级 md 受管，knowledge/docs/brief 不扫描', () => {
   const weakLine = '- 提交前建议运行完整测试。\n'
-  for (const rel of [seg('skills', 'demo', 'SKILL.md'), seg('rules', 'demo.md'), seg('norms', 'demo.md')]) {
+  for (const rel of [
+    seg('skills', 'demo', 'SKILL.md'),
+    seg('skills', 'demo', 'notes.md'),
+    seg('skills', 'standalone.md'),
+    seg('skills', 'demo', 'references', 'x.md'),
+    seg('skills', 'demo', 'references', 'renderers', 'y.md'),
+    seg('rules', 'demo.md'),
+    seg('norms', 'demo.md'),
+  ]) {
     const r = runGate(fixture({ [rel]: `# demo\n${weakLine}` }))
     assert.equal(r.code, 1, `${rel} 应受管: ${r.out}`)
     assert.match(r.out, new RegExp(`${rel.replace(/\./g, '\\.')}:2:`))
@@ -92,11 +100,37 @@ test('INV-1 扫描范围：skills/*/SKILL.md、rules/*.md、norms/*.md 受管，
   const unaffected = runGate(fixture({
     [seg('rules', 'clean.md')]: '# clean\n\n- 必须保持整洁。\n',
     [seg('knowledge', 'demo.md')]: `# demo\n${weakLine}`,
-    [seg('skills', 'demo', 'references', 'x.md')]: `# demo\n${weakLine}`,
     [seg('docs', 'demo.md')]: `# demo\n${weakLine}`,
+    [seg('shadow-docs', 'changes', 'demo', 'brief.md')]: `# demo\n${weakLine}\n- 提交前（必须运行完整测试）。\n`,
   }))
   assert.equal(unaffected.code, 0, `非受管文件不得判红: ${unaffected.out}`)
   assert.match(unaffected.out, /fail=0/)
+})
+
+test('INV-2 括号门禁：skills/**/*.md 命中指令型括号即判红，普通括号通过，rules/norms 括号不扩面', () => {
+  const reject = runGate(fixture({
+    [seg('skills', 'demo', 'references', 'x.md')]: '# demo\n\n- 提交前（必须运行完整测试）。\n',
+    [seg('skills', 'demo', 'nested', 'deeper', 'y.md')]: '# demo\n\n- 发布前（禁止跳过验证）。\n',
+  }))
+  assert.equal(reject.code, 1, `skills/**/*.md 的指令型括号必须判红: ${reject.out}`)
+  assert.match(reject.out, /skills\/demo\/references\/x\.md:3:/)
+  assert.match(reject.out, /skills\/demo\/nested\/deeper\/y\.md:3:/)
+  assert.match(reject.out, /fail=2/)
+  const marker = runGate(fixture({
+    [seg('skills', 'demo', 'references', 'x.md')]: '# demo\n\n- 提交前（必须运行完整测试）。prompt-weight:ignore\n',
+  }))
+  assert.equal(marker.code, 1, `skills 中的 prompt-weight:ignore 不得豁免括号: ${marker.out}`)
+  const pass = runGate(fixture({
+    [seg('skills', 'demo', 'references', 'x.md')]: '# demo\n\n- 必须运行完整测试（详见 norms/verification.md）。\n- 默认读取（只读模式）。\n',
+  }))
+  assert.equal(pass.code, 0, `引用/条件型等普通括号不得误判: ${pass.out}`)
+  assert.match(pass.out, /fail=0/)
+  const boundary = runGate(fixture({
+    [seg('rules', 'demo.md')]: '# demo\n\n- 发布前（禁止跳过验证）。\n',
+    [seg('norms', 'demo.md')]: '# demo\n\n- 发布前（必须运行完整测试）。\n',
+  }))
+  assert.equal(boundary.code, 0, `rules/norms 的括号不在本次扩面范围: ${boundary.out}`)
+  assert.match(boundary.out, /fail=0/)
 })
 
 test('INV-1 白名单：仅 norms/prompt-style.md 内带 prompt-weight:ignore 的行豁免', () => {
