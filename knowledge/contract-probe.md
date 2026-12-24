@@ -2,7 +2,7 @@
 title: 契约探针与观察点的分工
 domain: workflow-governance
 keywords: [failure-as-fixture, 回归即夹具, 假绿, 契约探针, probe, guard 探针, regression 探针, 门槛层, 分层门槛, 既有套件, npm test, 观察点, 不变量, 完成证据, 归因, 环境噪声, 139, 假绿, 半读, 夹具同构, 断言优先, assert-first, 取证策略]
-scope: [norms/verification.md, scripts/, test/, .github/workflows/quality-gate.yml, .github/workflows/publish-release.yml]
+scope: [norms/verification.md, scripts/, test/]
 status: active
 source:
   - changes/20261011-refactor-kill-tdd-verification/brief.md
@@ -34,7 +34,7 @@ verified-scope: 本卡分层结论以真实命令取证——`scripts/check-brie
 ## 执行约束
 
 - 每条 L/M 级不变量必须有观察点或显式证据缺口；引用探针时须在 brief 写明它覆盖哪个 `INV-n`，否则视为未验证。机器判定：`node scripts/check-brief.mjs`。
-- 进入 CI（`quality-gate.yml` / `publish-release.yml`）的探针必须能反查它守护的 `INV-n`；反查不到的不进 CI，也不许拿来代替观察点。
+- 进入机器门（本地 `npm run ci`；本仓已无 GitHub Actions workflow）的探针必须能反查它守护的 `INV-n`；反查不到的不进机器门，也不许拿来代替观察点。
 - **regression 阈值的判据是实测耗时，不是仓的类型**：一次 CI run 里 `npm test` 的墙钟时间 ≤ 60s → 该仓必须全绿才放行；> 60s 或本机不可复现 → 记证据缺口＋补充观察点。用「按仓豁免」代替「按成本分层」是这套制度最怕的退化路径——它会重新变成一个需要人裁决的软规则。
 - **断言优先（assert-first）四条触发判据**（全部满足才可在 propose 提案）：评级 L；不变量属可构造输入的可执行断言（纯函数语义 / 命令退出码 / 状态文件 / 产物结构 / 拒绝路径）；取观察点的成本高于写断言；断言能指名 `INV-n` 且落在既有套件内。S/M 级新建套件断言文件由门直接判红（INV-4）。
 - 环境噪声的可复现形态（须与真实失败区分）：runner 挂死、node 139 段错误使子进程返回 `null` 状态、沙箱禁网、越权环境下测试运行器静默不产出、子进程继承父 stdin 永久阻塞、`tty` 与 `setsid` 差异、WSL 桩抢占 `bash` 解析。处置顺序：缩小运行范围（分片 / 单文件 / `--test-name-pattern`）→ 关闭 stdin → 降并发 → 禁编译缓存 → 重试至收敛；仍不可得则记证据缺口与补充观察点（CI run 链接＋job 名）。

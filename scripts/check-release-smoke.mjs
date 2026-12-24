@@ -53,7 +53,7 @@ function smokeBlock (lines) {
 // INV-1：CI 必须委派给唯一实现；步骤体内不得再残留断言原文
 function checkDelegation () {
   const where = basename(wfPath)
-  if (!existsSync(wfPath)) { bad('SMOKE_WORKFLOW_MISSING', where, '发布链工作流文件不存在'); return }
+  if (!existsSync(wfPath)) { warns.push('SMOKE_WORKFLOW_ABSENT ' + where + ': 发布链工作流文件不存在，跳过委派检查'); return }
   const lines = readFileSync(wfPath, 'utf8').split(String.fromCharCode(10))
   const blk = smokeBlock(lines)
   if (blk.from < 0) { bad('SMOKE_STEP_MISSING', where, '找不到发布冒烟步骤'); return }

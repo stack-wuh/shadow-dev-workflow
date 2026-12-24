@@ -97,9 +97,10 @@ test('INV-3 门自身不得成为第二份实现', () => {
   assert.ok(readFileSync(GATE, 'utf8').includes('SMOKE_DUPLICATION'))
 })
 
-test('真实仓库：yml 与唯一实现必须双双合规', () => {
+test('真实仓库：无 workflow 时只校验唯一实现并显式警告', () => {
   const r = run(['--root', ROOT, '--workflow', REAL_YML, '--smoke', REAL_SH, '--no-materialize'])
   assert.equal(r.code, 0, r.out.slice(0, 700))
+  assert.match(r.out, /SMOKE_WORKFLOW_ABSENT/)
 })
 
 test('摘要位：离线腿未跑不得被读成一致', () => {
