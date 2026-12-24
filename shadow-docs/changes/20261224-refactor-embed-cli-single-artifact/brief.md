@@ -59,20 +59,24 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "4a0bb66fa0804410d1d9286c1abc7f73bbff2e16",
-    "planHash": "3ba857a5b90d9aa029e2be40f5820248a8ed0ef5db29154255db5e7311c711c2",
+    "checkpoint": "ee167155d87ffa7b558bb1c21100bd78ff2e3cce",
+    "planHash": "219703cef3c8637a83ab676c7332b43d995c3d327d0bc4f3d0e855658f744231",
     "updatedAt": null,
     "lastError": null,
     "commit": {
       "files": [
-        ".claude-plugin/plugin.json",
-        ".codex-plugin/plugin.json",
-        "cli.mjs",
-        "lib/",
-        "package.json",
-        "tools/"
+        "hooks/bootstrap-cli.sh",
+        "hooks/bootstrap.mjs",
+        "scripts/bump-version.mjs",
+        "scripts/check-knowledge.mjs",
+        "scripts/check-release-smoke.mjs",
+        "scripts/check-requires.mjs",
+        "scripts/install-cli.sh",
+        "scripts/pack.mjs",
+        "scripts/publish.mjs",
+        "scripts/release-smoke.sh"
       ],
-      "message": "refactor(cli): 执行层内嵌仓根 cli.mjs + lib/ + tools/，根 manifest 增 bin.shadow-dev"
+      "message": "refactor(distribution): 自举改 shim 指向产物根，发布链收敛单资产，能力门改仓内解析"
     }
   },
   "knowledge": {
