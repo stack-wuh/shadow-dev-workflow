@@ -4,7 +4,7 @@
   "name": "20261224-chore-rollout-prompt-style",
   "type": "chore",
   "scope": "workflow-governance",
-  "status": "reviewed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "chore/20261224-chore-rollout-prompt-style",
   "files": [
@@ -33,8 +33,8 @@
     "repository": "stack-wuh/shadow-dev-workflow",
     "issue": 108,
     "issueUrl": "https://github.com/stack-wuh/shadow-dev-workflow/issues/108",
-    "pullRequest": null,
-    "pullRequestUrl": null
+    "pullRequest": 109,
+    "pullRequestUrl": "https://github.com/stack-wuh/shadow-dev-workflow/pull/109"
   },
   "review": {
     "conclusion": "passed",
@@ -43,7 +43,7 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "issue:108",
+    "checkpoint": "pr:109",
     "planHash": "6896a09dafd5c26b0338e78754b6df8ae379c7b38c27596cb69ec13c8089065d",
     "updatedAt": null,
     "lastError": null,
