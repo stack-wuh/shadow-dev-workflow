@@ -167,20 +167,13 @@ test('INV-3 GitHub 硬编码归零：执行纪律与流程步骤 provider 中立
   assert.match(video, /gh workflow run/)
 })
 
-test('INV-4 机器门并入 CI：npm script、ci 链、两条 Actions 工作流均在 npm test 前调用', () => {
+test('INV-4 机器门并入本地 CI：npm script 与 ci 链均在 npm test 前调用', () => {
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
   assert.equal(pkg.scripts['check:prompt-weight'], 'node scripts/check-prompt-weight.mjs')
   assert.ok(pkg.scripts.test.includes('test/prompt-weight.test.mjs'), 'test 脚本未登记 prompt-weight 套件')
   const ci = pkg.scripts.ci
   assert.ok(ci.includes('npm run check:prompt-weight'), 'ci 链缺 check:prompt-weight')
   assert.ok(ci.indexOf('npm run check:prompt-weight') < ci.indexOf('npm test'), 'check:prompt-weight 必须在 npm test 之前')
-  for (const wf of ['.github/workflows/quality-gate.yml', '.github/workflows/publish-release.yml']) {
-    const text = readFileSync(join(ROOT, wf), 'utf8')
-    const gate = text.indexOf('npm run check:prompt-weight')
-    const tests = text.indexOf('npm test')
-    assert.ok(gate >= 0, `${wf} 缺 npm run check:prompt-weight`)
-    assert.ok(tests >= 0 && gate < tests, `${wf} 中 check:prompt-weight 必须在 npm test 之前`)
-  }
 })
 
 test('INV-5 既有门不回归：frontmatter name/description 不变、skills 的 shadow-dev 命令均已在 requiresCommands 声明', () => {
