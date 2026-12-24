@@ -59,18 +59,26 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "81c52f00f4b1c159896c04a243849d333409a40c",
-    "planHash": "e0e6004c8149bc7e58ccd80bf64f59e2224c79a229ffecb060a2a9468275e47b",
+    "checkpoint": "754472559b330bd63835a63e47bb60de8f5837cd",
+    "planHash": "9f49d3ab8dcbb1277b62555501ae0b0723d555ba34d61eb6b7d8d9fa15b9cdb8",
     "updatedAt": null,
     "lastError": null,
     "commit": {
       "files": [
-        "test/bootstrap.test.mjs",
-        "test/cli/",
-        "test/install-cli.test.mjs",
-        "test/release-smoke.test.mjs"
+        "README.md",
+        "docs/cli-guide.md",
+        "knowledge/distribution-capability-contract.md",
+        "knowledge/release-artifact-pipeline.md",
+        "menu.md",
+        "shadow-docs/domain.md",
+        "shadow-docs/knowledge/",
+        "shadow-docs/menu.md",
+        "shadow-docs/signals.md",
+        "skills/shadow-dev-apply/SKILL.md",
+        "skills/shadow-dev-publish/SKILL.md",
+        "skills/shadow-dev-tts/SKILL.md"
       ],
-      "message": "test(cli): CLI 测试迁入 test/cli/，重写安装/自举与产物契约断言"
+      "message": "docs(knowledge): 单产物分发能力契约与自举链路补全，skills/menu/domain 同步"
     }
   },
   "knowledge": {
