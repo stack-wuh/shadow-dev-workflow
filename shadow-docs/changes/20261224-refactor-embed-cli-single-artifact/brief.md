@@ -59,7 +59,7 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "issue:110",
+    "checkpoint": "1709ae8e85d69bbe65ff2c63ee618a283879c5e7",
     "planHash": "4915ddad48e7f7315b4646b79c436edb1dd854cfc9b986feac082b843d30ae1a",
     "updatedAt": null,
     "lastError": null,
