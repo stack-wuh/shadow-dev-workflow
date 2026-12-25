@@ -59,16 +59,18 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "1709ae8e85d69bbe65ff2c63ee618a283879c5e7",
-    "planHash": "4915ddad48e7f7315b4646b79c436edb1dd854cfc9b986feac082b843d30ae1a",
+    "checkpoint": "17e6275cab3a74a567a4b730cd47478ab79b7cf0",
+    "planHash": "ef6360f4b3eff5979d823db62cddf5058e734099e6dc8b0bffd24a0b56bc769a",
     "updatedAt": null,
     "lastError": null,
     "commit": {
       "files": [
-        "shadow-docs/changes/20261224-refactor-embed-cli-single-artifact/brief.md",
-        "shadow-docs/domain.md"
+        "norms/prompt-style.md",
+        "package.json",
+        "scripts/check-prompt-weight.mjs",
+        "test/prompt-weight.test.mjs"
       ],
-      "message": "docs(shadow): 修正 domain.md 自举脚本死链并登记 issue #110"
+      "message": "chore(ci): 退役提示词权重机检门与全部 npm 脚本入口"
     },
     "issuePlan": {
       "title": "[refactor] 内嵌执行层：单仓单产物单版本（吸收 shadow-dev-cli）",
