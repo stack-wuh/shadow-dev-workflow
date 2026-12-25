@@ -28,8 +28,8 @@ norms/                      # 跨项目硬规则与工程规范
 ├── domain-model.md
 └── verification.md
 
-knowledge/                  # 跨项目经验与协作知识
 menu.md                     # 任务到规范和 Knowledge 的路由
+shadow-docs/knowledge/      # 全部知识卡：跨项目经验 + 本项目执行真相
 rules/                      # 行为准则与铁律
 cli.mjs + lib/              # 执行层本体内化在本仓（brief/INDEX/Git/GitHub 写操作、workflow/bind 域）
 hooks/                      # SessionStart 自举（node）：shim 就位 + 本机插件自同步
@@ -42,7 +42,7 @@ scripts/install-cli.sh      # shim 装配器（写 ~/.local/share/shadow-dev-shi
 shadow-docs/
 ├── INDEX.md
 ├── menu.md
-├── knowledge/              # 项目当前执行真相
+├── knowledge/              # 全部 active 知识卡（跨项目经验 + 本项目执行真相）
 └── changes/
     ├── <name>/brief.md
     └── archive/<name>/brief.md
@@ -53,8 +53,7 @@ shadow-docs/
 | 位置 | 职责 |
 |------|------|
 | `norms/` | 跨项目硬规则与工程规范 |
-| `knowledge/` | 跨项目经验和协作知识 |
-| 项目 `shadow-docs/knowledge/` | 项目独有的 active 执行真相 |
+| `shadow-docs/knowledge/` | 全部 active 知识卡：跨项目经验与协作知识 + 本项目执行真相 |
 | `menu.md` | 精确路由，不全文读取所有卡片 |
 | change brief / INDEX | 变更过程与历史追溯，不覆盖 active Knowledge |
 
@@ -84,7 +83,7 @@ propose → apply → review → release → publish
 
 ## Deterministic CLI
 
-执行层（brief、INDEX、Git 与 GitHub 写操作的确定性实现）**已内化在本仓**：`cli.mjs` + `lib/`，与 `skills/`、`norms/`、`knowledge/` 同一个 `package.json`、同一个版本号。**单仓单产物单版本**——不存在需要 pin 的外部 CLI 版本，因此也没有「装哪个版本」的错位可能。
+执行层（brief、INDEX、Git 与 GitHub 写操作的确定性实现）**已内化在本仓**：`cli.mjs` + `lib/`，与 `skills/`、`norms/`、`shadow-docs/knowledge/` 同一个 `package.json`、同一个版本号。**单仓单产物单版本**——不存在需要 pin 的外部 CLI 版本，因此也没有「装哪个版本」的错位可能。
 
 - 安装＝把本仓的 shim 装到 PATH 上。`scripts/install-cli.sh` 只做两件事：写指针文件 `~/.local/share/shadow-dev-shim/TARGET`（内容是本仓根绝对路径），在 `~/.local/bin/shadow-dev` 生成托管 shim（运行时读 `TARGET` 再 `exec node "$t/cli.mjs"`）。Windows 的 Git Bash 下另生成 `shadow-dev.cmd`。
 - 自校验：安装器跑 `node "$ROOT/cli.mjs" version --json`，其 `data.version` 必须等于 `$ROOT/package.json.version`，否则 `exit 3` 并自曝 `selfcheck`——保证 shim 指向的树真的是可运行的同一份产物。
@@ -154,7 +153,7 @@ codex plugin marketplace add stack-wuh/shadow-dev-workflow      # 本机开发�
 codex plugin add shadow-dev-workflow@shadow-dev-workflow-local   # 装完重启桌面应用
 ```
 
-- 整包（`norms/`、`menu.md`、`knowledge/`）随插件进 `~/.codex/plugins/cache/`，技能里的跨文件引用保持有效；
+- 整包（`norms/`、`menu.md`、`shadow-docs/knowledge/`）随插件进 `~/.codex/plugins/cache/`，技能里的跨文件引用保持有效；
 - 插件钩子属**非托管钩子**，装完需在 CLI 里 `/hooks` 审查并信任才会执行，未信任时静默跳过（不报错、不阻塞会话）；
 - 带 lifecycle hooks 的插件不进公共 plugin directory，本地/GitHub marketplace 安装不受影响。
 
@@ -203,7 +202,7 @@ gh release create v6.10.0 --generate-notes
 
 机器门不再由 PR 自动触发；需要时本地执行 `npm run ci`。它们存在的原因很实在：这些门此前只能靠执行者本机口头自证，而半绿的门比没有门更危险。
 
-但**门是探针，不是验收**：完成证据永远是 brief 里「不变量 × 观察点」的对账表；探针绿不加分，探针红必须归因（真实回归 / 环境噪声），未归因即未验证。分工见 `knowledge/contract-probe.md`。2026-10-11 用户裁定彻底去 TDD 后，「套件必须全绿」类门槛已从规范清除，旧措辞进入 CI 禁项集合，一出现即判红。
+但**门是探针，不是验收**：完成证据永远是 brief 里「不变量 × 观察点」的对账表；探针绿不加分，探针红必须归因（真实回归 / 环境噪声），未归因即未验证。分工见 `shadow-docs/knowledge/contract-probe.md`。2026-10-11 用户裁定彻底去 TDD 后，「套件必须全绿」类门槛已从规范清除，旧措辞进入 CI 禁项集合，一出现即判红。
 
 - release 产物 `shadow-dev-workflow-v<ver>.tar.gz` 由 `scripts/pack.mjs` 打包（发版链见上文「发版」），解包为 `shadow-dev-workflow/`，只含运行必需集（marketplace.json / package.json / README / menu.md / skills / hooks / rules / knowledge / norms / docs / scripts）。
 - `adapters/<host>.json`（schema `shadow-dev-adapter/v1`）声明宿主的 skills 发现目录、复制策略、托管标记与 hook 支持位；**新增宿主 = 新增描述符，CLI 零改动**。

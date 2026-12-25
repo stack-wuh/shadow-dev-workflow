@@ -5,11 +5,11 @@ description: 修复 Bug、异常、测试失败、偶现问题或任何「行为
 
 # Shadow Dev Debug — 根因调查
 
-Bug 的修复价值在根因，不在「不报错了」。本技能把 `norms/verification.md`「调试」节与 `knowledge/bug-investigation.md`（Bug 调查保持单一上下文）操作化为可执行流程。
+Bug 的修复价值在根因，不在「不报错了」。本技能把 `norms/verification.md`「调试」节与 `shadow-docs/knowledge/bug-investigation.md`（Bug 调查保持单一上下文）操作化为可执行流程。
 
 **定位：** 调查态技能——apply / hotfix / 日常开发中碰到 Bug 时进入，修完带着根因结论回原流程。线上急修走 `shadow-dev-hotfix`，但快车道只省流程不省根因：本技能第 1-6 步对 hotfix 同样强制。
 
-**执行纪律：** 一切结论必须引用真实命令与真实输出——复现输出、实验输出、回归输出，缺一不可。未执行根因分析就改代码的修复，review 阶段直接驳回（`norms/verification.md` 调试节）。同一 Bug 的复现、调用链追踪、根因确认、最小修复和回归验证必须由主代理或一个持续保留上下文的单一代理完成；禁止把关联代码按文件拆给多个隔离子代理阅读，禁止汇总多个局部代理的「可能原因」代替完整证据链（`knowledge/bug-investigation.md`）。
+**执行纪律：** 一切结论必须引用真实命令与真实输出——复现输出、实验输出、回归输出，缺一不可。未执行根因分析就改代码的修复，review 阶段直接驳回（`norms/verification.md` 调试节）。同一 Bug 的复现、调用链追踪、根因确认、最小修复和回归验证必须由主代理或一个持续保留上下文的单一代理完成；禁止把关联代码按文件拆给多个隔离子代理阅读，禁止汇总多个局部代理的「可能原因」代替完整证据链（`shadow-docs/knowledge/bug-investigation.md`）。
 
 **进场：** 任何操作前，先输出：`▶ [进场] shadow-dev-debug · 根因调查`
 
@@ -38,6 +38,6 @@ Bug 的修复价值在根因，不在「不报错了」。本技能把 `norms/ve
 ## 与其他流程的关系
 
 - apply / review 中的单步卡点：必须先输出 `⏸ 卡住：<现象与排查方向>`（`norms/verification.md` 进度可见性），再进本流程
-- 调查结论值得沉淀为跨项目经验时，必须走 `shadow-dev-knowledge` 归档；根因明确后互不依赖的 lint、类型检查、测试套件必须并行，但机械验证不得重新解释根因（`knowledge/bug-investigation.md` 适用边界）
+- 调查结论值得沉淀为跨项目经验时，必须走 `shadow-dev-knowledge` 归档；根因明确后互不依赖的 lint、类型检查、测试套件必须并行，但机械验证不得重新解释根因（`shadow-docs/knowledge/bug-investigation.md` 适用边界）
 
 **离场：** 完成时输出：`✅ [离场] shadow-dev-debug · 根因: <一句话> · 修复: <一句话> · 回归: <复现命令> 绿`

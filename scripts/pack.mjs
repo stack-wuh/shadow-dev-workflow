@@ -17,13 +17,19 @@ const tarCwd = argOut ? dirname(dist) : root
 const staging = join(dist, 'staging')
 
 // 运行必需集：hook fallback 依赖 scripts/install-cli.sh；.codex-plugin/ 与 .agents/ 随产物分发供 Codex 宿主消费；排除 test/shadow-docs/changes 等开发产物
+// 知识卡只从 shadow-docs/knowledge/ 取（不含 shadow-docs/changes 的历史 brief），见 MAPS。
 const FILES = ['cli.mjs', 'marketplace.json', 'package.json', 'README.md', 'menu.md']
-const DIRS = ['.agents', '.codex-plugin', 'skills', 'adapters', 'hooks', 'rules', 'knowledge', 'norms', 'docs', 'scripts', 'lib', 'tools']
+const DIRS = ['.agents', '.codex-plugin', 'skills', 'adapters', 'hooks', 'rules', 'norms', 'docs', 'scripts', 'lib', 'tools']
+// 目录重映射：[源, 产物内相对路径]——知识卡承载跨项目经验，必须随产物分发，但又住在 shadow-docs/ 下
+const MAPS = [['shadow-docs/knowledge', 'shadow-docs/knowledge']]
 
 rmSync(dist, { recursive: true, force: true })
 mkdirSync(staging, { recursive: true })
 for (const f of [...FILES, ...DIRS]) {
   cpSync(join(root, f), join(staging, 'shadow-dev-workflow', f), { recursive: true })
+}
+for (const [from, to] of MAPS) {
+  cpSync(join(root, from), join(staging, 'shadow-dev-workflow', to), { recursive: true })
 }
 const artifact = join(dist, `shadow-dev-workflow-v${version}.tar.gz`)
 try {

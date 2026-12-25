@@ -1,6 +1,6 @@
 # shadow-dev CLI 使用指南
 
-`shadow-dev` 是 shadow-dev-workflow 的确定性执行层：brief、INDEX、Git 和 GitHub 的全部写操作都由它完成，技能（skills）只负责编排与判断，不直接执行写命令。执行层**已内化在本仓**（`cli.mjs` + `lib/`），与 `skills/`、`norms/`、`knowledge/` 同仓同版本——单仓单产物单版本，没有需要 pin 的外部 CLI。命令面以**仓内 `lib/commands.mjs`** 为准：产物用 `requiresCommands` 声明所需命令键，CLI 落盘前断言，两者由 `npm run check:requires` 互校。本文档是完整命令参考，命令清单始终以 `shadow-dev help --full --json` 的实际输出为准。
+`shadow-dev` 是 shadow-dev-workflow 的确定性执行层：brief、INDEX、Git 和 GitHub 的全部写操作都由它完成，技能（skills）只负责编排与判断，不直接执行写命令。执行层**已内化在本仓**（`cli.mjs` + `lib/`），与 `skills/`、`norms/`、`shadow-docs/knowledge/` 同仓同版本——单仓单产物单版本，没有需要 pin 的外部 CLI。命令面以**仓内 `lib/commands.mjs`** 为准：产物用 `requiresCommands` 声明所需命令键，CLI 落盘前断言，两者由 `npm run check:requires` 互校。本文档是完整命令参考，命令清单始终以 `shadow-dev help --full --json` 的实际输出为准。
 
 ## 安装（SessionStart 自动自举）
 

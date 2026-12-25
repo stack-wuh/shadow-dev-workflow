@@ -54,8 +54,8 @@ verified-scope: 本机（Git Bash，2026-12-24）：`node scripts/check-requires
 ## 关联知识
 
 - [CLI 双通道输出契约](cli-output-contract.md)
-- [分发依赖单向与产物能力契约](../../knowledge/distribution-capability-contract.md)
-- [发布链版本权威与产物资产契约](../../knowledge/release-artifact-pipeline.md)
+- [分发依赖单向与产物能力契约](./distribution-capability-contract.md)
+- [发布链版本权威与产物资产契约](./release-artifact-pipeline.md)
 
 ## 来历（非本仓路径，仅作溯源）
 

@@ -7,7 +7,7 @@
 
 | 上下文 | 职责 | 上游 / 下游 | 主目录与 scope | 关键术语 |
 |---|---|---|---|---|
-| `workflow-governance` | 开发流程治理：规范、技能、知识路由、brief 生命周期与质量门禁语义 | ← `execution-layer`；→ 各项目 `shadow-docs/` | `skills/`, `norms/`, `rules/`, `knowledge/`, `menu.md`, `scripts/check-knowledge.mjs`, `shadow-docs/changes/` | 限界上下文 / 统一语言 / 聚合 / 领域不变量 / INV 行键 / 对账表 / 观察点 / 复杂度评级 / 取证策略 / 断言优先 / 分级验证 / 门槛层 / guard 探针 / regression 探针 / 三条放行判据 / 信号 / 阶段顺序 / publish 发版阶段 / 发版载体 / 攒版 |
+| `workflow-governance` | 开发流程治理：规范、技能、知识路由、brief 生命周期与质量门禁语义 | ← `execution-layer`；→ 各项目 `shadow-docs/` | `skills/`, `norms/`, `rules/`, `shadow-docs/knowledge/`, `menu.md`, `scripts/check-knowledge.mjs`, `shadow-docs/changes/` | 限界上下文 / 统一语言 / 聚合 / 领域不变量 / INV 行键 / 对账表 / 观察点 / 复杂度评级 / 取证策略 / 断言优先 / 分级验证 / 门槛层 / guard 探针 / regression 探针 / 三条放行判据 / 信号 / 阶段顺序 / publish 发版阶段 / 发版载体 / 攒版 |
 | `distribution` | 产物打包、多宿主分发、版本与发布链 | ← `execution-layer`；→ claude-code / codex / zcode 三宿主 | `scripts/pack.mjs`, `scripts/bump-version.mjs`, `scripts/check-requires.mjs`, `scripts/install-cli.sh`, `adapters/`, `hooks/`, `.claude-plugin/`, `.codex-plugin/`, `.agents/`, `marketplace.json`, `package.json`, `.github/workflows/` | 能力契约 / requiresCommands / ARTIFACT_INCOMPATIBLE / pin / 资产契约 / 版本权威 / 离线冒烟 / 字段契约 / 发布冒烟 / 半绿 / 发版命令键（待 `execution-layer` 提供） |
 | `cli-infrastructure` | CLI 进程内基础设施：brief frontmatter、plan/execute 凭证、双通道输出、worktree 与 workspace 归属 | ← 无（仓内实现）；→ `distribution` 提供命令面 | `cli.mjs`, `lib/`, `test/cli/` | frontmatter 行尾 / planHash / 凭证漂移 / stdout-stderr 双通道 / 零 dirty / 最终态提交 / 专属 workspace / 归属树 |
 | `install-distribution` | 安装器、指针文件与产物兼容判定 | ← `distribution`；→ 用户 `~/.local` | `scripts/install-cli.sh`, `scripts/bootstrap.sh`, `lib/domains/workflow.mjs`, `lib/domains/bind.mjs` | 安装 / shim / 指针文件 / 双轨 / 回滚 / sidecar / 能力契约 / ARTIFACT_INCOMPATIBLE |
@@ -19,7 +19,7 @@
 
 | 名称 | 说明 | 关联卡片 |
 |---|---|---|
-| `debugging` | 缺陷调查方法（根因分析优先、单一持续上下文） | `knowledge/bug-investigation.md` |
+| `debugging` | 缺陷调查方法（根因分析优先、单一持续上下文） | `shadow-docs/knowledge/bug-investigation.md` |
 | `media-tts` | 媒体产出的配音管线实践（与业务上下文无关，只在产出音频时消费） | `shadow-docs/knowledge/qwen-tts-voiceover.md` |
 
 ## 外部上游（本仓不定义其语义，只经能力契约消费）
@@ -34,7 +34,7 @@
 - **domain 值域**：本页三张表登记的名称集合（卡片字段合法取值）。
 - **归属一致性**：地图登记的上下文与其「主目录与 scope」必须与实际布局对应；改名或搬迁上下文时先改本页。
 - **`publish` 的三个读音（易混，此处唯一登记）**：本仓 **publish 阶段**＝正式对外发版（打 release tag、创建 GitHub Release、触发 `publish-release.yml`），入口技能 `shadow-dev-publish`，与单个 change 解耦、可攒版；命令键 **`release.*`**＝commit + push + PR；命令键 **`publish.*`**（属 `execution-layer`）＝推分支 + 创建/复用 PR。三者互不指代：本仓技能正文发 PR 一律写 `release.*`，发版动作写「CLI 的发版命令域」，**不得把 publish 阶段与 CLI `publish.*` 混用**。
-- **发版命令域的语义归属**：打 release tag 与创建 GitHub Release 的动作面语义归 `execution-layer` 定义，本仓只消费并在 `requiresCommands` 声明；能力未就位时 publish 阶段响亮阻塞，**禁止降级为手工 `git tag` / `gh release create`**（依 `knowledge/distribution-capability-contract.md`「内容层遇到命令缺失只能阻塞，不能降级」）。
+- **发版命令域的语义归属**：打 release tag 与创建 GitHub Release 的动作面语义归 `execution-layer` 定义，本仓只消费并在 `requiresCommands` 声明；能力未就位时 publish 阶段响亮阻塞，**禁止降级为手工 `git tag` / `gh release create`**（依 `shadow-docs/knowledge/distribution-capability-contract.md`「内容层遇到命令缺失只能阻塞，不能降级」）。
 
 ## 维护规则
 

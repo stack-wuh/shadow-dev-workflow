@@ -52,7 +52,7 @@ shadow-dev release plan --name <载体名> --files package.json,.claude-plugin/p
 shadow-dev release execute --name <载体名> --confirm
 ```
 
-向用户确认后执行。**tag 必须指向已含 bump 的 main**——先合并，后打 tag；顺序颠倒会让产物与 tag 指向的 tree 分裂，等于把版本权威降级成补丁（`knowledge/release-artifact-pipeline.md`）。
+向用户确认后执行。**tag 必须指向已含 bump 的 main**——先合并，后打 tag；顺序颠倒会让产物与 tag 指向的 tree 分裂，等于把版本权威降级成补丁（`shadow-docs/knowledge/release-artifact-pipeline.md`）。
 
 合并后同步本地基线：先 `git switch main`，再 `shadow-dev sync plan`（**不传 `--name`**——squash 合并后载体 brief 尚未落到 main）+ `shadow-dev sync execute --plan-hash <hash> --confirm`。
 
@@ -86,7 +86,7 @@ gh release create v<ver> --generate-notes    # 由用户执行
 
 把第 6 步结论（tag、run 链接、Release URL、冒烟输出摘要、实际耗时）写入载体 brief「结果」段，再走 `shadow-dev-review`（S 级：diff 走查）与 `shadow-dev-release`；PR/MR merged 后由 release 末段 `archive plan/execute` 归档载体并重建 INDEX。
 
-发版揭示的长期事实（新的资产契约坑、冒烟语义变化）按 `norms/knowledge-cards.md` 更新 `knowledge/release-artifact-pipeline.md`，不为一次发版新建卡片。
+发版揭示的长期事实（新的资产契约坑、冒烟语义变化）按 `norms/knowledge-cards.md` 更新 `shadow-docs/knowledge/release-artifact-pipeline.md`，不为一次发版新建卡片。
 
 ## 不可省清单
 

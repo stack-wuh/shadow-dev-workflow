@@ -120,7 +120,7 @@ apply 与 review 的分工由此确定：apply 必须产台账并在离场前过
 ## 调试
 
 - **触发**: 任何 Bug、异常、测试失败、意外行为
-- **流程**: 按 `knowledge/bug-investigation.md` 在单一持续上下文中追溯根因后再修
+- **流程**: 按 `shadow-docs/knowledge/bug-investigation.md` 在单一持续上下文中追溯根因后再修
 - **阻断**: 未执行根因分析就改代码的修复，review 阶段直接驳回
 
 ## 分支

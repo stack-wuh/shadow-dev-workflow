@@ -5,8 +5,7 @@
 ## 作用域
 
 - `norms/`：跨项目硬规则与工程规范。
-- `knowledge/`：跨项目经验与协作知识。
-- 项目 `shadow-docs/knowledge/`：项目独有的执行真相。
+- `shadow-docs/knowledge/`：全部 active 知识卡——跨项目经验与协作知识，以及项目独有的执行真相。单一目录，按 `domain` 字段区分归属，不再按物理目录分工。
 - 项目 `shadow-docs/domain.md`：上下文地图，卡片 `domain` 字段的**值域来源**（判据见 `norms/domain-model.md`）
 - `brief.md`：记录单次变更发生了什么，不承担当前规范职责。
 
@@ -22,7 +21,7 @@ status: active
 source:
   - changes/<name>/brief.md
 verified: YYYY-MM-DD
-verified-depth: unit            # code-read | unit | runtime | field（unit＝机器探针通过，见 knowledge/contract-probe.md）
+verified-depth: unit            # code-read | unit | runtime | field（unit＝机器探针通过，见 shadow-docs/knowledge/contract-probe.md）
 verified-scope: <本次验证观察到的具体现象与证据形态>
 ---
 

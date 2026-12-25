@@ -100,9 +100,9 @@ function sourceResolve(p) {
   if (archived !== p && bases.some(base => existsSync(join(root, base, archived)))) return 'archived'
   return 'missing'
 }
-// 卡片两处存放：跨项目经验在 knowledge/，本项目独有的执行真相在 shadow-docs/knowledge/
-// （norms/knowledge-cards.md「作用域」）。路由文本同样两处：仓级 menu.md 与项目 shadow-docs/menu.md。
-const cardDirs = ['knowledge', 'shadow-docs/knowledge']
+// 卡片单一存放：全部 active 知识卡（跨项目经验 + 本项目执行真相）在 shadow-docs/knowledge/
+// （norms/knowledge-cards.md「作用域」）。路由文本仍两处：仓级 menu.md 与项目 shadow-docs/menu.md。
+const cardDirs = ['shadow-docs/knowledge']
 const menuPaths = ['menu.md', 'shadow-docs/menu.md']
 const menuText = menuPaths.filter(p => existsSync(join(root, p))).map(read).join('\n')
 const cards = []
@@ -228,9 +228,10 @@ const changedFiles = new Set((() => {
       .split('\n').filter(Boolean).map(l => l.slice(3).trim().split(' -> ').pop())
   } catch { return [] }
 })())
-// rel 始终是仓库根相对路径，且 shadow-docs/** 不进引用扫描：归档 brief 是历史叙述，
+// rel 始终是仓库根相对路径，且 shadow-docs/changes/** 不进引用扫描：brief 是历史叙述，
 // 按现行文本执法会把「当时怎么写」误判成「现在怎么写错」。
-const live = scanList.filter(p => /\.(md|json|mjs|sh)$/.test(p) && !p.startsWith('shadow-docs'))
+// shadow-docs/knowledge/**、menu.md、domain.md 是活文档，必须与仓根同类受检。
+const live = scanList.filter(p => /\.(md|json|mjs|sh)$/.test(p) && !p.startsWith('shadow-docs/changes'))
 const dead = []
 for (const rel of live) for (const m of new Set(read(rel).match(REF) || [])) {
   if (!existsSync(join(root, m)) && !changedFiles.has(rel) && !changedFiles.has(m)) dead.push(`${rel} → ${m}`)

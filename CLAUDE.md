@@ -6,9 +6,8 @@
 
 - `skills/`：定义 propose、apply、review、release、publish 和 Knowledge 查询流程；archive 为归档恢复入口。
 - `norms/`：跨项目硬规则与工程规范。
-- `knowledge/`：跨项目经验与协作知识。
+- `shadow-docs/knowledge/`：全部 active 知识卡——跨项目经验与协作知识，以及本项目独有的执行真相。
 - 项目 `shadow-docs/domain.md`：限界上下文地图与统一语言（格式见 `norms/domain-model.md`）。
-- 项目 `shadow-docs/knowledge/`：项目独有的执行真相。
 - `menu.md` 与项目 `shadow-docs/menu.md`：任务到规范和 active Knowledge 的路由。
 - `brief.md` 与 INDEX：变更记录和历史索引，不覆盖 active Knowledge。
 
@@ -20,7 +19,7 @@
 | `rules/iron-laws.md` | 验证、调试、分支、deterministic CLI 和领域模型铁律 |
 | `norms/knowledge-cards.md` | Knowledge 卡片格式、生命周期和冲突处理 |
 | `norms/*.md` | UI、API、交互、代码风格、领域模型、验证规范与 PR/commit message 结构（`norms/pr-message.md`，模板在 `norms/templates/pr-body.md`） |
-| `knowledge/*.md` | 跨项目经验与协作知识 |
+| `shadow-docs/knowledge/*.md` | 全部 active 知识卡：跨项目经验 + 本项目执行真相 |
 
 项目外 memory 不是工作流执行真相源。
 

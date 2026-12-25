@@ -64,9 +64,12 @@ test('pack: 运行必需文件齐全（hook fallback 依赖 scripts/install-cli.
   for (const f of ['marketplace.json', 'package.json', 'README.md', 'menu.md']) {
     assert.equal(existsSync(join(packedRoot, f)), true, `missing file: ${f}`)
   }
-  for (const d of ['skills', 'hooks', 'rules', 'knowledge', 'norms', 'docs', 'scripts']) {
+  for (const d of ['skills', 'hooks', 'rules', 'norms', 'docs', 'scripts']) {
     assert.equal(existsSync(join(packedRoot, d)), true, `missing dir: ${d}`)
   }
+  // 知识卡已统一到 shadow-docs/knowledge/，随产物分发（跨项目经验对使用者可见），但 shadow-docs/changes 不打包
+  assert.equal(existsSync(join(packedRoot, 'shadow-docs', 'knowledge')), true, 'shadow-docs/knowledge（知识卡随产物分发）')
+  assert.equal(existsSync(join(packedRoot, 'shadow-docs', 'knowledge', 'contract-probe.md')), true, 'shadow-docs/knowledge/contract-probe.md（跨项目经验卡）')
   assert.equal(existsSync(join(packedRoot, 'hooks', 'hooks.json')), true, 'hooks.json')
   assert.equal(existsSync(join(packedRoot, 'hooks', 'bootstrap.mjs')), true, 'hooks/bootstrap.mjs（SessionStart 自举入口，node 形态）')
   assert.equal(existsSync(join(packedRoot, 'scripts', 'resolve-bash.mjs')), true, 'scripts/resolve-bash.mjs（可信 bash 解析，bootstrap.mjs 依赖）')
@@ -83,7 +86,8 @@ test('pack: 运行必需文件齐全（hook fallback 依赖 scripts/install-cli.
 })
 
 test('pack: 开发产物被排除', () => {
-  for (const f of ['test', 'shadow-docs', 'dist', '.github', 'CLAUDE.md', '.git']) {
+  for (const f of ['test', 'shadow-docs/changes', 'dist', '.github', 'CLAUDE.md', '.git']) {
     assert.equal(existsSync(join(packedRoot, f)), false, `unexpected: ${f}`)
   }
+  assert.equal(existsSync(join(packedRoot, 'knowledge')), false, 'knowledge/ 已并入 shadow-docs/knowledge，不得再有根级 knowledge/')
 })

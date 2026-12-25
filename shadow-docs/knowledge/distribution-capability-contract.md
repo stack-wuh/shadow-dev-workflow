@@ -55,4 +55,4 @@ verified-scope: 单产物内化后复验（Git Bash，2026-12-24）：`node scri
 
 - [多宿主插件分发契约](multi-host-plugin-distribution.md)
 - [Bug 调查保持单一上下文](bug-investigation.md)
-- [shim 装配与 workflow 产物物化（单产物）](../shadow-docs/knowledge/install-distribution.md)（断言落点与指针语义）
+- [shim 装配与 workflow 产物物化（单产物）](./install-distribution.md)（断言落点与指针语义）
