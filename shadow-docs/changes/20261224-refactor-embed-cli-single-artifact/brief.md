@@ -59,15 +59,36 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "6fe75e525a205e21ea35b14c711bdcbd05eaf3a6",
-    "planHash": "5c8a1bfb6c2b511659b175a40bd107d3ac8540debe3652b07cd454646f1d22a4",
+    "checkpoint": "e3e9d2577ea2eec551d556378686d20cccce9e9f",
+    "planHash": "26e571a4489ad4880766a603f309dc69d776dd1dbebe57f6a2852cd22188d7c0",
     "updatedAt": null,
     "lastError": null,
     "commit": {
       "files": [
-        "shadow-docs/INDEX.md"
+        "CLAUDE.md",
+        "README.md",
+        "docs/cli-guide.md",
+        "menu.md",
+        "norms/knowledge-cards.md",
+        "norms/verification.md",
+        "rules/behavior.md",
+        "scripts/check-knowledge.mjs",
+        "scripts/pack.mjs",
+        "shadow-docs/domain.md",
+        "shadow-docs/knowledge/bug-investigation.md",
+        "shadow-docs/knowledge/contract-probe.md",
+        "shadow-docs/knowledge/distribution-capability-contract.md",
+        "shadow-docs/knowledge/domain-driven-shadow-dev.md",
+        "shadow-docs/knowledge/install-distribution.md",
+        "shadow-docs/knowledge/multi-host-plugin-distribution.md",
+        "shadow-docs/knowledge/release-artifact-pipeline.md",
+        "skills/shadow-dev-debug/SKILL.md",
+        "skills/shadow-dev-hotfix/SKILL.md",
+        "skills/shadow-dev-notion/SKILL.md",
+        "skills/shadow-dev-publish/SKILL.md",
+        "test/pack.test.mjs"
       ],
-      "message": "docs(index): 登记本 change 台账"
+      "message": "refactor(knowledge): 跨项目知识卡并入 shadow-docs/knowledge 单目录"
     }
   },
   "knowledge": {
