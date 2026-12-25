@@ -3,7 +3,7 @@
 ## 适用范围
 - 本规范覆盖 `skills/**/*.md`（含根级、references 与嵌套子目录）、`rules/*.md`、`norms/*.md` 正文。
 - 括号规则：判定对象为全角括号「（）」片段；半角括号用于代码/参数形态，不在管辖内。
-- 权重词与绝对路径门禁：机器门 `scripts/check-prompt-weight.mjs`（`npm run check:prompt-weight`）扫描以上全部受管路径；括号残留正则只对 `skills/**/*.md` 执行，`rules/`、`norms/` 的括号暂不扩面；`knowledge/`、`shadow-docs/` 不在扫描面。
+- 权重词与绝对路径门禁：机检脚本已退役（原 `scripts/check-prompt-weight.mjs` 与 `npm run check:prompt-weight` 均不存在），以下分级、残留判据与路径规则转为评审期人工判据。
 - **渐进式治理：** 默认渐进式——只修正当前变更触及的文件，不以本规范为全仓一次性改造入口；经用户批准并在 brief 决策登记的全仓加固变更不受此限（norms/code-style.md）。
 
 ## 权重词分级
@@ -44,7 +44,7 @@
 
 （[^（）]*(必须|禁止|必填|不得|非协商|一律|严禁|一概|仅允许|默认)[^（）]*）
 
-验证由 `npm run check:prompt-weight`（`scripts/check-prompt-weight.mjs`）对 `skills/**/*.md` 与上述正则共同执行；`rules/*.md`、`norms/*.md` 不参与括号残留判据。
+本条为人工评审判据：以上述正则自查 `skills/**/*.md`；`rules/*.md`、`norms/*.md` 不参与括号残留判据。
 
 ## 下沉规则（references/）
 - 仅情景说明型中的证据/过程内容可下沉；下沉文件必须自包含，禁止引用 `norms/`、`knowledge/` 等跨产物根路径（bind 路线只复制 skills/ 树，跨包引用脱根，knowledge/multi-host-plugin-distribution.md）。
@@ -54,7 +54,7 @@
 
 - 技能与规范正文禁止写死绝对路径：盘符根路径、macOS/Linux 家目录绝对前缀（Users 目录、home 目录）、WSL 共享名前缀一律禁止；位置运行时向用户索取，或写成 `<博客仓>`、`<源文件>` 类占位符。理由：技能随包分发到他人机器，写死路径在别人机器上必然指空，且会把个人目录结构泄露成「规范」。
 - 允许：`~/` 开头的家目录相对写法（跨机可移植）、包内相对路径（`skills/`、`norms/`、`references/`）、外部 URL。
-- 验证由 `npm run check:prompt-weight` 的 `ABS_G` 正则兜住，命中即非零退出，与弱化词同一道门。
+- 验证：评审时按绝对路径形态自查，写法与上文括号判据同口径。
 
 ## 序号与类别标记
 - 并列类别（判据、理由、多义词、对比方案等）禁用带圈序号做标记——序号易被误读为流程顺序，页面数字过密时难定位；用类别名本身作可检索代号，无名时用有序列表分行。
