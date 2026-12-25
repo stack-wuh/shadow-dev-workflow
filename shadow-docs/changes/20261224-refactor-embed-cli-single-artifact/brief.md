@@ -47,8 +47,8 @@
   ],
   "github": {
     "repository": "stack-wuh/shadow-dev-workflow",
-    "issue": null,
-    "issueUrl": null,
+    "issue": 110,
+    "issueUrl": "https://github.com/stack-wuh/shadow-dev-workflow/issues/110",
     "pullRequest": null,
     "pullRequestUrl": null
   },
@@ -59,36 +59,23 @@
   },
   "workflow": {
     "operation": null,
-    "checkpoint": "e3e9d2577ea2eec551d556378686d20cccce9e9f",
-    "planHash": "26e571a4489ad4880766a603f309dc69d776dd1dbebe57f6a2852cd22188d7c0",
+    "checkpoint": "issue:110",
+    "planHash": "4915ddad48e7f7315b4646b79c436edb1dd854cfc9b986feac082b843d30ae1a",
     "updatedAt": null,
     "lastError": null,
     "commit": {
       "files": [
-        "CLAUDE.md",
-        "README.md",
-        "docs/cli-guide.md",
-        "menu.md",
-        "norms/knowledge-cards.md",
-        "norms/verification.md",
-        "rules/behavior.md",
-        "scripts/check-knowledge.mjs",
-        "scripts/pack.mjs",
-        "shadow-docs/domain.md",
-        "shadow-docs/knowledge/bug-investigation.md",
-        "shadow-docs/knowledge/contract-probe.md",
-        "shadow-docs/knowledge/distribution-capability-contract.md",
-        "shadow-docs/knowledge/domain-driven-shadow-dev.md",
-        "shadow-docs/knowledge/install-distribution.md",
-        "shadow-docs/knowledge/multi-host-plugin-distribution.md",
-        "shadow-docs/knowledge/release-artifact-pipeline.md",
-        "skills/shadow-dev-debug/SKILL.md",
-        "skills/shadow-dev-hotfix/SKILL.md",
-        "skills/shadow-dev-notion/SKILL.md",
-        "skills/shadow-dev-publish/SKILL.md",
-        "test/pack.test.mjs"
+        "shadow-docs/changes/20261224-refactor-embed-cli-single-artifact/brief.md",
+        "shadow-docs/domain.md"
       ],
-      "message": "refactor(knowledge): 跨项目知识卡并入 shadow-docs/knowledge 单目录"
+      "message": "docs(shadow): 修正 domain.md 自举脚本死链并登记 issue #110"
+    },
+    "issuePlan": {
+      "title": "[refactor] 内嵌执行层：单仓单产物单版本（吸收 shadow-dev-cli）",
+      "titleRaw": null,
+      "supplement": "",
+      "body": "## 动机\n当前开发工作流被拆成两个仓库、两套版本、两条安装轨：`shadow-dev-workflow`（v7.4.0，内容包）依赖 `stack-wuh/shadow-dev-cli`（v1.10.0，执行层），本仓用 `cliVersion` pin 它、用 `requiresCommands` 声明所需命令键，SessionStart 钩子再联网下载第二份资产。结果是每次改 CLI 都要在两仓之间对齐版本、同步两份已分叉的 `install-cli.sh`、并在发布后人工确认 pin 是否漂移；用户明确裁定废弃独立 CLI 仓，全部并入本仓，统一版本号。\n\n本变更按已确认的方案 2 落地：**CLI 完全内嵌，单仓单产物单版本，退役独立 CLI 安装轨与工作流派生链**。目标版本 `v8.0.0`（破坏性：安装布局与资产名变化）。\n\n## 引用规范\n- `knowledge/distribution-capability-contract.md`\n  - 当前结论: `cliVersion` pin 决定装哪个 CLI、`requiresCommands` 决定内容能否装进该 CLI，两者互校；缺命令只能阻塞不得降级；命令键只加不改。\n  - 适用 scope: 本变更**废止 pin 条款**，能力声明改为同仓自检（INV-6/INV-7），该卡需原位更新。\n- `knowledge/release-artifact-pipeline.md`\n  - 当前结论: 版本权威＝release tag、资产名有正则契约、发布冒烟唯一实现不得在 yml 重抄、当前仓不含 GitHub Actions（本地门禁）。\n  - 适用 scope: 资产名由双资产收敛为单资产，冒烟脚本需同步；「无 Actions」事实保持。\n- `knowledge/multi-host-plugin-distribution.md`\n  - 当前结论: 插件路线（marketplace/hook）与 bind 路线（`adapters/<host>.json` 描述符）并存，新增宿主只加描述符。\n  - 适用 scope: 两条路线都继续存在，但共用同一产物根与同一 shim，不再有第二份 CLI 资产。\n- `norms/verification.md`\n  - 当前结论: L 级每条 `INV-n` 需一个可追溯观察点，必须覆盖拒绝路径与状态不变量；CI 绿灯不得单独充当观察点。\n  - 适用 scope: 本 brief「## 结果」段的对账口径。\n\n## 决策\n- **选型:** 方案 2 —— CLI 完全内嵌：`cli.mjs` 与 `lib/` 并入仓根（`lib/version.mjs` 仍在 `lib/`，其 `../package.json` 读法天然指向根 manifest，代码零改），根 `package.json` 增 `bin.shadow-dev`；pack 只产出一个含执行层的产物；自举由「下载第二份 CLI」改为「把 shim 指向已就位产物根」。\n- **对比方案:** 方案 1（同仓双产物，`cli/` 子包 + 每 tag 两份资产）——未选：它保留双资产、双前缀与 pin 派生逻辑，仍要两套安装/回滚语义，与「统一版本号、彻底退役派生链」的目标半途而废；用户明确选择更彻底的一条。\n- **理由:** 单产物把「版本同源」从门禁约束降级为结构性事实：CLI 的 `VERSION` 直接从根 `package.json` 读，内容包与执行层物理上是同一棵树，不存在能漂移的第二个版本坐标；同时省掉一次联网下载与一条已分叉的安装器实现。\n- **边界:** 不改 `skills/*/SKILL.md` 的流程语义与门禁判据；不改 `rules/`、`norms/` 的既有制度条款；不恢复 GitHub Actions（沿用本地 `npm run ci` + 本地发布链）；不迁移 CLI 仓的 blog 相关工具与未跟踪的 `.api_key`；不动 `shadow-docs/changes/` 中已归档历史 brief；旧仓归档单独动作，不在本变更内删除远端。\n\n## 任务\n### Phase 1 内嵌与版本同源（governance）\n- [x] task-1 — `cli.mjs, lib/, tools/qwen-tts/, shadow-docs/knowledge/` — 把 CLI 源码、TTS 工具与 9 张 CLI 知识卡并入仓根；根 `package.json` 增 `bin.shadow-dev` 与 `type: module` 对齐，确认 `lib/version.mjs` 读根版本成立\n- [x] task-2 — `package.json, scripts/bump-version.mjs, scripts/check-version` — 删除 `cliVersion` 字段，版本三清单同源；新增断言「`node cli.mjs version` == 根版本」进 `check:version`\n\n### Phase 2 分发链切流（distribution）\n- [x] task-3 — `scripts/pack.mjs` — 单产物化：纳入 `cli.mjs`、`lib/`、`tools/`；删除 CLI 独立 pack 与第二份资产名\n- [x] task-4 — `hooks/bootstrap.mjs, hooks/bootstrap-cli.sh, scripts/install-cli.sh, hooks/hooks*.json` — 自举改为 shim 指向已就位产物根（插件根或物化根），删除下载链与 `CURRENT/PREVIOUS` 双指针；非托管 shim 拒绝覆盖\n- [x] task-5 — `scripts/publish.mjs, scripts/release-smoke.sh, scripts/check-release-smoke.mjs` — 发布链收敛为单资产上传与回读；冒烟改为断言产物含 `cli.mjs` 且 `node <root>/cli.mjs version` 等于产物版本\n- [x] task-6 — `scripts/check-requires.mjs` — 命令目录改从仓内 `cli.mjs` 解析，去掉对 PATH 上已装 CLI 的依赖\n\n### Phase 3 测试、迁移与文档\n- [x] task-7 — `test/install-cli.test.mjs, test/pack.test.mjs, test/release-smoke.test.mjs, test/cli/` — CLI 测试迁入 `test/cli/`；重写安装/自举与产物契约断言；`npm test` 全绿\n- [x] task-8 — 迁移验证 — v7.4.0 旧安装就地升级到 v8.0.0：旧 shim 被覆盖、旧前缀残留给出显式清理指引、`bind` 与 `workflow` 两条路线各自可用；记录旧版回滚缺口\n- [x] task-9 — `README.md, docs/cli-guide.md, menu.md, shadow-docs/domain.md, knowledge/*.md, skills/*/SKILL.md` — 文档与知识卡同步：删 pin/双产物表述，`execution-layer` 改为仓内上下文，TTS 工具路径与 3 张分发卡的稳定事实更新\n\n完整 brief：shadow-docs/changes/20261224-refactor-embed-cli-single-artifact/brief.md\n\n<!-- shadow-dev:issue-metadata {\"name\":\"20261224-refactor-embed-cli-single-artifact\",\"type\":\"refactor\",\"scope\":\"distribution\",\"status\":\"committed\",\"branch\":\"refactor/20261224-refactor-embed-cli-single-artifact\",\"baseBranch\":\"main\",\"briefPath\":\"shadow-docs/changes/20261224-refactor-embed-cli-single-artifact/brief.md\",\"cliVersion\":\"8.0.0\",\"prUrl\":null,\"issueNumber\":null} -->\n",
+      "labels": []
     }
   },
   "knowledge": {
