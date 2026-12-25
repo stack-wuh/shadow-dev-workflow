@@ -3,7 +3,7 @@ import { args } from './lib/args.mjs'
 import { out, fail, jsonEnabled } from './lib/output.mjs'
 import { plan } from './lib/plan.mjs'
 import { root } from './lib/git.mjs'
-import { brief, write } from './lib/brief.mjs'
+import { brief } from './lib/brief.mjs'
 import { confirm, name } from './lib/input.mjs'
 import { err } from './lib/errors.mjs'
 import { checkConfig } from './lib/config.mjs'
@@ -31,21 +31,14 @@ import * as blog from './lib/domains/blog.mjs'
 
 const DOMAINS = { branch, sync, review, commit, publish, release, reconcile, archive, issue, index, worktree, blog }
 
-// execute 与 plan 用同一 planData 重算并对比 hash。带 --name 的域以 brief 里的 planHash 为前置凭证；
-// 无 brief 的域（如 index rebuild）--plan-hash 是唯一凭证
+// execute 与 plan 用同一 planData 重算并对比 hash。--plan-hash 是唯一凭证，任何域都必须显式携带。
 async function executeDomain(c, mod, r, o) {
   confirm(o)
   const e = plan(c, await mod.planData(r, o))
-  if (o['plan-hash'] && o['plan-hash'] !== e.planHash) throw err('PLAN_HASH_INVALID')
-  if (!o.name) {
-    if (!o['plan-hash']) throw err('PLAN_HASH_REQUIRED', 'PLAN_HASH_REQUIRED', 2)
-    return mod.execute(r, o, e.data)
-  }
+  if (!o['plan-hash']) throw err('PLAN_HASH_REQUIRED', 'PLAN_HASH_REQUIRED', 2)
+  if (o['plan-hash'] !== e.planHash) throw err('PLAN_HASH_INVALID')
+  if (!o.name) return mod.execute(r, o, e.data)
   const b = readBrief(mod, r, o)
-  if (b.data.workflow.planHash !== e.planHash) {
-    const stale = !!b.data.workflow.planHash
-    throw err(stale ? 'PLAN_HASH_INVALID' : 'PLAN_HASH_REQUIRED', stale ? 'PLAN_HASH_INVALID' : 'PLAN_HASH_REQUIRED', stale ? 1 : 2)
-  }
   return mod.execute(r, o, e.data, b)
 }
 
@@ -57,11 +50,6 @@ const readBrief = (mod, r, o) => (mod.locateBrief ? mod.locateBrief(r, o) : brie
 async function planDomain(c, mod, r, o) {
   const e = plan(c, await mod.planData(r, o))
   const view = mod.present ? { ...e, data: mod.present(e.data, { planHash: e.planHash }) } : e
-  if (!o.name) return view
-  const b = readBrief(mod, r, o)
-  b.data.workflow.planHash = e.planHash
-  mod.persistPlan?.(b, e)
-  write(b)
   return view
 }
 
