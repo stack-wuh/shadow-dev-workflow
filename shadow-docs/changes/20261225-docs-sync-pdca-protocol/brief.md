@@ -4,24 +4,25 @@
   "name": "20261225-docs-sync-pdca-protocol",
   "type": "docs",
   "scope": "rules",
-  "status": "committed",
+  "status": "published",
   "baseBranch": "main",
   "branch": "docs/20261225-docs-sync-pdca-protocol",
   "files": [
     "rules/behavior.md"
   ],
   "github": {
-    "repository": null,
-    "issue": null,
-    "issueUrl": null,
-    "pullRequest": null,
-    "pullRequestUrl": null
+    "repository": "stack-wuh/shadow-dev-workflow",
+    "issue": 111,
+    "issueUrl": "https://github.com/stack-wuh/shadow-dev-workflow/issues/111",
+    "pullRequest": 112,
+    "pullRequestUrl": "https://github.com/stack-wuh/shadow-dev-workflow/pull/112"
   },
   "review": {
-    "conclusion": "pending",
-    "verifiedCommit": null,
-    "verifiedAt": null
-  }
+    "conclusion": "passed",
+    "verifiedCommit": "658899f8ac96fa905fb73ac6b43c99ec4ab80566",
+    "verifiedAt": "2026-12-25T03:59:47.134Z"
+  },
+  "knowledge": null
 }
 ---
 
